@@ -1,0 +1,9 @@
+{
+  "name": "Práctica Confianza — Alcaldía Mayor de Bogotá",
+  "short_name": "Práctica Confianza",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#0F3D5E",
+  "lang": "es-CO"
+}

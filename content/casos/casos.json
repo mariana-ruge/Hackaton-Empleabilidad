@@ -1,0 +1,131 @@
+[
+  {
+    "id": "pres-discapacidad-01",
+    "titulo": "Atención prioritaria a persona con discapacidad física en SuperCADE",
+    "canal": "presencial",
+    "motivo": "atencion_diferencial",
+    "enfoque_diferencial": true,
+    "perfil": "Persona usuaria de silla de ruedas que llega con acompañante a radicar solicitud de subsidio; el mostrador es alto",
+    "emocion_inicial": 6,
+    "mensaje_inicial": "Buenos días. Llevo veinte minutos en la fila general y nadie me indica dónde puedo radicar este trámite en silla de ruedas.",
+    "necesidad_real": "Radicar solicitud de subsidio con atención prioritaria, trato directo y espacio accesible",
+    "hechos_ocultos": [
+      "Quien realiza el trámite es ella directamente, no su acompañante",
+      "Necesita una superficie baja o tabla para firmar la última página del formulario"
+    ],
+    "solucion_correcta": [
+      "Ofrecer atención prioritaria inmediata y despejar el espacio accesible",
+      "Dirigirse directamente a la persona con discapacidad y no al acompañante",
+      "Atenderla a su altura o en módulo accesible y facilitar la firma",
+      "Usar lenguaje respetuoso ('persona con discapacidad') y confirmar que entendió el siguiente paso"
+    ],
+    "fuente": "Manual V3, Caps. I-III (Atención prioritaria y enfoque diferencial)",
+    "fuente_wiki_id": "wiki-discapacidad-v3",
+    "ejes": ["contener", "hacer", "solucionar"],
+    "max_turnos": 8,
+    "estado": "aprobado"
+  },
+  {
+    "id": "tel-docs-faltantes-01",
+    "titulo": "Adulto mayor devuelto dos veces por documento faltante",
+    "canal": "telefonico",
+    "motivo": "faltaban_documentos",
+    "enfoque_diferencial": true,
+    "perfil": "Persona mayor de 70 años con poca experiencia digital, frustrada porque ya fue dos veces a ventanilla",
+    "emocion_inicial": 8,
+    "mensaje_inicial": "¡Otra vez me van a decir que me falta un papel! Ya fui dos veces esta semana y nadie me explica bien qué tengo que llevar.",
+    "necesidad_real": "Renovar un trámite de exención; necesita saber exactamente qué certificado falta y cómo sacarlo sin internet",
+    "hechos_ocultos": [
+      "No sabe que le falta el certificado de residencia actualizado",
+      "Tiene cita médica el viernes en la mañana y no puede acudir ese día"
+    ],
+    "solucion_correcta": [
+      "Validar su frustración con calma y lenguaje sencillo sin jerga",
+      "Indicar con precisión que falta el certificado de residencia",
+      "Explicar paso a paso dónde obtenerlo presencialmente o con apoyo",
+      "Confirmar que comprendió los pasos y horarios disponibles"
+    ],
+    "fuente": "Manual V3, Cap. IV (Trámites y documentos faltantes)",
+    "fuente_wiki_id": "wiki-docs-faltantes-v3",
+    "ejes": ["contener", "solucionar"],
+    "max_turnos": 8,
+    "estado": "aprobado"
+  },
+  {
+    "id": "tel-remision-entidad-02",
+    "titulo": "Remisión clara a otra entidad sin rebotar al ciudadano",
+    "canal": "telefonico",
+    "motivo": "remision_otra_entidad",
+    "enfoque_diferencial": false,
+    "perfil": "Ciudadana con afán laboral llamando a la línea equivocada por un comparendo de tránsito",
+    "emocion_inicial": 7,
+    "mensaje_inicial": "Llevo media hora esperando en esta línea. Necesito impugnar un comparendo que me llegó ayer y aquí nadie me resuelve.",
+    "necesidad_real": "Impugnar comparendo de tránsito (competencia de Secretaría Distrital de Movilidad)",
+    "hechos_ocultos": [
+      "El comparendo fue impuesto hace 3 días hábiles",
+      "No conoce la página ni la línea telefónica de Movilidad"
+    ],
+    "solucion_correcta": [
+      "Escuchar y explicar con claridad que el trámite corresponde a la Secretaría de Movilidad",
+      "Entregar canal exacto, línea de atención y plazo legal de 5 días hábiles",
+      "Confirmar que anotó los datos correctamente antes de cerrar"
+    ],
+    "fuente": "Manual V3, Cap. IV (Orientación y remisión efectiva)",
+    "fuente_wiki_id": "wiki-docs-faltantes-v3",
+    "ejes": ["hacer", "solucionar", "reaccionar"],
+    "max_turnos": 8,
+    "estado": "aprobado"
+  },
+  {
+    "id": "chat-info-incompleta-01",
+    "titulo": "Chat ciudadano con duda sobre radicado de PQRSD",
+    "canal": "chat",
+    "motivo": "informacion_incompleta",
+    "enfoque_diferencial": false,
+    "perfil": "Ciudadano que escribe mensajes cortos y molestos en Bogotá Te Escucha porque no ha recibido respuesta",
+    "emocion_inicial": 7,
+    "mensaje_inicial": "Puse una queja hace 10 días y nadie responde. Esto nunca sirve para nada.",
+    "necesidad_real": "Consultar el estado de su petición y conocer el plazo legal de respuesta",
+    "hechos_ocultos": [
+      "Tiene el número de radicado 2026-44812 en su correo",
+      "Su solicitud fue una petición general (15 días hábiles)"
+    ],
+    "solucion_correcta": [
+      "Saludar con respeto, contener la molestia y evitar jerga jurídica",
+      "Solicitar el número de radicado para verificar el estado",
+      "Explicar en lenguaje claro el plazo legal de 15 días hábiles",
+      "Resumir el estado y cómo consultar el avance"
+    ],
+    "fuente": "Guía de Lenguaje Claro e Incluyente del Distrito",
+    "fuente_wiki_id": "wiki-lenguaje-claro",
+    "ejes": ["hacer", "contener", "solucionar"],
+    "max_turnos": 8,
+    "estado": "aprobado"
+  },
+  {
+    "id": "chat-contencion-cambio-02",
+    "titulo": "Cambio repentino de ánimo en chat por requisito inesperado",
+    "canal": "chat",
+    "motivo": "faltaban_documentos",
+    "enfoque_diferencial": false,
+    "perfil": "Emprendedora tranquila al inicio que se altera al enterarse de que falta un soporte legible",
+    "emocion_inicial": 4,
+    "mensaje_inicial": "Hola, quiero saber si ya quedó aprobado mi permiso temporal para la feria del fin de semana.",
+    "necesidad_real": "Completar el soporte legible antes del jueves a las 4 p.m.",
+    "hechos_ocultos": [
+      "Ya pagó el espacio de la feria y teme perder el dinero",
+      "Tiene el documento en foto borrosa"
+    ],
+    "solucion_correcta": [
+      "Verificar primero la solicitud y comunicar el faltante con tacto",
+      "Reaccionar con empatía cuando suba el ánimo al conocer el requisito",
+      "Dar instrucciones concretas para enviar el archivo legible antes del cierre",
+      "Confirmar que quedó claro el paso siguiente"
+    ],
+    "fuente": "Protocolo de Contención Emocional en Atención Ciudadana",
+    "fuente_wiki_id": "wiki-contencion-emocional",
+    "ejes": ["contener", "reaccionar", "solucionar"],
+    "max_turnos": 8,
+    "estado": "aprobado"
+  }
+]

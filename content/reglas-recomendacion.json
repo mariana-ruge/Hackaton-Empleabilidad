@@ -1,0 +1,12 @@
+{
+  "version": "1.0",
+  "ventanaHistorialPracticas": 5,
+  "excluirUltimosCasos": 3,
+  "prioridadSeleccion": [
+    "eje_mas_bajo_y_canal_del_cuidador",
+    "eje_mas_bajo_cualquier_canal",
+    "canal_del_cuidador_dificultad_media"
+  ],
+  "umbralKAnonimidad": 5,
+  "diasRecordacion": 90
+}

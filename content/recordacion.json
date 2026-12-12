@@ -1,0 +1,26 @@
+[
+  {
+    "id": "rec-q1",
+    "tema": "Enfoque diferencial",
+    "pregunta": "Cuando llega una persona con discapacidad física acompañada, ¿a quién debes dirigirte?",
+    "opciones": [
+      "Directamente a la persona con discapacidad, a su altura y con turno prioritario",
+      "Al acompañante para agilizar el trámite",
+      "A la fila general de turnos"
+    ],
+    "opcionCorrecta": "Directamente a la persona con discapacidad, a su altura y con turno prioritario",
+    "fuente": "Manual V3, Caps. I-III"
+  },
+  {
+    "id": "rec-q2",
+    "tema": "Lenguaje claro",
+    "pregunta": "¿Cuál es la extensión recomendada por frase en la Guía de Lenguaje Claro del Distrito?",
+    "opciones": [
+      "Máximo 15 palabras en promedio, evitando jerga sin explicar",
+      "Mínimo 40 palabras con citas de decretos",
+      "No hay límite si se usan diminutivos afectuosos"
+    ],
+    "opcionCorrecta": "Máximo 15 palabras en promedio, evitando jerga sin explicar",
+    "fuente": "Guía de Lenguaje Claro e Incluyente"
+  }
+]
