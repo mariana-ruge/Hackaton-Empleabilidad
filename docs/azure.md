@@ -1,5 +1,16 @@
 # Despliegue en Azure
 
+## Opción sin costo (hackatón): Azure Container Apps
+
+Guía comentada paso a paso en [scripts/desplegar-azure.ps1](../scripts/desplegar-azure.ps1): frontend y backend en Container Apps (escalan a cero, dentro de la cuota gratis), PostgreSQL Flexible B1ms (gratis 12 meses) e imágenes en GitHub Container Registry. Con **Azure for Students** no se pide tarjeta. AKS (abajo) no es gratis: cobra las máquinas de los nodos.
+
+- El frontend reenvía `/api` a `BACKEND_URL` (variable de entorno de su imagen; por defecto `http://backend:3000`).
+- La base de Azure exige `?sslmode=require` y habilitar la extensión `pgcrypto` (`azure.extensions`).
+- El esquema y los datos de la demo se cargan una vez con `psql`; en Docker lo hace `db/init/`.
+- Backend con una sola réplica: las prácticas en curso viven en memoria.
+
+## Producción: AKS
+
 | Componente | Servicio sugerido |
 |---|---|
 | Contenedores | Azure Kubernetes Service (manifiestos en `k8s/`) o Azure Container Apps |
@@ -17,7 +28,7 @@ az aks get-credentials -g <grupo> -n <cluster>
 kubectl apply -f k8s/00-namespace.yaml -f k8s/01-configmap.yaml
 kubectl -n practica-confianza create secret generic practica-confianza-secretos `
   --from-literal=DATABASE_URL="postgresql://...?sslmode=require" `
-  --from-literal=ANTHROPIC_API_KEY="..."
+  --from-literal=GEMINI_API_KEY="..."
 kubectl apply -f k8s/10-backend.yaml -f k8s/20-frontend.yaml -f k8s/30-ingress.yaml
 ```
 
