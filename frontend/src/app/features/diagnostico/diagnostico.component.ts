@@ -75,6 +75,11 @@ export class DiagnosticoComponent implements OnInit {
     this.enCurso.set(true);
   }
 
+  cerrarModal() {
+    if (this.enviando()) return;
+    this.enCurso.set(false);
+  }
+
   elegir(opcion: number) {
     const p = this.pregunta();
     if (!p) return;

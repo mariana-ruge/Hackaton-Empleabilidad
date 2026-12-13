@@ -139,6 +139,18 @@ import { AvatarCiudadanoComponent } from '../../shared/ui/avatar-ciudadano.compo
         color: #FFFFFF;
         border-bottom-right-radius: 4px;
       }
+      .caja-semaforo {
+        padding: 0.8rem 0.95rem;
+        border-radius: 10px;
+        margin: 0.75rem 0;
+        border: 1px solid var(--color-borde);
+      }
+      .caja-semaforo.alto { background: var(--fondo-verde); border-color: var(--borde-verde); }
+      .caja-semaforo.medio { background: var(--fondo-amarillo); border-color: var(--borde-amarillo); }
+      .caja-semaforo.bajo { background: var(--fondo-rojo); border-color: var(--borde-rojo); }
+      .nota-alta { color: var(--color-verde); }
+      .nota-media { color: var(--texto-amarillo); }
+      .nota-baja { color: var(--color-rojo); }
     `,
   ],
   template: `
@@ -402,31 +414,52 @@ import { AvatarCiudadanoComponent } from '../../shared/ui/avatar-ciudadano.compo
 
       <div class="card" *ngIf="evaluacion() as ev">
         <h3>Retroalimentación inmediata</h3>
-        <p><strong>Satisfacción simulada final:</strong> {{ ev.satisfaccion_simulada_final }}%</p>
+        <p style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+          <strong>Satisfacción simulada final:</strong>
+          <span
+            class="chip"
+            [class.verde]="ev.satisfaccion_simulada_final >= 70"
+            [class.amarillo]="ev.satisfaccion_simulada_final >= 40 && ev.satisfaccion_simulada_final < 70"
+            [class.rojo]="ev.satisfaccion_simulada_final < 40"
+          >
+            {{ ev.satisfaccion_simulada_final }}%
+          </span>
+        </p>
         <p>
           <strong>Puntajes (0-4):</strong>
-          Hacer {{ ev.puntajes.hacer }} · Contener {{ ev.puntajes.contener }} ·
-          Solucionar {{ ev.puntajes.solucionar }} · Reaccionar {{ ev.puntajes.reaccionar }}
+          Hacer <strong [class]="clasePuntaje(ev.puntajes.hacer)">{{ ev.puntajes.hacer }}</strong> ·
+          Contener <strong [class]="clasePuntaje(ev.puntajes.contener)">{{ ev.puntajes.contener }}</strong> ·
+          Solucionar <strong [class]="clasePuntaje(ev.puntajes.solucionar)">{{ ev.puntajes.solucionar }}</strong> ·
+          Reaccionar <strong [class]="clasePuntaje(ev.puntajes.reaccionar)">{{ ev.puntajes.reaccionar }}</strong>
         </p>
-        <p *ngIf="resumenVoz() as rv" style="background:var(--fondo-azul); padding:0.5rem; border-radius:8px;">
+        <div
+          *ngIf="resumenVoz() as rv"
+          class="caja-semaforo"
+          [class.alto]="rv.puntajeProsodiaPromedio >= 3"
+          [class.medio]="rv.puntajeProsodiaPromedio >= 2 && rv.puntajeProsodiaPromedio < 3"
+          [class.bajo]="rv.puntajeProsodiaPromedio < 2"
+        >
           <strong>Evaluación de tono de voz:</strong> {{ rv.tonoUltimoTurno }}
           ({{ rv.puntajeProsodiaPromedio }}/4) — {{ rv.recomendacionVoz }}
-        </p>
+        </div>
 
         <div
           *ngIf="habilidades() as hab"
-          style="background:var(--fondo-verde); border:1px solid var(--borde-verde); padding:0.75rem; border-radius:10px; margin:0.75rem 0;"
+          class="caja-semaforo"
+          [class.alto]="nivelHabilidades() === 'alto'"
+          [class.medio]="nivelHabilidades() === 'medio'"
+          [class.bajo]="nivelHabilidades() === 'bajo'"
         >
           <strong>Perfil de acompañamiento:</strong> {{ hab.perfilAcompanamiento }}
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.4rem; margin-top:0.5rem; font-size:0.85rem;">
-            <div>Escucha activa: <strong>{{ hab.habilidades.escucha_activa }}%</strong></div>
-            <div>Paciencia y calma: <strong>{{ hab.habilidades.paciencia_y_calma }}%</strong></div>
-            <div>Tolerancia: <strong>{{ hab.habilidades.tolerancia_y_contencion }}%</strong></div>
-            <div>Acompañamiento: <strong>{{ hab.habilidades.acompanamiento_empatico }}%</strong></div>
-            <div>Comprensión profunda: <strong>{{ hab.habilidades.comprension_profunda }}%</strong></div>
-            <div>Calma sin prisa: <strong>{{ hab.habilidades.calma_sin_prisa }}%</strong></div>
+            <div>Escucha activa: <strong [class]="clasePorcentaje(hab.habilidades.escucha_activa)">{{ hab.habilidades.escucha_activa }}%</strong></div>
+            <div>Paciencia y calma: <strong [class]="clasePorcentaje(hab.habilidades.paciencia_y_calma)">{{ hab.habilidades.paciencia_y_calma }}%</strong></div>
+            <div>Tolerancia: <strong [class]="clasePorcentaje(hab.habilidades.tolerancia_y_contencion)">{{ hab.habilidades.tolerancia_y_contencion }}%</strong></div>
+            <div>Acompañamiento: <strong [class]="clasePorcentaje(hab.habilidades.acompanamiento_empatico)">{{ hab.habilidades.acompanamiento_empatico }}%</strong></div>
+            <div>Comprensión profunda: <strong [class]="clasePorcentaje(hab.habilidades.comprension_profunda)">{{ hab.habilidades.comprension_profunda }}%</strong></div>
+            <div>Calma sin prisa: <strong [class]="clasePorcentaje(hab.habilidades.calma_sin_prisa)">{{ hab.habilidades.calma_sin_prisa }}%</strong></div>
             <div style="grid-column:1 / -1;">
-              Seguridad y control emocional: <strong>{{ hab.habilidades.seguridad_y_control }}%</strong>
+              Seguridad y control emocional: <strong [class]="clasePorcentaje(hab.habilidades.seguridad_y_control)">{{ hab.habilidades.seguridad_y_control }}%</strong>
             </div>
           </div>
           <p style="margin:0.5rem 0 0; font-size:0.85rem;">
@@ -776,6 +809,28 @@ export class SimuladorVozComponent implements OnDestroy {
   usarSugerencia(texto: string): void {
     this.respuestasSugeridas.set([]);
     this.enviarConDatos(texto);
+  }
+
+  clasePorcentaje(v: number): string {
+    if (v >= 70) return 'nota-alta';
+    if (v >= 45) return 'nota-media';
+    return 'nota-baja';
+  }
+
+  clasePuntaje(v: number): string {
+    if (v >= 3) return 'nota-alta';
+    if (v >= 2) return 'nota-media';
+    return 'nota-baja';
+  }
+
+  nivelHabilidades(): 'alto' | 'medio' | 'bajo' {
+    const hab = this.habilidades();
+    if (!hab) return 'medio';
+    const vals = Object.values(hab.habilidades) as number[];
+    const prom = vals.reduce((a: number, b: number) => a + b, 0) / Math.max(1, vals.length);
+    if (prom >= 70 && !hab.alertaAnsiedadSolucionRapida && !hab.alertaInseguridad) return 'alto';
+    if (prom >= 45) return 'medio';
+    return 'bajo';
   }
 
   enviarTexto(): void {

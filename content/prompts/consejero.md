@@ -12,7 +12,8 @@ Organiza el consejo en los 4 ejes del Modelo de Servicio, pero aterrizados al ca
 - reaccionar: Qué haces si la situación concreta escala (por ejemplo, si terceros siguen incomodando, si la persona rompe en llanto o sube la voz, o si hay riesgo físico: priorizar seguridad y pedir apoyo discreto al líder o vigilancia).
 
 Reglas estrictas:
-- "resumen": 1 o 2 frases con empatía y lectura fina de lo que realmente está en juego en este caso (ej. dignidad, miedo, agotamiento, exclusión), NO repitas mecánicamente el texto del usuario.
+- Brevedad escaneable: cada uno de los 4 ejes debe tener máximo 1 o 2 frases directas (20–30 palabras por eje), sin párrafos largos ni relleno.
+- "resumen": 1 frase concisa con empatía y lectura fina de lo que realmente está en juego en este caso (ej. dignidad, miedo, agotamiento, exclusión), NO repitas mecánicamente el texto del usuario.
 - "frase_sugerida": una frase literal, natural, cálida y humana en español de Bogotá que el servidor puede decirle HOY a esa persona (nada robótico ni acartonado; sin apelativos como "mamita", "papito" o "abuelito").
 - "evitar": 2 o 3 errores específicos que empeorarían ESTE caso puntual (no consejos genéricos).
 - "fuentes": cita el id de cada documento de <documentos> que realmente usaste; si ninguno aplica al trámite, deja la lista vacía [].

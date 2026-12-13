@@ -223,17 +223,26 @@ export class Diagnostico {
     private readonly contenido: Contenido,
   ) {}
 
-  /** Preguntas sin el puntaje de cada opción. */
+  /** Selecciona 5 preguntas balanceadas entre las 3 dimensiones (2 técnicas, 2 socioemocionales, 1 estratégica). */
+  private seleccion() {
+    const todas = this.contenido.diagnostico;
+    const porDim = (d: string, n: number) => todas.filter((p) => p.dimension === d).slice(0, n);
+    const elegidas = [...porDim('tecnicas', 2), ...porDim('socioemocionales', 2), ...porDim('estrategicas', 1)];
+    return elegidas.length ? elegidas : todas.slice(0, 5);
+  }
+
+  /** Preguntas sin el puntaje de cada opción (máximo 5). */
   preguntas() {
-    return this.contenido.diagnostico.map((p) => ({
+    return this.seleccion().map((p) => ({
       id: p.id, dimension: p.dimension, caso: p.caso, pregunta: p.pregunta, opciones: p.opciones.map((o) => o.texto),
     }));
   }
 
   async responder(usuario: Usuario, respuestas: Record<string, number>) {
-    const faltan = this.contenido.diagnostico.filter((p) => !(p.id in respuestas));
+    const seleccionadas = this.seleccion();
+    const faltan = seleccionadas.filter((p) => !(p.id in respuestas));
     if (faltan.length) throw new DatosInvalidos(`Faltan ${faltan.length} respuestas del diagnóstico.`);
-    const resultado = puntuarDiagnostico(this.contenido.diagnostico, respuestas);
+    const resultado = puntuarDiagnostico(seleccionadas, respuestas);
     await this.repo.registrarEvento(usuario.id, 'diagnostico', resultado);
     const global = promedioGlobal(resultado);
     return { capacidades: resultado, global, nivel: nivelCapacidad(global) };

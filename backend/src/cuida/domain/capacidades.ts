@@ -170,7 +170,7 @@ export function rutaAprendizaje(e: {
     {
       numero: 1, nombre: 'Diagnóstico', minutos: 10,
       objetivo: 'Identificar tu línea base en capacidades técnicas, socioemocionales y estratégicas.',
-      actividades: 'Evaluación inicial de 12 casos prácticos.',
+      actividades: 'Desafío inicial de 5 casos prácticos.',
       avance: e.tieneDiagnostico ? 100 : 0, accion: { texto: 'Hacer diagnóstico', ruta: '/diagnostico' },
     },
     {

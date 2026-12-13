@@ -42,29 +42,74 @@
 </section>
 
 @if (enCurso() && pregunta(); as p) {
-  <section class="tarjeta pregunta" aria-live="polite">
-    <div class="fila entre">
-      <p class="azul negrita">Pregunta de diagnóstico · Caso práctico</p>
-      <p class="mono">Dimensión: {{ corto[p.dimension] }} · {{ indice() + 1 }}/{{ preguntas().length }}</p>
-    </div>
-    <div class="barra"><span [style.width.%]="((indice() + 1) / preguntas().length) * 100"></span></div>
-    <p class="caso">{{ p.caso }} <strong>{{ p.pregunta }}</strong></p>
-    <div role="radiogroup" [attr.aria-label]="p.pregunta">
-      @for (o of p.opciones; track $index) {
-        <button class="opcion" role="radio" [attr.aria-checked]="respuestas()[p.id] === $index" [class.elegida]="respuestas()[p.id] === $index" (click)="elegir($index)">
-          {{ 'ABCD'[$index] }}. {{ o }}
+  <div class="modal-velo" role="dialog" aria-modal="true" aria-labelledby="titulo-desafio">
+    <section class="tarjeta modal-desafio" aria-live="polite">
+      <div class="franja-modal" aria-hidden="true"></div>
+
+      <div class="fila entre modal-top">
+        <div class="fila" style="gap: 0.5rem;">
+          <span class="chip amarillo"><pc-icono nombre="destellos" [tam]="14" /> Desafío SAVIA</span>
+          <span class="chip azul">{{ corto[p.dimension] }}</span>
+        </div>
+        <div class="fila" style="gap: 0.6rem;">
+          <span class="mono">Pregunta {{ indice() + 1 }} / {{ preguntas().length }}</span>
+          <button type="button" class="secundario cerrar-modal" (click)="cerrarModal()" aria-label="Cerrar desafío">
+            <pc-icono nombre="cerrar" [tam]="16" />
+          </button>
+        </div>
+      </div>
+
+      <div class="escalera-pasos" aria-hidden="true">
+        @for (item of preguntas(); track item.id; let i = $index) {
+          <span
+            class="paso-barra"
+            [class.respondido]="respuestas()[item.id] !== undefined"
+            [class.actual]="i === indice()"
+          ></span>
+        }
+      </div>
+
+      <div class="caja-pregunta">
+        <p class="contexto-caso">{{ p.caso }}</p>
+        <h2 id="titulo-desafio" class="texto-interrogante">{{ p.pregunta }}</h2>
+      </div>
+
+      <div class="rejilla-opciones" role="radiogroup" [attr.aria-label]="p.pregunta">
+        @for (o of p.opciones; track $index) {
+          <button
+            type="button"
+            class="opcion-juego"
+            role="radio"
+            [attr.aria-checked]="respuestas()[p.id] === $index"
+            [class.elegida]="respuestas()[p.id] === $index"
+            (click)="elegir($index)"
+          >
+            <span class="badge-letra" aria-hidden="true">{{ 'ABCD'[$index] }}</span>
+            <span class="texto-opcion">{{ o }}</span>
+          </button>
+        }
+      </div>
+
+      <div class="fila entre modal-pie">
+        <button type="button" class="secundario" (click)="anterior()" [disabled]="indice() === 0">Anterior</button>
+        <span class="mini suave pista-juego">
+          {{ respuestas()[p.id] !== undefined ? '¿Última palabra? Confirma para avanzar' : 'Elige una opción' }}
+        </span>
+        <button
+          type="button"
+          class="rojo"
+          (click)="siguiente()"
+          [disabled]="respuestas()[p.id] === undefined || enviando()"
+        >
+          {{ indice() === preguntas().length - 1 ? (enviando() ? 'Calculando…' : 'Ver mi resultado') : 'Siguiente' }}
+          <pc-icono nombre="derecha" [tam]="15" />
         </button>
-      }
-    </div>
-    <div class="fila entre">
-      <button class="secundario" (click)="anterior()" [disabled]="indice() === 0">Anterior</button>
-      <button (click)="siguiente()" [disabled]="respuestas()[p.id] === undefined || enviando()">
-        {{ indice() === preguntas().length - 1 ? (enviando() ? 'Calculando…' : 'Ver mi resultado') : 'Siguiente' }}
-      </button>
-    </div>
-  </section>
-} @else {
-  @if (recienTerminado()) {
+      </div>
+    </section>
+  </div>
+}
+
+@if (recienTerminado()) {
     <p class="tarjeta exito" role="status"><pc-icono nombre="checkCirculo" [tam]="18" /> ¡Listo! Actualizamos tu reporte y tu ruta de aprendizaje.</p>
   }
   @if (capacidades(); as c) {
@@ -121,8 +166,7 @@
     }
   } @else if (!store.cargando()) {
     <section class="tarjeta vacio">
-      <p>Aún no tienes diagnóstico. Toma 10 minutos y responde 12 casos prácticos.</p>
+      <p>Aún no tienes diagnóstico. Toma 10 minutos y responde 5 casos prácticos.</p>
       <button class="rojo" (click)="comenzar()" [disabled]="!preguntas().length">Comenzar diagnóstico</button>
     </section>
   }
-}

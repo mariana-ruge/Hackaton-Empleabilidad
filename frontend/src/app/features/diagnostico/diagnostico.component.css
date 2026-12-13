@@ -112,6 +112,142 @@
 .pregunta > .fila p { margin: 0; }
 .azul { color: var(--color-azul); }
 
+/* Pop-up modal estilo desafío 2x2 alineado a la estética SAVIA */
+.modal-velo {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgb(15 23 42 / 0.58);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+.modal-desafio {
+  position: relative;
+  width: min(760px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  margin: 0;
+  padding: 1.5rem 1.5rem 1.25rem;
+  box-shadow: var(--sombra-panel);
+  overflow-x: hidden;
+}
+.franja-modal {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 5px;
+  background: var(--bandera-bogota);
+}
+.modal-top {
+  margin-bottom: 0.9rem;
+}
+.cerrar-modal {
+  min-height: 36px;
+  width: 36px;
+  padding: 0;
+}
+.escalera-pasos {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-bottom: 1.15rem;
+}
+.paso-barra {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--color-barra-fondo);
+  transition: background 0.25s;
+}
+.paso-barra.respondido {
+  background: var(--color-verde);
+}
+.paso-barra.actual {
+  background: var(--color-rojo-vivo);
+}
+.caja-pregunta {
+  text-align: center;
+  padding: 1.15rem 1.35rem;
+  margin-bottom: 1.15rem;
+  border-radius: 12px;
+  background: var(--color-superficie-alt);
+  border: 1px solid var(--color-borde);
+}
+.contexto-caso {
+  margin: 0 0 0.45rem;
+  color: var(--color-texto-suave);
+  font-size: 0.94rem;
+}
+.texto-interrogante {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--color-primario);
+}
+.rejilla-opciones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+.opcion-juego {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 62px;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: var(--color-superficie);
+  border: 1.5px solid var(--color-borde);
+  color: var(--color-texto);
+  text-align: left;
+  font-weight: 400;
+  line-height: 1.35;
+  transition: border-color 0.15s, background 0.15s, transform 0.12s;
+}
+.opcion-juego:hover {
+  background: var(--color-superficie-alt);
+  border-color: var(--color-azul);
+  transform: translateY(-1px);
+}
+.opcion-juego.elegida {
+  background: var(--fondo-amarillo);
+  border-color: var(--borde-amarillo);
+  color: var(--color-texto);
+  font-weight: 600;
+}
+.badge-letra {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--fondo-azul);
+  color: var(--color-azul);
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+.opcion-juego.elegida .badge-letra {
+  background: var(--color-rojo-vivo);
+  color: #fff;
+}
+.texto-opcion {
+  flex: 1;
+  font-size: 0.9rem;
+}
+.modal-pie {
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--color-borde);
+}
+
+@media (max-width: 680px) {
+  .modal-desafio { padding: 1.15rem 1rem 1rem; }
+  .rejilla-opciones { grid-template-columns: 1fr; }
+  .pista-juego { display: none; }
+}
+
 .comparacion { margin-bottom: 1rem; }
 .comparacion .fila { margin-bottom: 0.35rem; }
 .comparacion .barra { margin-bottom: 0.3rem; }
