@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Header, Inject, Param, ParseIntPipe, Post, Query } from '@nestjs/common';
+import { Body, Controller, Get, Header, Inject, Param, ParseIntPipe, Post, Query, StreamableFile } from '@nestjs/common';
 import { z } from 'zod';
 import { Usuario } from '../../shared/domain/tipos';
 import { Roles, UsuarioActual } from '../../shared/infrastructure/auth/auth';
@@ -125,6 +125,16 @@ export class GestionController {
   @Roles('direccion_calidad')
   centroDistrital(@UsuarioActual() u: Usuario) {
     return this.distrital.resumen(u);
+  }
+
+  /** Reporte ejecutivo en Excel: es el que descarga la app. */
+  @Get('reporte.xlsx')
+  async reporteXlsx(@UsuarioActual() u: Usuario) {
+    const fecha = new Date().toISOString().slice(0, 10);
+    return new StreamableFile(await this.distrital.reporteXlsx(u), {
+      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      disposition: `attachment; filename="reporte-ejecutivo-cuida-${fecha}.xlsx"`,
+    });
   }
 
   @Get('reporte.csv')

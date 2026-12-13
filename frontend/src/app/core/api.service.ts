@@ -105,5 +105,5 @@ export class ApiService {
     return this.http.get<Seguimiento>(`${this.base}/gestion/asignaciones`, { params: entidad ? { entidad: String(entidad) } : {} });
   }
   distrital() { return this.http.get<ResumenDistrital>(`${this.base}/gestion/distrital`); }
-  reporteCsv() { return this.http.get(`${this.base}/gestion/reporte.csv`, { responseType: 'blob' }); }
+  reporteExcel() { return this.http.get(`${this.base}/gestion/reporte.xlsx`, { responseType: 'blob' }); }
 }

@@ -1,3 +1,4 @@
+import ExcelJS from 'exceljs';
 import { DatosInvalidos, SinPermiso } from '../../shared/domain/errores';
 import { Usuario } from '../../shared/domain/tipos';
 import { Contenido } from '../../shared/infrastructure/contenido/contenido';
@@ -239,20 +240,90 @@ export class CentroDistrital {
     };
   }
 
-  /** Reporte ejecutivo en CSV (una fila por entidad). */
-  async reporteCsv(u: Usuario) {
+  /** Una fila por entidad (el líder solo recibe la suya). Base del CSV y del Excel. */
+  private async filasReporte(u: Usuario) {
     if (u.rol === 'cuidador') throw new SinPermiso();
     const k = this.contenido.reglas.umbralKAnonimidad;
     const [entidades, filas] = await Promise.all([this.repo.entidades(), this.repo.filasServidores(u.rol === 'lider_entidad' ? u.entidadId : null)]);
     const visibles = u.rol === 'lider_entidad' ? entidades.filter((e) => e.id === u.entidadId) : entidades;
+    return visibles.map((e) => {
+      const a = agregar(filas.filter((f) => f.entidadId === e.id), k);
+      return { entidad: e.nombre, ...a, estado: estadoEntidad(a.porcentajeCertificacion, this.umbralCertificacion) };
+    });
+  }
+
+  /**
+   * Reporte ejecutivo en Excel (.xlsx): abre en columnas en cualquier Excel, sin depender del separador
+   * de listas del computador (un CSV con comas sale en una sola columna en Excel en español).
+   */
+  async reporteXlsx(u: Usuario): Promise<Buffer> {
+    const filas = await this.filasReporte(u);
+    const libro = new ExcelJS.Workbook();
+    libro.creator = 'SAVIA · Práctica Confianza';
+    libro.created = new Date();
+    const hoja = libro.addWorksheet('Reporte ejecutivo', { views: [{ state: 'frozen', ySplit: 4 }] });
+
+    const columnas = [
+      { titulo: 'Entidad', ancho: 42 },
+      { titulo: 'Servidores', ancho: 12, formato: '0' },
+      { titulo: 'Participantes (90 días)', ancho: 14, formato: '0' },
+      { titulo: 'Certificados', ancho: 13, formato: '0' },
+      { titulo: '% certificación', ancho: 14, formato: '0.0"%"' },
+      { titulo: 'Avance general', ancho: 13, formato: '0"%"' },
+      { titulo: 'Capacidades técnicas', ancho: 14, formato: '0"%"' },
+      { titulo: 'Capacidades socioemocionales', ancho: 17, formato: '0"%"' },
+      { titulo: 'Capacidades estratégicas', ancho: 15, formato: '0"%"' },
+      { titulo: 'Estado', ancho: 14 },
+    ];
+    const ultima = String.fromCharCode(64 + columnas.length);
+
+    hoja.mergeCells(`A1:${ultima}1`);
+    hoja.getCell('A1').value = 'Reporte ejecutivo · Cuidadores de la Confianza';
+    hoja.getCell('A1').font = { bold: true, size: 14, color: { argb: 'FF12345A' } };
+    hoja.mergeCells(`A2:${ultima}2`);
+    hoja.getCell('A2').value = `Generado el ${new Date().toLocaleDateString('es-CO', { day: '2-digit', month: 'long', year: 'numeric' })} · Meta de certificación: ${this.umbralCertificacion} % · Datos sintéticos, agregados con k-anonimidad ≥ ${this.contenido.reglas.umbralKAnonimidad} ("—" = grupo muy pequeño para mostrar).`;
+    hoja.getCell('A2').font = { italic: true, size: 10, color: { argb: 'FF555555' } };
+
+    const encabezado = hoja.getRow(4);
+    columnas.forEach((c, i) => {
+      const celda = encabezado.getCell(i + 1);
+      celda.value = c.titulo;
+      celda.font = { bold: true, color: { argb: 'FFFFFFFF' } };
+      celda.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF12345A' } };
+      celda.alignment = { vertical: 'middle', horizontal: i === 0 ? 'left' : 'center', wrapText: true };
+      hoja.getColumn(i + 1).width = c.ancho;
+    });
+    encabezado.height = 32;
+
+    filas.forEach((f, n) => {
+      const valores = [f.entidad, f.total, f.participantes, f.certificados, f.porcentajeCertificacion, f.avance, f.dimensiones.tecnicas, f.dimensiones.socioemocionales, f.dimensiones.estrategicas, f.estado];
+      const fila = hoja.getRow(5 + n);
+      valores.forEach((v, i) => {
+        const celda = fila.getCell(i + 1);
+        celda.value = v ?? '—';
+        if (columnas[i].formato && typeof v === 'number') celda.numFmt = columnas[i].formato!;
+        celda.alignment = { horizontal: i === 0 ? 'left' : 'center' };
+        celda.border = { bottom: { style: 'thin', color: { argb: 'FFD9DEE5' } } };
+        if (n % 2 === 1) celda.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF3F6FA' } };
+      });
+      const estado = fila.getCell(columnas.length);
+      estado.font = { bold: true, color: { argb: f.estado === 'Óptimo' ? 'FF1B7F3B' : 'FFB42318' } };
+    });
+    hoja.autoFilter = { from: 'A4', to: `${ultima}${4 + filas.length}` };
+
+    return Buffer.from(await libro.xlsx.writeBuffer());
+  }
+
+  /** Reporte ejecutivo en CSV (una fila por entidad). Se mantiene para integraciones; la app descarga el .xlsx. */
+  async reporteCsv(u: Usuario) {
+    const filasR = await this.filasReporte(u);
     const encabezado = ['entidad', 'servidores', 'participantes_90d', 'certificados', 'porcentaje_certificacion', 'avance', 'tecnicas', 'socioemocionales', 'estrategicas', 'estado'];
     const campo = (v: unknown) => (v == null ? '' : `"${String(v).replace(/"/g, '""')}"`);
-    const lineas = visibles.map((e) => {
-      const a = agregar(filas.filter((f) => f.entidadId === e.id), k);
-      return [e.nombre, a.total, a.participantes, a.certificados, a.porcentajeCertificacion, a.avance, a.dimensiones.tecnicas, a.dimensiones.socioemocionales, a.dimensiones.estrategicas, estadoEntidad(a.porcentajeCertificacion, this.umbralCertificacion)]
+    const lineas = filasR.map((a) =>
+      [a.entidad, a.total, a.participantes, a.certificados, a.porcentajeCertificacion, a.avance, a.dimensiones.tecnicas, a.dimensiones.socioemocionales, a.dimensiones.estrategicas, a.estado]
         .map(campo)
-        .join(',');
-    });
+        .join(','),
+    );
     return '﻿' + [encabezado.join(','), ...lineas].join('\r\n') + '\r\n';
   }
 }
