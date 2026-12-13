@@ -33,7 +33,7 @@ export class AsistenteClaude implements AsistentePort {
     private readonly prompt: string,
     private readonly respaldo: AsistentePort,
   ) {
-    this.nombre = `ia:${claude.modelo}`;
+    this.nombre = claude.nombre;
   }
 
   responder(pregunta: string, docs: WikiDoc[]): Promise<RespuestaAsistente> {

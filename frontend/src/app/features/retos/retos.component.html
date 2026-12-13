@@ -1,66 +1,41 @@
 <section class="tarjeta cabecera-pagina">
   <div>
-    <h1>Práctica diaria y Simulador IA</h1>
-    <p>Resuelve el reto del día o entrena casos ciudadanos reales con retroalimentación inteligente.</p>
+    <h1>Práctica diaria</h1>
+    <p>Resuelve el reto del día y repasa con cápsulas de microaprendizaje.</p>
   </div>
   <div class="fila">
     @if (store.resumen(); as r) {
       <span class="chip amarillo racha"><pc-icono nombre="fuego" [tam]="16" /> {{ r.logros.rachaSemanas }} {{ r.logros.rachaSemanas === 1 ? 'semana' : 'semanas' }}</span>
     }
-    <div class="pestanas" role="tablist" aria-label="Modo de práctica">
-      <button role="tab" [attr.aria-selected]="pestana() === 'reto'" [class.activa]="pestana() === 'reto'" (click)="pestana.set('reto')">Reto del día</button>
-      <button role="tab" [attr.aria-selected]="pestana() === 'simulador'" [class.activa]="pestana() === 'simulador'" (click)="pestana.set('simulador')">
-        <pc-icono nombre="robot" [tam]="18" /> Simulador IA
-      </button>
-    </div>
   </div>
 </section>
 
 @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
 
-@if (pestana() === 'reto') {
-  @if (reto(); as r) {
-    <section class="tarjeta reto" aria-live="polite">
-      <div class="fila entre">
-        <div class="fila"><span class="chip rojo">Reto del día</span><span class="chip">{{ r.categoria }}</span></div>
-        <span class="mono">{{ r.minutos }} min · Nivel {{ r.nivel }}</span>
-      </div>
-      <h2>{{ r.pregunta }}</h2>
-      <div role="radiogroup" [attr.aria-label]="r.pregunta">
-        @for (o of r.opciones; track $index) {
-          <button [class]="claseOpcion($index)" role="radio" [attr.aria-checked]="opcionMarcada() === $index" (click)="responder($index)" [disabled]="!!respuesta()">
-            {{ 'ABC'[$index] }}. {{ o }}
-          </button>
-        }
-      </div>
-      @if (respuesta(); as res) {
-        <div class="explicacion" [class.bien]="res.correcta" role="status">
-          <p class="negrita">{{ res.correcta ? '¡Correcto! +1 reto completado' : 'Esta vez no. Repasa y vuelve mañana.' }}</p>
-          <p>{{ res.explicacion }}</p>
-          <p class="mini suave">Fuente: {{ res.fuente }}</p>
-        </div>
-      }
-    </section>
-  } @else {
-    <p class="suave">Cargando el reto del día…</p>
-  }
-} @else {
-  <section class="tarjeta simulador">
-    <span class="caja"><pc-icono nombre="chat" [tam]="30" /></span>
-    <div>
-      <span class="chip amarillo">Simulador IA</span>
-      <h2>Atiende a un ciudadano simulado durante 3 minutos</h2>
-      <p class="suave">El ciudadano reacciona a lo que dices. Al terminar recibes tu puntaje en Hacer, Contener, Solucionar y Reaccionar, y una frase para mejorar. La conversación se borra al terminar.</p>
-      @if (pendientes()?.casoDelDia; as c) {
-        <p class="pequeno"><strong>Caso recomendado:</strong> {{ c.caso.titulo }} — {{ c.razon }}</p>
-      }
-      <div class="fila">
-        <a class="boton rojo" routerLink="/practicar" [queryParams]="pendientes()?.casoDelDia ? { caso: pendientes()!.casoDelDia!.caso.id } : {}"><pc-icono nombre="play" [tam]="16" /> Empezar simulación</a>
-        <a class="boton secundario" routerLink="/simulador-voz"><pc-icono nombre="chat" [tam]="16" /> Practicar por voz</a>
-        <a class="boton secundario" routerLink="/progreso">Ver mis resultados</a>
-      </div>
+@if (reto(); as r) {
+  <section class="tarjeta reto" aria-live="polite">
+    <div class="fila entre">
+      <div class="fila"><span class="chip rojo">Reto del día</span><span class="chip">{{ r.categoria }}</span></div>
+      <span class="mono">{{ r.minutos }} min · Nivel {{ r.nivel }}</span>
     </div>
+    <h2>{{ r.pregunta }}</h2>
+    <div role="radiogroup" [attr.aria-label]="r.pregunta">
+      @for (o of r.opciones; track $index) {
+        <button [class]="claseOpcion($index)" role="radio" [attr.aria-checked]="opcionMarcada() === $index" (click)="responder($index)" [disabled]="!!respuesta()">
+          {{ 'ABC'[$index] }}. {{ o }}
+        </button>
+      }
+    </div>
+    @if (respuesta(); as res) {
+      <div class="explicacion" [class.bien]="res.correcta" role="status">
+        <p class="negrita">{{ res.correcta ? '¡Correcto! +1 reto completado' : 'Esta vez no. Repasa y vuelve mañana.' }}</p>
+        <p>{{ res.explicacion }}</p>
+        <p class="mini suave">Fuente: {{ res.fuente }}</p>
+      </div>
+    }
   </section>
+} @else {
+  <p class="suave">Cargando el reto del día…</p>
 }
 
 @if (pendientes()?.recordacion) {

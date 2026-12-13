@@ -33,7 +33,10 @@
       "psicosocial",
       "talla baja",
       "perro guia",
-      "prioritaria"
+      "prioritaria",
+      "sorda",
+      "interprete",
+      "lengua de senas"
     ],
     "estado": "aprobado",
     "revisado_el": "2026-12-12"
@@ -74,7 +77,11 @@
       "respiracion",
       "grabar",
       "sobrecarga",
-      "estres"
+      "estres",
+      "gritos",
+      "furioso",
+      "amenaza",
+      "angustia"
     ],
     "estado": "aprobado",
     "revisado_el": "2026-12-12"
@@ -177,7 +184,13 @@
       "borracha",
       "alcohol",
       "desmayo",
-      "123"
+      "123",
+      "sistema",
+      "se cayo",
+      "sin sistema",
+      "plataforma",
+      "desaparecido",
+      "urgencia"
     ],
     "estado": "aprobado",
     "revisado_el": "2026-12-12"
