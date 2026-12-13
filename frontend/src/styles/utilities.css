@@ -15,7 +15,7 @@
 }
 .tarjeta-titulo h2 { margin: 0; }
 
-/* Cabecera de página con la franja tricolor de Bogotá */
+/* Cabecera de página con la franja tricolor de Colombia */
 .cabecera-pagina {
   position: relative;
   overflow: hidden;
@@ -24,7 +24,7 @@
 }
 .cabecera-pagina::before {
   content: ''; position: absolute; inset: 0 0 auto 0; height: 6px;
-  background: linear-gradient(90deg, var(--color-rojo-vivo) 0 60%, var(--color-amarillo) 60% 80%, var(--color-azul) 80% 100%);
+  background: linear-gradient(90deg, var(--color-amarillo) 0 50%, var(--color-azul) 50% 75%, var(--color-rojo-vivo) 75% 100%);
 }
 .cabecera-pagina h1 { margin-bottom: 0.35rem; }
 .cabecera-pagina p { margin: 0; color: var(--color-texto-suave); }
@@ -64,11 +64,11 @@
 .chip.amarillo { background: var(--fondo-amarillo); color: var(--texto-amarillo); border: 1px solid var(--borde-amarillo); }
 .chip.verde { background: var(--fondo-verde); color: var(--color-verde); border: 1px solid var(--borde-verde); }
 .chip.azul { background: var(--fondo-azul); color: var(--color-azul); border: 1px solid var(--borde-azul); }
-.chip.blanco { background: #fff; }
-.chip.oscuro { background: var(--color-primario); color: #fff; }
+.chip.blanco { background: var(--color-superficie); color: var(--color-texto); }
+.chip.oscuro { background: var(--color-boton-primario); color: #fff; }
 
 /* Barras de progreso */
-.barra { height: 8px; border-radius: 999px; background: #e3e7ed; overflow: hidden; }
+.barra { height: 8px; border-radius: 999px; background: var(--color-barra-fondo); overflow: hidden; }
 .barra > span { display: block; height: 100%; border-radius: inherit; background: var(--color-azul); transition: width 0.4s; }
 .barra.rojo > span { background: var(--color-rojo-vivo); }
 .barra.verde > span { background: var(--color-verde); }
@@ -78,7 +78,7 @@
 
 /* Indicadores (KPI) */
 .kpi {
-  background: #fff; border: 1px solid var(--color-borde); border-radius: var(--radio);
+  background: var(--color-superficie); border: 1px solid var(--color-borde); border-radius: var(--radio);
   padding: 1.1rem 1.1rem 1rem; box-shadow: var(--sombra);
 }
 .kpi .rotulo { font-size: 0.82rem; color: var(--color-texto-suave); margin-bottom: 0.5rem; }
@@ -103,7 +103,7 @@ tbody tr:last-child td { border-bottom: 0; }
 /* Opciones de pregunta (retos, diagnóstico, recordación) */
 .opcion {
   display: block; width: 100%; text-align: left;
-  background: #fff; color: var(--color-texto); font-weight: 400;
+  background: var(--color-superficie); color: var(--color-texto); font-weight: 400;
   border: 1px solid var(--color-borde); border-radius: var(--radio-sm);
   padding: 0.85rem 1rem; min-height: 52px; margin-bottom: 0.6rem; line-height: 1.45;
 }

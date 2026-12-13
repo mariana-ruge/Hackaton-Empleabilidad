@@ -213,7 +213,7 @@ export interface Insignia {
 export interface EtapaRuta {
   numero: number;
   nombre: string;
-  minutos: number;
+  minutos: number | null;
   objetivo: string;
   actividades: string;
   avance: number;
@@ -234,7 +234,14 @@ export interface ResumenCuida {
   evolucion: Array<{ mes: string; etiqueta: string; global: number | null; practicas: number }>;
   ruta: { etapas: EtapaRuta[]; avance: number; recomendacion: string };
   habilidades: Array<{ nombre: string; porcentaje: number; desarrollada: boolean }>;
-  logros: { insignias: Insignia[]; obtenidas: number; rachaSemanas: number; retosCompletados: number; certificaciones: number };
+  logros: {
+    insignias: Insignia[];
+    obtenidas: number;
+    rachaSemanas: number;
+    rachaDiasSemana?: Array<{ dia: string; fecha: string; activo: boolean; esHoy: boolean }>;
+    retosCompletados: number;
+    certificaciones: number;
+  };
   progreso: {
     horas: number;
     retosCompletados: number;

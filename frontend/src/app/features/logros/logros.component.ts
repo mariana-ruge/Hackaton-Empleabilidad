@@ -10,9 +10,9 @@ const ASPECTO: Record<string, { icono: string; fondo: string; trazo: string; bar
   corazon: { icono: 'corazon', fondo: '#b81d18', trazo: '#ffd500', barra: 'verde', borde: '#ffd500' },
   faro: { icono: 'faro', fondo: '#12345a', trazo: '#ffd500', barra: 'verde', borde: '#bcd0e6' },
   guardian: { icono: 'escudo', fondo: '#004182', trazo: '#ffd500', barra: 'verde', borde: '#b9dcc9' },
-  voz: { icono: 'chat', fondo: '#ffffff', trazo: '#004182', barra: '', borde: '#e2e6ec' },
-  mano: { icono: 'mano', fondo: '#ffffff', trazo: '#ffd500', barra: 'amarillo', borde: '#e2e6ec' },
-  gran: { icono: 'estrella', fondo: '#ffffff', trazo: '#d7281e', barra: 'rojo', borde: '#f2dc7a' },
+  voz: { icono: 'chat', fondo: 'var(--color-superficie-alt)', trazo: 'var(--color-azul)', barra: '', borde: 'var(--color-borde)' },
+  mano: { icono: 'mano', fondo: 'var(--color-superficie-alt)', trazo: 'var(--color-amarillo)', barra: 'amarillo', borde: 'var(--color-borde)' },
+  gran: { icono: 'estrella', fondo: 'var(--fondo-amarillo)', trazo: 'var(--color-rojo-vivo)', barra: 'rojo', borde: 'var(--borde-amarillo)' },
 };
 
 /** 6. Mis logros y reconocimientos (mockup). */
@@ -103,20 +103,20 @@ const ASPECTO: Record<string, { icono: string; fondo: string; trazo: string; bar
     .titulo-seccion p { margin: 0; }
     .formacion { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); margin-bottom: 0.5rem; }
     .medalla { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; text-decoration: none; color: var(--color-texto-suave); padding: 0.5rem; border-radius: 12px; }
-    .medalla:hover { background: #fff; }
+    .medalla:hover { background: var(--color-superficie-alt); }
     .medalla img { width: 100%; max-width: 130px; height: auto; transition: transform 0.2s; }
     .medalla:hover img { transform: scale(1.05); }
     .medalla img.bloqueada { filter: grayscale(0.9) opacity(0.5); }
     .medalla .negrita { color: var(--color-verde); }
     .insignias { display: grid; gap: var(--espacio); grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); margin-bottom: var(--espacio); }
     .insignia { margin: 0; text-align: center; display: flex; flex-direction: column; align-items: center; border-width: 2px; padding: 1.5rem 1.25rem 1.25rem; }
-    .insignia.aspiracional { background: linear-gradient(180deg, #fffbea, #fff); }
+    .insignia.aspiracional { background: linear-gradient(180deg, var(--fondo-amarillo), var(--color-superficie)); }
     .medallon { width: 150px; height: 150px; object-fit: contain; transition: transform 0.2s; }
     .insignia:hover .medallon { transform: scale(1.04); }
     .medallon.bloqueada { filter: grayscale(0.85) opacity(0.6); }
-    .nivel { margin-top: 0.25rem; position: relative; background: #fff; border: 1px solid var(--color-borde); }
-    .nivel.oscuro { background: var(--color-primario); color: #fff; border-color: var(--color-primario); }
-    .nivel.rojo-solido { background: var(--color-rojo); color: #fff; border-color: var(--color-rojo); }
+    .nivel { margin-top: 0.25rem; position: relative; background: var(--color-superficie); border: 1px solid var(--color-borde); }
+    .nivel.oscuro { background: var(--color-boton-primario); color: #fff; border-color: var(--color-boton-primario); }
+    .nivel.rojo-solido { background: var(--color-rojo-vivo); color: #fff; border-color: var(--color-rojo-vivo); }
     .insignia h3 { margin: 0.85rem 0 0.35rem; font-size: 1.15rem; font-weight: 600; }
     .avance { width: 100%; margin-top: auto; text-align: left; }
     .avance .fila { margin-bottom: 0.35rem; }

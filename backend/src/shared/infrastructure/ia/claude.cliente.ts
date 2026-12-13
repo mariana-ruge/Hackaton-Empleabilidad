@@ -6,13 +6,24 @@ export type Esfuerzo = 'low' | 'medium' | 'high';
 
 export class RespuestaIAInvalida extends Error {}
 
+export interface ClienteIA {
+  readonly modelo: string;
+  generar<S extends z.ZodType>(
+    sistema: string,
+    usuario: string,
+    esquema: S,
+    esfuerzo: Esfuerzo,
+    maxTokens?: number,
+  ): Promise<z.infer<S>>;
+}
+
 /**
  * Cliente único hacia Claude (Messages API).
  * - Salida estructurada validada con Zod (output_config.format): no hay que extraer JSON del texto.
  * - Fallback del lado del servidor si el modelo declina la solicitud (fallbacks: "default").
  * - Los reintentos por red/429 los hace el SDK; aquí no se reintenta.
  */
-export class ClaudeCliente {
+export class ClaudeCliente implements ClienteIA {
   private readonly client: Anthropic;
 
   constructor(

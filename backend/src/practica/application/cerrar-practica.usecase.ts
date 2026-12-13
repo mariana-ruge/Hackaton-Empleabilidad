@@ -1,6 +1,6 @@
 import { Inject, Injectable, Logger, NotFoundException, Optional } from '@nestjs/common';
 import { DatosSinteticosStore } from '../../shared/infrastructure/datos-sinteticos.store';
-import { analizarLenguajeClaro } from '../domain/lenguaje-claro.service';
+import { analizarLenguajeClaro, detectarTratoHostil } from '../domain/lenguaje-claro.service';
 import { ProveedorIAPort, SesionRepositoryPort, TOKENS } from '../domain/ports';
 import { RedAdaptativaProfunda } from '../infrastructure/llm/red-adaptativa.mlp';
 import { ModeloHabilidadesAcompanamiento } from '../infrastructure/llm/habilidades-acompanamiento.mlp';
@@ -46,20 +46,65 @@ export class CerrarPracticaUseCase {
       );
     }
 
+    const analisisHostil = detectarTratoHostil(mensajesServidor);
+    const huboMalTrato =
+      analisisHostil.hostil ||
+      (evaluacion.puntajes.contener <= 1 && evaluacion.satisfaccion_simulada_final <= 20);
+
+    // Calibración estricta ante groserías, insultos o desprecio ciudadano
+    if (analisisHostil.hostil) {
+      evaluacion = {
+        ...evaluacion,
+        satisfaccion_simulada_final: Math.min(evaluacion.satisfaccion_simulada_final, 10),
+        puntajes: {
+          hacer: Math.min(evaluacion.puntajes.hacer, 1),
+          contener: 0,
+          solucionar: Math.min(evaluacion.puntajes.solucionar, 1),
+          reaccionar: Math.min(evaluacion.puntajes.reaccionar, 1),
+        },
+        feedback: {
+          ...evaluacion.feedback,
+          fortaleza:
+            'Completaste la simulación; el foco prioritario es garantizar trato digno y respetuoso en cada turno.',
+          mejora: `Se detectó trato irrespetuoso u hostil (${analisisHostil.coincidencias.join(', ')}). Evita descalificar o confrontar a la ciudadanía: escucha, valida y orienta con calma.`,
+        },
+      };
+    } else if (huboMalTrato) {
+      evaluacion = {
+        ...evaluacion,
+        puntajes: {
+          ...evaluacion.puntajes,
+          hacer: Math.min(evaluacion.puntajes.hacer, 2),
+          reaccionar: Math.min(evaluacion.puntajes.reaccionar, 1),
+        },
+      };
+    }
+
     const turnosVoz = sesion.turnos
       .filter((t) => t.rol === 'servidor' && t.tonoVoz)
       .map((t) => t.tonoVoz!);
 
-    const resumenVoz =
+    const prosodiaCruda =
       turnosVoz.length > 0
-        ? {
-            turnosConVoz: turnosVoz.length,
-            puntajeProsodiaPromedio: Number(
-              (turnosVoz.reduce((s, v) => s + v.puntajeProsodia, 0) / turnosVoz.length).toFixed(1),
-            ),
-            tonoUltimoTurno: turnosVoz[turnosVoz.length - 1].etiqueta,
-            recomendacionVoz: turnosVoz[turnosVoz.length - 1].recomendacionVoz,
-          }
+        ? Number((turnosVoz.reduce((s, v) => s + v.puntajeProsodia, 0) / turnosVoz.length).toFixed(1))
+        : null;
+
+    const resumenVoz =
+      turnosVoz.length > 0 && prosodiaCruda !== null
+        ? huboMalTrato
+          ? {
+              turnosConVoz: turnosVoz.length,
+              puntajeProsodiaPromedio: Math.min(prosodiaCruda, 1.2),
+              tonoUltimoTurno: 'Trato hostil o sin contención (el volumen no compensa el mensaje)',
+              recomendacionVoz:
+                'Aunque el volumen o ritmo vocal sean estables, el mensaje resultó hostil o poco respetuoso. La serenidad vocal debe ir acompañada de palabras respetuosas y empatía.',
+            }
+          : {
+              turnosConVoz: turnosVoz.length,
+              puntajeProsodiaPromedio: prosodiaCruda,
+              tonoUltimoTurno: turnosVoz[turnosVoz.length - 1].etiqueta,
+              recomendacionVoz: turnosVoz[turnosVoz.length - 1].recomendacionVoz,
+            }
         : null;
 
     // Si predominó un tono tenso o elevado en voz, aplica tope en el eje Contener
@@ -89,6 +134,10 @@ export class CerrarPracticaUseCase {
     const habilidadesDesarrolladas = this.modeloHabilidades?.evaluarConversacion(
       mensajesServidor,
       resumenVoz?.puntajeProsodiaPromedio,
+      {
+        tratoHostil: analisisHostil.hostil,
+        satisfaccionFinal: evaluacion.satisfaccion_simulada_final,
+      },
     ) ?? null;
 
     // Ley 1581: borrar la conversación inmediatamente al cerrar

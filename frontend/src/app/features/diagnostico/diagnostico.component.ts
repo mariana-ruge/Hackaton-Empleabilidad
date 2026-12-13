@@ -46,6 +46,10 @@ export class DiagnosticoComponent implements OnInit {
   readonly meta = META;
 
   readonly capacidades = computed<Capacidades | null>(() => this.store.resumen()?.capacidades.actual ?? null);
+  readonly nivelActualIdx = computed(() => {
+    const actual = this.store.resumen()?.capacidades?.nivel;
+    return this.niveles.findIndex((n) => n.nivel === actual);
+  });
   readonly pregunta = computed(() => this.preguntas()[this.indice()] ?? null);
   readonly fortalezas = computed(() => this.reporte((v) => v >= META, FORTALEZA, true));
   readonly oportunidades = computed(() => this.reporte((v) => v < META, OPORTUNIDAD, false));

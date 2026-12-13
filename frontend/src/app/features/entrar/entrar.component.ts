@@ -37,12 +37,12 @@ const ROLES = {
   `,
   styles: `
     .entrar { max-width: 980px; margin: 0 auto; padding: 3.5rem 1.25rem; position: relative; }
-    .entrar::before { content: ''; position: fixed; inset: 0 0 auto 0; height: 5px; background: linear-gradient(90deg, var(--color-rojo-vivo) 0 60%, var(--color-amarillo) 60% 80%, var(--color-azul) 80%); }
+    .entrar::before { content: ''; position: fixed; inset: 0 0 auto 0; height: 5px; background: linear-gradient(90deg, var(--color-amarillo) 0 50%, var(--color-azul) 50% 75%, var(--color-rojo-vivo) 75% 100%); }
     .logo-completo { display: block; width: min(100%, 520px); height: auto; margin: 0 0 1.75rem -0.5rem; }
     h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); max-width: 680px; }
     .roles { display: grid; gap: var(--espacio); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); margin: 1.75rem 0; }
-    .rol { flex-direction: column; align-items: flex-start; gap: 0.5rem; text-align: left; background: #fff; color: var(--color-texto); font-weight: 400; margin: 0; padding: 1.5rem; border-radius: var(--radio); min-height: 230px; }
-    .rol:hover { background: #fff; border-color: var(--color-rojo-vivo); }
+    .rol { flex-direction: column; align-items: flex-start; gap: 0.5rem; text-align: left; background: var(--color-superficie); color: var(--color-texto); font-weight: 400; margin: 0; padding: 1.5rem; border-radius: var(--radio); min-height: 230px; }
+    .rol:hover { background: var(--color-superficie-alt); border-color: var(--color-rojo-vivo); }
     .rol strong { color: var(--color-primario); font-size: 1.2rem; }
     .icono { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: var(--fondo-rojo); color: var(--color-rojo); margin-bottom: 0.25rem; }
     .ir { margin-top: auto; display: inline-flex; align-items: center; gap: 0.35rem; color: var(--color-rojo); font-weight: 700; }

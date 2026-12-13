@@ -148,7 +148,7 @@ export function insignias(entrada: { practicas: PracticaResumen[]; retosCorrecto
 export interface EtapaRuta {
   numero: number;
   nombre: string;
-  minutos: number;
+  minutos: number | null;
   objetivo: string;
   actividades: string;
   avance: number;
@@ -168,21 +168,21 @@ export function rutaAprendizaje(e: {
   const r = (v: number) => Math.max(0, Math.min(100, Math.round(v)));
   const datos: Array<Omit<EtapaRuta, 'estado'>> = [
     {
-      numero: 1, nombre: 'Diagnóstico', minutos: 20,
+      numero: 1, nombre: 'Diagnóstico', minutos: 10,
       objetivo: 'Identificar tu línea base en capacidades técnicas, socioemocionales y estratégicas.',
       actividades: 'Evaluación inicial de 12 casos prácticos.',
       avance: e.tieneDiagnostico ? 100 : 0, accion: { texto: 'Hacer diagnóstico', ruta: '/diagnostico' },
     },
     {
-      numero: 2, nombre: 'Aprendizaje', minutos: 45,
-      objetivo: 'Dominar principios de lenguaje claro, empatía y protocolos de atención.',
-      actividades: `${e.capsulasTotal} cápsulas interactivas y guía de servicio.`,
+      numero: 2, nombre: 'Aprendizaje', minutos: 270,
+      objetivo: 'Dominar principios de lenguaje claro, empatía y protocolos de atención en 3 sesiones de 90 min (4,5 horas de formación).',
+      actividades: `3 sesiones de 90 min (4,5 h), ${e.capsulasTotal} cápsulas interactivas y guía de servicio.`,
       avance: r((e.capsulasCompletadas / Math.max(1, e.capsulasTotal)) * 100), accion: { texto: 'Ver cápsulas', ruta: '/retos' },
     },
     {
-      numero: 3, nombre: 'Certificación', minutos: 20,
-      objetivo: 'Validar tus conocimientos y obtener la insignia institucional de Cuidador de la Confianza.',
-      actividades: 'Asistir a 3 sesiones del programa en el año.',
+      numero: 3, nombre: 'Certificación', minutos: null,
+      objetivo: 'Descargar tu certificación institucional e insignias de Cuidador de la Confianza.',
+      actividades: 'Descarga tu certificado e insignias al completar las 3 sesiones de 90 min (4,5 h).',
       avance: e.certificado ? 100 : r((e.sesionesAnio / 3) * 100), accion: { texto: 'Ver mi perfil', ruta: '/perfil' },
     },
     {
@@ -211,9 +211,9 @@ export function rutaAprendizaje(e: {
   return { etapas, avance: Math.round(etapas.reduce((s, x) => s + x.avance, 0) / etapas.length) };
 }
 
-/** Horas de aprendizaje estimadas (no medidas): minutos de referencia por actividad. */
+/** Horas de aprendizaje estimadas (no medidas): 3 sesiones de 90 min = 4,5 h de formación. */
 export function horasEstimadas(e: { practicas: number; retos: number; minutosCapsulas: number; diagnosticos: number; sesionesPrograma: number }) {
-  const minutos = e.practicas * 5 + e.retos * 3 + e.minutosCapsulas + e.diagnosticos * 20 + e.sesionesPrograma * 120;
+  const minutos = e.practicas * 5 + e.retos * 3 + e.minutosCapsulas + e.diagnosticos * 10 + e.sesionesPrograma * 90;
   return Math.round((minutos / 60) * 10) / 10;
 }
 

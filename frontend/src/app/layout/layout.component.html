@@ -72,12 +72,47 @@
 
       <div class="acciones">
         @if (rol() === 'cuidador' && store.resumen(); as r) {
-          <span class="chip amarillo indicador" title="Semanas seguidas con actividad"><pc-icono nombre="fuego" [tam]="16" /> {{ r.logros.rachaSemanas }} sem.</span>
+          <div class="desplegable">
+            <button
+              type="button"
+              class="chip amarillo indicador racha-btn"
+              (click)="rachaAbierta.set(!rachaAbierta()); avisosAbierto.set(false); usuarioAbierto.set(false)"
+              [attr.aria-expanded]="rachaAbierta()"
+              [attr.title]="diasActivosTexto() ? 'Racha activa esta semana: ' + diasActivosTexto() : 'Ver días de tu racha semanal'"
+            >
+              <pc-icono nombre="fuego" [tam]="16" /> {{ r.logros.rachaSemanas }} sem.
+            </button>
+            @if (rachaAbierta()) {
+              <div class="panel panel-racha" role="dialog" aria-label="Días de la racha semanal">
+                <div class="fila entre">
+                  <p class="negrita">Racha semanal</p>
+                  <span class="chip amarillo">{{ r.logros.rachaSemanas }} sem.</span>
+                </div>
+                <p class="mini suave">Actividad de esta semana (lunes a domingo):</p>
+                <div class="racha-semana">
+                  @for (d of r.logros.rachaDiasSemana ?? []; track d.fecha) {
+                    <div class="racha-dia" [class.activo]="d.activo" [class.hoy]="d.esHoy" [attr.title]="d.dia + ' (' + d.fecha + ')'">
+                      <span class="racha-circulo" aria-hidden="true">{{ d.activo ? '🔥' : '·' }}</span>
+                      <span class="racha-etiqueta">{{ d.dia }}</span>
+                      @if (d.esHoy) { <span class="racha-hoy">Hoy</span> }
+                    </div>
+                  }
+                </div>
+                <p class="mini suave racha-resumen">
+                  @if (diasActivosTexto()) {
+                    Días con racha esta semana: <strong>{{ diasActivosTexto() }}</strong>.
+                  } @else {
+                    Aún sin actividad esta semana. Completa un reto o práctica hoy para mantener tu racha.
+                  }
+                </p>
+              </div>
+            }
+          </div>
           <span class="chip indicador" title="Retos completados"><pc-icono nombre="rayo" [tam]="16" /> {{ r.logros.retosCompletados }} retos</span>
         }
         @if (rol() === 'cuidador') {
           <div class="desplegable">
-            <button class="icono-btn" (click)="avisosAbierto.set(!avisosAbierto()); usuarioAbierto.set(false)" [attr.aria-expanded]="avisosAbierto()"
+            <button class="icono-btn" (click)="avisosAbierto.set(!avisosAbierto()); rachaAbierta.set(false); usuarioAbierto.set(false)" [attr.aria-expanded]="avisosAbierto()"
               [attr.aria-label]="'Avisos: ' + avisos().length + ' pendientes'">
               <pc-icono nombre="campana" />
               @if (avisos().length) { <span class="contador">{{ avisos().length }}</span> }
@@ -97,11 +132,20 @@
             }
           </div>
         }
+        <button
+          class="icono-btn tema-btn"
+          type="button"
+          (click)="alternarTema()"
+          [attr.aria-label]="temaOscuro() ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'"
+          [attr.title]="temaOscuro() ? 'Tema claro' : 'Tema oscuro'"
+        >
+          {{ temaOscuro() ? '☀️' : '🌙' }}
+        </button>
         <a class="icono-btn" routerLink="/consultar" aria-label="Ayuda: consultar protocolos"><pc-icono nombre="ayuda" /></a>
 
         @if (auth.usuario(); as u) {
           <div class="desplegable">
-            <button class="usuario" (click)="usuarioAbierto.set(!usuarioAbierto()); avisosAbierto.set(false)" [attr.aria-expanded]="usuarioAbierto()" aria-label="Menú de usuario">
+            <button class="usuario" (click)="usuarioAbierto.set(!usuarioAbierto()); rachaAbierta.set(false); avisosAbierto.set(false)" [attr.aria-expanded]="usuarioAbierto()" aria-label="Menú de usuario">
               <span class="avatar" aria-hidden="true">{{ iniciales() }}</span>
               <span class="quien"><strong>{{ u.alias }}</strong><span>{{ u.cargo }}</span></span>
               <pc-icono nombre="abajo" [tam]="16" />

@@ -1,7 +1,7 @@
 import { Logger } from '@nestjs/common';
 import { z } from 'zod';
 import { normalizar } from '../../shared/domain/tipos';
-import { ClaudeCliente, conRespaldo } from '../../shared/infrastructure/ia/claude.cliente';
+import { ClienteIA, conRespaldo } from '../../shared/infrastructure/ia/claude.cliente';
 import { Consejo, ConsejeroPort, SIN_FUENTE_TRAMITE } from '../domain/consejo';
 import { WikiDoc } from '../domain/wiki';
 
@@ -106,11 +106,11 @@ export class ConsejeroClaude implements ConsejeroPort {
   private readonly log = new Logger('IA');
 
   constructor(
-    private readonly claude: ClaudeCliente,
+    private readonly claude: ClienteIA,
     private readonly prompt: string,
     private readonly respaldo: ConsejeroPort,
   ) {
-    this.nombre = `claude:${claude.modelo}`;
+    this.nombre = `ia:${claude.modelo}`;
   }
 
   aconsejar(caso: string, docs: WikiDoc[]): Promise<Consejo> {

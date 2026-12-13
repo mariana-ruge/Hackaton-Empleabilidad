@@ -1,7 +1,7 @@
 import { Logger } from '@nestjs/common';
 import { z } from 'zod';
 import { normalizar } from '../../shared/domain/tipos';
-import { ClaudeCliente, conRespaldo } from '../../shared/infrastructure/ia/claude.cliente';
+import { ClienteIA, conRespaldo } from '../../shared/infrastructure/ia/claude.cliente';
 import { AsistentePort, RespuestaAsistente, WikiDoc } from '../domain/wiki';
 
 const PALABRAS_VACIAS = new Set(['para', 'como', 'cómo', 'cuál', 'cual', 'qué', 'que', 'debo', 'hacer', 'una', 'unos', 'unas', 'cuando', 'cuándo', 'donde', 'dónde', 'tiene', 'esta', 'este', 'sobre', 'entre', 'desde', 'hasta']);
@@ -29,11 +29,11 @@ export class AsistenteClaude implements AsistentePort {
   private readonly log = new Logger('IA');
 
   constructor(
-    private readonly claude: ClaudeCliente,
+    private readonly claude: ClienteIA,
     private readonly prompt: string,
     private readonly respaldo: AsistentePort,
   ) {
-    this.nombre = `claude:${claude.modelo}`;
+    this.nombre = `ia:${claude.modelo}`;
   }
 
   responder(pregunta: string, docs: WikiDoc[]): Promise<RespuestaAsistente> {

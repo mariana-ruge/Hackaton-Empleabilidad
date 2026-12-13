@@ -4,7 +4,7 @@ import { config } from '../shared/infrastructure/config';
 import { Contenido } from '../shared/infrastructure/contenido/contenido';
 import { CONTENIDO } from '../shared/infrastructure/contenido/contenido.module';
 import { PG_POOL } from '../shared/infrastructure/database/database.module';
-import { ClaudeCliente } from '../shared/infrastructure/ia/claude.cliente';
+import { ClienteIA } from '../shared/infrastructure/ia/claude.cliente';
 import { CLAUDE } from '../shared/infrastructure/ia/ia.module';
 import { CerrarPractica } from './application/cerrar-practica';
 import { EnviarMensaje } from './application/enviar-mensaje';
@@ -37,13 +37,13 @@ import { FiltroPii } from './infrastructure/privacy/filtro-pii';
     { provide: T.FILTRO_PII, useFactory: () => new FiltroPii() },
     {
       provide: T.CIUDADANO,
-      useFactory: (claude: ClaudeCliente | null, c: Contenido) =>
+      useFactory: (claude: ClienteIA | null, c: Contenido) =>
         claude ? new CiudadanoClaude(claude, c.prompts.ciudadano, new CiudadanoDemo()) : new CiudadanoDemo(),
       inject: [CLAUDE, CONTENIDO],
     },
     {
       provide: T.EVALUADOR,
-      useFactory: (claude: ClaudeCliente | null, c: Contenido) => {
+      useFactory: (claude: ClienteIA | null, c: Contenido) => {
         const demo = new EvaluadorDemo(c.reglas.recomendacionPorEje);
         return claude ? new EvaluadorClaude(claude, c.prompts.evaluador, c.rubrica, demo) : demo;
       },

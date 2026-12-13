@@ -26,7 +26,7 @@ button, .boton {
   padding: 0 1.2rem;
   border: 1px solid transparent;
   border-radius: 999px;
-  background: var(--color-primario);
+  background: var(--color-boton-primario);
   color: #fff;
   font: inherit;
   font-weight: 600;
@@ -38,11 +38,11 @@ button, .boton {
   gap: 0.5rem;
   transition: background 0.15s, border-color 0.15s;
 }
-button:hover, .boton:hover { background: var(--color-primario-oscuro); }
+button:hover, .boton:hover { background: var(--color-boton-primario-hover); }
 button:disabled { opacity: 0.55; cursor: not-allowed; }
-button.rojo, .boton.rojo { background: var(--color-rojo); }
-button.rojo:hover, .boton.rojo:hover { background: #9c1712; }
-button.secundario, .boton.secundario { background: #fff; color: var(--color-primario); border-color: var(--color-borde); }
+button.rojo, .boton.rojo { background: var(--color-rojo-vivo); color: #fff; }
+button.rojo:hover, .boton.rojo:hover { background: #b81d18; }
+button.secundario, .boton.secundario { background: var(--color-superficie); color: var(--color-primario); border-color: var(--color-borde); }
 button.secundario:hover, .boton.secundario:hover { background: var(--fondo-gris); }
 button.texto, .boton.texto { background: transparent; color: var(--color-rojo); padding: 0 0.25rem; min-height: 32px; }
 button.texto:hover, .boton.texto:hover { background: transparent; text-decoration: underline; }
@@ -54,14 +54,14 @@ input, select, textarea {
   border: 1px solid var(--color-borde);
   border-radius: var(--radio-sm);
   width: 100%;
-  background: #fff;
+  background: var(--color-superficie);
   color: var(--color-texto);
 }
 label { font-weight: 600; display: block; margin-bottom: 0.25rem; }
 
 table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: 0.85rem 1.25rem; border-bottom: 1px solid var(--color-borde); }
-th { font-size: 0.8rem; font-weight: 600; color: var(--color-texto-suave); background: #fafbfc; }
+th { font-size: 0.8rem; font-weight: 600; color: var(--color-texto-suave); background: var(--color-superficie-alt); }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }

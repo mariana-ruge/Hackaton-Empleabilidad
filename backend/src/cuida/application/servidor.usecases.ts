@@ -21,11 +21,30 @@ import { calificarCurso } from '../domain/cursos';
 import { PgCuidaRepositorio } from '../infrastructure/pg-cuida.repositorio';
 
 const MESES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+const DIAS_SEMANA = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'] as const;
 const DIA_MS = 86_400_000;
 const PRACTICAS_RECIENTES = 5;
 
 const diaClave = (d: Date) => d.toISOString().slice(0, 10);
 const mesClave = (d: Date) => `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
+
+function diasRachaSemana(fechas: Date[], ahora: Date) {
+  const hoyUtc = new Date(Date.UTC(ahora.getUTCFullYear(), ahora.getUTCMonth(), ahora.getUTCDate()));
+  const offsetLunes = (hoyUtc.getUTCDay() + 6) % 7;
+  const inicioSemana = new Date(hoyUtc.getTime() - offsetLunes * DIA_MS);
+  const clavesActivas = new Set(fechas.map((f) => diaClave(f)));
+
+  return DIAS_SEMANA.map((dia, idx) => {
+    const fecha = new Date(inicioSemana.getTime() + idx * DIA_MS);
+    const clave = diaClave(fecha);
+    return {
+      dia,
+      fecha: clave,
+      activo: clavesActivas.has(clave),
+      esHoy: idx === offsetLunes,
+    };
+  });
+}
 
 /** Quién puede ver el resumen individual de un servidor: él mismo, su líder (si consintió) o la Dirección. */
 export function puedeVerServidor(u: Usuario, objetivo: { id: number; entidadId: number; consentimiento: boolean; rol: string }) {
@@ -132,6 +151,7 @@ export class ResumenServidor {
         insignias: listaInsignias,
         obtenidas: listaInsignias.filter((i) => i.obtenida).length,
         rachaSemanas: rachaSemanal(fechasActividad, ahora),
+        rachaDiasSemana: diasRachaSemana(fechasActividad, ahora),
         retosCompletados: retos.length,
         certificaciones: certificaciones.length,
       },

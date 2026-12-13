@@ -4,7 +4,7 @@ import { FiltroPii } from '../practica/infrastructure/privacy/filtro-pii';
 import { Contenido } from '../shared/infrastructure/contenido/contenido';
 import { CONTENIDO } from '../shared/infrastructure/contenido/contenido.module';
 import { PG_POOL } from '../shared/infrastructure/database/database.module';
-import { ClaudeCliente } from '../shared/infrastructure/ia/claude.cliente';
+import { ClienteIA } from '../shared/infrastructure/ia/claude.cliente';
 import { CLAUDE } from '../shared/infrastructure/ia/ia.module';
 import { ConsultarWiki, GestionarWiki, PedirConsejo, PreguntarAsistente } from './application/wiki.usecases';
 import { CONSEJERO, ConsejeroPort } from './domain/consejo';
@@ -19,7 +19,7 @@ import { PgWikiRepositorio, WikiController } from './infrastructure/wiki.adapter
     { provide: WIKI_TOKENS.REPO, useFactory: (pool: Pool) => new PgWikiRepositorio(pool), inject: [PG_POOL] },
     {
       provide: WIKI_TOKENS.ASISTENTE,
-      useFactory: (claude: ClaudeCliente | null, c: Contenido) =>
+      useFactory: (claude: ClienteIA | null, c: Contenido) =>
         claude ? new AsistenteClaude(claude, c.prompts.asistente, new AsistenteDemo()) : new AsistenteDemo(),
       inject: [CLAUDE, CONTENIDO],
     },
@@ -32,7 +32,7 @@ import { PgWikiRepositorio, WikiController } from './infrastructure/wiki.adapter
     },
     {
       provide: CONSEJERO,
-      useFactory: (claude: ClaudeCliente | null, c: Contenido) =>
+      useFactory: (claude: ClienteIA | null, c: Contenido) =>
         claude ? new ConsejeroClaude(claude, c.prompts.consejero, new ConsejeroDemo()) : new ConsejeroDemo(),
       inject: [CLAUDE, CONTENIDO],
     },

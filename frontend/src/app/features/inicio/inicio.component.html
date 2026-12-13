@@ -36,7 +36,7 @@
           <h2>{{ etapaActual() ? etapaActual()!.numero + '. ' + etapaActual()!.nombre : 'Ruta completada' }}</h2>
           <p class="pequeno suave">{{ etapaActual()?.objetivo ?? 'Sigue practicando para mantener lo aprendido.' }}</p>
           <div class="barra rojo"><span [style.width.%]="etapaActual()?.avance ?? 100"></span></div>
-          <div class="fila entre pie-meta"><span>{{ etapaActual()?.avance ?? 100 }}% de la etapa</span><span>{{ etapaActual()?.minutos ?? 0 }} min</span></div>
+          <div class="fila entre pie-meta"><span>{{ etapaActual()?.avance ?? 100 }}% de la etapa</span>@if (etapaActual()?.minutos != null) {<span>{{ etapaActual()!.minutos }} min</span>}</div>
         </article>
 
         <!-- Reto del día -->
@@ -64,7 +64,7 @@
             <p>{{ desarrolladas() }} habilidades fortalecidas</p>
           </div>
           <h2>Certificación Cuidador de la Confianza {{ anio }}</h2>
-          <p class="pequeno suave">Asiste a 3 sesiones del programa en el año.</p>
+          <p class="pequeno suave">Asiste a 3 sesiones de 90 min (4,5 horas de formación en total).</p>
           <div class="barra verde"><span [style.width.%]="r.progreso.certificadoAnio ? 100 : (r.progreso.sesionesAnio / 3) * 100"></span></div>
           <div class="fila entre pie-meta"><span>{{ r.progreso.certificadoAnio ? 3 : r.progreso.sesionesAnio }} de 3 sesiones</span><span>{{ r.progreso.certificadoAnio ? 'Completado' : 'En curso' }}</span></div>
         </a>
