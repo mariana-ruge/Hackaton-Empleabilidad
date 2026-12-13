@@ -1,0 +1,447 @@
+{
+  "info": {
+    "_postman_id": "8a4f2c90-7b1e-4d5a-9e2b-5c3f8d1a2e40",
+    "name": "SAVIA · Práctica Confianza — API RESTful e Integraciones (Alcaldía Mayor de Bogotá)",
+    "description": "Colección oficial Postman v2.1 para evaluar la interoperabilidad RESTful de SAVIA (Cuidadores de la Confianza 2.0 — Secretaría General de la Alcaldía Mayor de Bogotá).\n\nVariables incluidas:\n- `baseUrl`: `https://hackaton-empleabilidad.vercel.app/api` (cámbiala a `http://localhost:3000` para pruebas locales).\n- `demoServidor`: `demo-servidor` (Rol: Servidor Público / Cuidador)\n- `demoLider`: `demo-lider` (Rol: Líder de Entidad)\n- `demoDireccion`: `demo-direccion` (Rol: Dirección Distrital de Calidad del Servicio)\n\nEn producción el header `x-demo-user` se reemplaza por Bearer JWT OIDC de Microsoft Entra ID.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://hackaton-empleabilidad.vercel.app/api",
+      "type": "string"
+    },
+    {
+      "key": "demoServidor",
+      "value": "demo-servidor",
+      "type": "string"
+    },
+    {
+      "key": "demoLider",
+      "value": "demo-lider",
+      "type": "string"
+    },
+    {
+      "key": "demoDireccion",
+      "value": "demo-direccion",
+      "type": "string"
+    },
+    {
+      "key": "practicaId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "sesionVozId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 · Salud, Identidad e Interoperabilidad OIDC",
+      "item": [
+        {
+          "name": "GET /salud — Healthcheck (IA + PostgreSQL Neon)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/salud",
+            "description": "Verifica disponibilidad de la API, proveedor de IA activo (Gemini) y conexión a PostgreSQL."
+          }
+        },
+        {
+          "name": "GET /usuarios-demo — Perfiles de demostración por rol",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/usuarios-demo",
+            "description": "Lista los 3 roles disponibles para pruebas (Servidor Público, Líder de Entidad y Dirección Distrital)."
+          }
+        },
+        {
+          "name": "GET /yo — Perfil autenticado y registro de uso activo",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "x-demo-user", "value": "{{demoServidor}}" }
+            ],
+            "url": "{{baseUrl}}/yo"
+          }
+        },
+        {
+          "name": "POST /yo/consentimiento — Consentimiento Ley 1581 de 2012",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "x-demo-user", "value": "{{demoServidor}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{}" },
+            "url": "{{baseUrl}}/yo/consentimiento"
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 · Simulador IA de Atención Ciudadana (Chat)",
+      "item": [
+        {
+          "name": "POST /practicas — Iniciar simulación adaptativa",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200 || pm.response.code === 201) {",
+                  "  const data = pm.response.json();",
+                  "  if (data.practicaId) pm.collectionVariables.set('practicaId', data.practicaId);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "x-demo-user", "value": "{{demoServidor}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{}" },
+            "url": "{{baseUrl}}/practicas",
+            "description": "Inicia una práctica adaptada al eje más débil del servidor y guarda automáticamente `practicaId` en las variables de la colección."
+          }
+        },
+        {
+          "name": "POST /practicas/:id/mensajes — Enviar turno al ciudadano IA",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "x-demo-user", "value": "{{demoServidor}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"texto\": \"Buenos días, comprendo su molestia por la espera. Con mucho gusto revisamos juntos su solicitud paso a paso para darle una respuesta clara hoy mismo.\"\n}"
+            },
+            "url": "{{baseUrl}}/practicas/{{practicaId}}/mensajes"
+          }
+        },
+        {
+          "name": "POST /practicas/:id/cerrar — Evaluar con rúbrica 4 ejes y borrar chat (Ley 1581)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "x-demo-user", "value": "{{demoServidor}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{}" },
+            "url": "{{baseUrl}}/practicas/{{practicaId}}/cerrar"
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 · Simulador por Voz + Redes Neuronales (Prosodia y Reentrenamiento)",
+      "item": [
+        {
+          "name": "GET /voz/ia/estado — Telemetría de redes neuronales y anti-alucinación",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "x-demo-user", "value": "{{demoDireccion}}" }
+            ],
+            "url": "{{baseUrl}}/voz/ia/estado"
+          }
+        },
+        {
+          "name": "GET /voz/casos — Catálogo de 27 casos del Manual V3",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "x-demo-user", "value": "{{demoServidor}}" }
+            ],
+            "url": "{{baseUrl}}/voz/casos"
+          }
+        },
+        {
+          "name": "POST /voz/practicas — Iniciar sesión multimodal por voz",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200 || pm.response.code === 201) {",
+                  "  const data = pm.response.json();",
+                  "  if (data.sesionId) pm.collectionVariables.set('sesionVozId', data.sesionId);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "x-demo-user", "value": "{{demoServidor}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{}" },
+            "url": "{{baseUrl}}/voz/practicas"
+          }
+        },
+        {
+          "name": "POST /voz/practicas/:id/mensajes — Turno con vector prosódico (sin audio crudo)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "x-demo-user", "value": "{{demoServidor}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mensaje\": \"Buenos días, pase por favor al módulo preferencial. Tómese su tiempo, le escucho con atención y le explico con total claridad los pasos.\",\n  \"metricasVoz\": {\n    \"rmsPromedio\": 0.22,\n    \"picosVolumen\": 0,\n    \"variabilidadTonoHz\": 42,\n    \"palabrasPorMinuto\": 128,\n    \"duracionSegundos\": 7.5,\n    \"relacionSilencio\": 0.24\n  }\n}"
+            },
+            "url": "{{baseUrl}}/voz/practicas/{{sesionVozId}}/mensajes"
+          }
+        },
+        {
+          "name": "POST /voz/practicas/:id/cerrar — Evaluación híbrida + 7 habilidades neuronales",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "x-demo-user", "value": "{{demoServidor}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{}" },
+            "url": "{{baseUrl}}/voz/practicas/{{sesionVozId}}/cerrar"
+          }
+        },
+        {
+          "name": "POST /voz/casos/configurar — Configurar ciudadano sintético a medida",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "x-demo-user", "value": "{{demoLider}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Don Ernesto\",\n  \"edad\": 72,\n  \"canal\": \"presencial\",\n  \"contexto\": \"Persona mayor que consulta descuento en impuesto predial en SuperCADE CAD\",\n  \"necesidad_real\": \"Obtener recibo predial impreso con descuento por pronto pago\",\n  \"emocion_inicial\": 7,\n  \"enfoque_diferencial\": \"persona_mayor\"\n}"
+            },
+            "url": "{{baseUrl}}/voz/casos/configurar"
+          }
+        },
+        {
+          "name": "POST /voz/ia/reentrenar — Reentrenamiento neuronal en línea (Backpropagation)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "x-demo-user", "value": "{{demoDireccion}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"epocas\": 120,\n  \"muestras\": [\n    {\n      \"texto\": \"Tómese su tiempo, le escucho atentamente y le aseguro con claridad cada paso de su trámite.\",\n      \"perfil\": \"referente\"\n    }\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/voz/ia/reentrenar"
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 · Ruta CUIDA (Diagnóstico, Retos, Cápsulas y Cursos)",
+      "item": [
+        {
+          "name": "GET /cuida/resumen — Resumen integral de capacidades, ruta (4,5 h) y racha",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "x-demo-user", "value": "{{demoServidor}}" }
+            ],
+            "url": "{{baseUrl}}/cuida/resumen"
+          }
+        },
+        {
+          "name": "GET /cuida/diagnostico — Obtener 5 casos del desafío diagnóstico",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "x-demo-user", "value": "{{demoServidor}}" }
+            ],
+            "url": "{{baseUrl}}/cuida/diagnostico"
+          }
+        },
+        {
+          "name": "GET /cuida/retos/hoy — Reto diario de microaprendizaje",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "x-demo-user", "value": "{{demoServidor}}" }
+            ],
+            "url": "{{baseUrl}}/cuida/retos/hoy"
+          }
+        },
+        {
+          "name": "GET /cuida/capsulas — Cápsulas formativas por dimensión",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "x-demo-user", "value": "{{demoServidor}}" }
+            ],
+            "url": "{{baseUrl}}/cuida/capsulas"
+          }
+        },
+        {
+          "name": "GET /cuida/cursos — Catálogo de cursos e insignias",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "x-demo-user", "value": "{{demoServidor}}" }
+            ],
+            "url": "{{baseUrl}}/cuida/cursos"
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 · Wiki RAG y Consejero IA con Enlaces Institucionales",
+      "item": [
+        {
+          "name": "GET /wiki — Listar protocolos oficiales aprobados",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "x-demo-user", "value": "{{demoServidor}}" }
+            ],
+            "url": "{{baseUrl}}/wiki"
+          }
+        },
+        {
+          "name": "POST /wiki/preguntar — Consulta RAG estricta sin alucinación",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "x-demo-user", "value": "{{demoServidor}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pregunta\": \"¿Dónde debe consultar su EPS un ciudadano que desconoce su afiliación actual?\"\n}"
+            },
+            "url": "{{baseUrl}}/wiki/preguntar"
+          }
+        },
+        {
+          "name": "POST /wiki/consejo — Consejero IA (4 ejes + enlaces ADRES / entidades)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "x-demo-user", "value": "{{demoServidor}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"caso\": \"Ciudadano víctima del conflicto llega al SuperCADE consultando sobre su EPS porque desconoce su afiliación actual en salud.\"\n}"
+            },
+            "url": "{{baseUrl}}/wiki/consejo"
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 · Gestión de Entidad e Inteligencia Distrital (k-anonimato >= 5)",
+      "item": [
+        {
+          "name": "GET /gestion/entidad — KPIs y brechas de la entidad (Líder)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "x-demo-user", "value": "{{demoLider}}" }
+            ],
+            "url": "{{baseUrl}}/gestion/entidad"
+          }
+        },
+        {
+          "name": "GET /gestion/servidores — Seguimiento de servidores con consentimiento",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "x-demo-user", "value": "{{demoLider}}" }
+            ],
+            "url": "{{baseUrl}}/gestion/servidores"
+          }
+        },
+        {
+          "name": "GET /gestion/distrital — Centro de Inteligencia Distrital (Dirección)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "x-demo-user", "value": "{{demoDireccion}}" }
+            ],
+            "url": "{{baseUrl}}/gestion/distrital"
+          }
+        },
+        {
+          "name": "GET /tablero — los 4 Indicadores Oficiales del Reto (k >= 5)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "x-demo-user", "value": "{{demoDireccion}}" }
+            ],
+            "url": "{{baseUrl}}/tablero"
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 · Integraciones Externas (Power BI, LMS, Office 365, SIDEAP)",
+      "item": [
+        {
+          "name": "GET /gestion/reporte.csv — Exportación directa para Power BI / Datos Abiertos",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "x-demo-user", "value": "{{demoDireccion}}" }
+            ],
+            "url": "{{baseUrl}}/gestion/reporte.csv",
+            "description": "Endpoint de interoperabilidad para ingesta directa desde Power BI Desktop / Microsoft Fabric sin exponer datos individuales sin consentimiento."
+          }
+        },
+        {
+          "name": "POST /import/csv — Ingesta CSV desde LMS externo / asistencia Office 365",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "x-demo-user", "value": "{{demoDireccion}}" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "archivo",
+                  "type": "file",
+                  "src": "db/seed/ejemplos/asistencia_ejemplo.csv",
+                  "description": "CSV con columnas: cuidador_id, fecha (AAAA-MM-DD), curso_id"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/import/csv?tipo=asistencia",
+            "description": "Permite interoperar con registros de asistencia de Teams/Forms o calificaciones de plataformas LMS externas."
+          }
+        },
+        {
+          "name": "GET /casos — Auditoría de casos del simulador",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "x-demo-user", "value": "{{demoDireccion}}" }
+            ],
+            "url": "{{baseUrl}}/casos"
+          }
+        }
+      ]
+    }
+  ]
+}
