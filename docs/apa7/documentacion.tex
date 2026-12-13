@@ -1,0 +1,299 @@
+% Documentación técnica de SAVIA (Práctica Confianza) en normas APA, 7.ª edición.
+% Compilar:  pdflatex documentacion  ->  biber documentacion  ->  pdflatex documentacion (x2)
+% o subir esta carpeta (documentacion.tex + referencias.bib) a Overleaf.
+\documentclass[stu,12pt,a4paper,floatsintext,donotrepeattitle]{apa7}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
+\usepackage{csquotes}
+\usepackage[style=apa,backend=biber]{biblatex}
+\addbibresource{referencias.bib}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\title{SAVIA: Plataforma de práctica con inteligencia artificial para los Cuidadores de la Confianza de Bogotá}
+\shorttitle{SAVIA: Práctica Confianza}
+
+\authorsnames{David Santiago Lugo Corredor, Mariana Ruge Vargas}
+\authorsaffiliations{{Hackatón de Empleabilidad}}
+\course{Hackatón de Empleabilidad}
+\professor{Jurado del hackatón}
+\duedate{13 de diciembre de 2026}
+
+\abstract{SAVIA (Práctica Confianza) es una aplicación web progresiva, pensada primero para el celular, con la que los servidores públicos de Bogotá que atienden a la ciudadanía practican situaciones reales de atención en sesiones cortas frente a un ciudadano simulado por inteligencia artificial. Cada práctica se evalúa con una rúbrica de cuatro ejes y devuelve retroalimentación concreta: una fortaleza, una mejora, una frase alternativa, una microtarea y la fuente normativa que la respalda. La plataforma organiza el aprendizaje en cursos que se aprueban con un test, insignias que se ganan practicando, retos diarios y una ruta hacia la certificación anual de tres sesiones. Para la Dirección de Calidad calcula automáticamente los cuatro indicadores oficiales del programa (satisfacción, recurrencia, recordación y uso activo) con k-anonimidad mayor o igual a cinco. Técnicamente es un monolito modular en NestJS con arquitectura hexagonal, un cliente Angular 19 y PostgreSQL 16, desplegable con Docker y Kubernetes. La capa de inteligencia artificial admite Gemini y Claude y, si el proveedor falla, responde un modo determinista basado en reglas. Este documento describe el problema, la solución, la arquitectura, el tratamiento de datos personales conforme a la Ley 1581 de 2012, la estrategia de calidad y las limitaciones del prototipo.}
+
+\keywords{servicio a la ciudadanía, inteligencia artificial, simulación, gamificación, protección de datos, arquitectura hexagonal}
+
+\begin{document}
+\maketitle
+
+En Bogotá, los servidores que atienden a la ciudadanía en los SuperCADE, por teléfono y por canales virtuales participan en el programa \textit{Cuidadores de la Confianza}, que los forma en el modelo de servicio del Distrito. La formación ocurre en sesiones presenciales separadas por meses. Entre una sesión y la siguiente no hay práctica guiada ni seguimiento individual, y los indicadores con los que la Dirección de Calidad mide el programa se calculan a mano a partir de encuestas y listas de asistencia.
+
+SAVIA nace para cerrar esa brecha. Su objetivo es que cada servidor pueda practicar en pocos minutos, desde su celular o desde Microsoft Teams, los casos difíciles que describe el \textcite{manualservicio}: una persona mayor sin documentos, una gestante que pide atención preferencial, una víctima del conflicto armado, una caída de los sistemas o un ciudadano en crisis emocional. A la vez, la plataforma debe entregar a la Dirección de Calidad las cifras del programa sin hojas de cálculo y sin exponer datos individuales. Este documento describe la solución siguiendo las normas de la \textcite{apa2020}, séptima edición.
+
+\section{Planteamiento del problema}
+
+Se identificaron tres problemas concretos:
+
+\begin{enumerate}
+  \item \textbf{Falta de práctica entre sesiones.} El aprendizaje se concentra en la sesión presencial y se pierde con el tiempo. La evidencia sobre práctica distribuida \parencite{cepeda2006} y sobre el efecto de la evaluación en la retención \parencite{roediger2006} indica que repartir la práctica y recuperar lo aprendido con preguntas mejora la memoria a largo plazo.
+  \item \textbf{Retroalimentación tardía o genérica.} El servidor rara vez sabe qué frase concreta hubiera funcionado mejor ni qué norma la sustenta, por ejemplo los plazos del derecho de petición \parencite{ley1755} o el trato a personas con discapacidad \parencite{ley1618}.
+  \item \textbf{Indicadores manuales.} Los cuatro indicadores oficiales se consolidan a mano, con riesgo de error y sin desagregación oportuna por entidad.
+\end{enumerate}
+
+\section{Descripción de la solución}
+
+\subsection{Roles}
+
+La aplicación tiene tres roles, que se eligen al entrar en la demostración y que en producción vendrían del directorio institucional:
+
+\begin{itemize}
+  \item \textbf{Servidor o Cuidador:} practica, hace cursos y retos, y consulta su progreso.
+  \item \textbf{Líder de entidad:} ve los agregados de su entidad.
+  \item \textbf{Dirección de Calidad:} ve los indicadores de todas las entidades, administra casos y carga archivos de asistencia.
+\end{itemize}
+
+\subsection{Funcionalidades para el servidor}
+
+La Tabla~\ref{tab:funciones} resume los módulos que ve el servidor.
+
+\begin{table}[htbp]
+\caption{Módulos de la aplicación para el servidor}
+\label{tab:funciones}
+\begin{tabularx}{\linewidth}{@{}lL@{}}
+\toprule
+Módulo & Qué hace \\
+\midrule
+Inicio & Muestra el caso del día, elegido según el eje más débil del servidor, la etapa de su ruta y recomendaciones. \\
+Simulador IA & Conversación de unos tres minutos con un ciudadano simulado; un medidor muestra cómo cambia su ánimo. Al terminar, la conversación se borra y queda solo el puntaje. \\
+Simulador por voz & La misma práctica hablando, con 27 protocolos del Manual de servicio; mide el tono y da sugerencias en vivo. \\
+Cursos & 12 cursos cortos; cada uno se aprueba con un test de cinco preguntas (cuatro correctas). \\
+Insignias & 6 reconocimientos que se ganan practicando en el simulador y los retos, no con un test. \\
+Retos & Preguntas y cápsulas diarias que mantienen una racha semanal. \\
+Mi ruta & Etapas hacia la certificación anual, que exige tres sesiones de formación. \\
+Mi perfil & Línea de tiempo enlazada: cada actividad lleva a la pantalla donde se continúa. \\
+Consejero & Asistente para describir un caso difícil; responde con pasos del protocolo y cita su fuente. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Retroalimentación por rúbrica}
+
+Cada práctica se califica en cuatro ejes: contener, comprender, solucionar y reaccionar. La rúbrica tiene anclas por nivel en una escala de 0 a 4. Los topes, como la penalización por no usar lenguaje claro \parencite{dnp2015}, se calculan en código y no los decide el modelo de lenguaje. La retroalimentación incluye una cita de lo que dijo el servidor, una mejora, una frase alternativa, una microtarea y la fuente del manual o de la ley.
+
+\subsection{Gamificación}
+
+Se aplican elementos de diseño de juegos en un contexto que no es de juego \parencite{deterding2011}: experiencia acumulada, niveles, racha semanal, cursos, insignias y una meta colectiva por entidad. La interfaz distingue dos conceptos que suelen confundirse:
+
+\begin{itemize}
+  \item Los \textit{cursos} se \textit{aprueban} con un test.
+  \item Las \textit{insignias} se \textit{ganan} con la práctica.
+\end{itemize}
+
+Ninguna cifra de la interfaz mezcla ambos. La certificación anual es un tercer concepto, distinto de los dos anteriores, y se obtiene al asistir a las tres sesiones del programa.
+
+\subsection{Recordación}
+
+Noventa días después de una sesión, la plataforma pregunta al servidor por un aprendizaje clave. Esta práctica de recuperación \parencite{roediger2006} alimenta además el Indicador~3.
+
+\section{Arquitectura}
+
+\subsection{Visión general}
+
+SAVIA es un monolito modular: un único despliegue, fácil de operar para una entidad pública, cuyos módulos pueden separarse más adelante si hace falta. La Figura~\ref{fig:arquitectura} muestra sus componentes.
+
+\begin{figure}[htbp]
+\caption{Componentes de la plataforma}
+\label{fig:arquitectura}
+\centering
+\begin{tikzpicture}[
+  caja/.style={draw, rounded corners, minimum width=2.9cm, minimum height=1cm, align=center, font=\small},
+  flecha/.style={-{Stealth}, thick}]
+  \node[caja] (web) {Angular 19 PWA\\(navegador o Teams)};
+  \node[caja, right=1.2cm of web] (api) {API NestJS 11\\(monolito hexagonal)};
+  \node[caja, right=1.2cm of api] (db) {PostgreSQL 16};
+  \node[caja, below=1.2cm of api] (ia) {Proveedor de IA\\(Gemini o Claude)};
+  \node[caja, below=1.2cm of db] (demo) {Modo demo\\(reglas)};
+  \node[caja, below=1.2cm of web] (contenido) {Contenido como datos\\(casos, rúbrica, wiki)};
+  \draw[flecha] (web) -- node[above, font=\footnotesize] {/api} (api);
+  \draw[flecha] (api) -- (db);
+  \draw[flecha] (api) -- (ia);
+  \draw[flecha, dashed] (ia) -- node[above, font=\footnotesize] {respaldo} (demo);
+  \draw[flecha] (contenido) -- (api);
+\end{tikzpicture}
+\figurenote{Las conversaciones de práctica viven solo en memoria durante 15 minutos como máximo y se borran al cerrar. Elaboración propia.}
+\end{figure}
+
+\subsection{Backend}
+
+El backend usa NestJS \parencite{nestjs} con arquitectura hexagonal (puertos y adaptadores) en cada módulo \parencite{cockburn2005}. Cada módulo tiene tres capas:
+
+\begin{itemize}
+  \item \texttt{domain}: reglas puras y puertos.
+  \item \texttt{application}: casos de uso.
+  \item \texttt{infrastructure}: adaptadores de base de datos, HTTP e IA.
+\end{itemize}
+
+Así las reglas de negocio se prueban sin base de datos ni red. Los módulos principales se presentan en la Tabla~\ref{tab:modulos}.
+
+\begin{table}[htbp]
+\caption{Módulos del backend}
+\label{tab:modulos}
+\begin{tabularx}{\linewidth}{@{}lL@{}}
+\toprule
+Módulo & Responsabilidad \\
+\midrule
+\texttt{practica} & Ciudadano simulado, evaluador por rúbrica, filtro de datos personales, lenguaje claro y experiencia. \\
+\texttt{trayectoria} & Línea de tiempo, brechas por eje, recomendación, certificación y percentil. \\
+\texttt{recordacion} & Pregunta de repaso a los 90 días. \\
+\texttt{wiki} & Documentos aprobados, búsqueda de texto completo en español, consejero y asistente con citas. \\
+\texttt{tablero} & Cuatro indicadores oficiales, eje más débil y clasificación de entidades. \\
+\texttt{casos-admin} & Alta de casos en borrador y prueba ``buena contra mala'' antes de aprobarlos. \\
+\texttt{importacion} & Carga validada de archivos CSV de asistencia y pruebas; certificación automática. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Frontend}
+
+El cliente está construido con Angular 19 \parencite{angular} usando componentes independientes y señales. Se pensó primero para el celular y tiene un tema claro y uno oscuro que buscan el contraste mínimo AA de las pautas de accesibilidad \parencite{wcag21}. Las tarjetas e indicadores de cada pantalla son enlaces a la actividad correspondiente, para que el servidor no tenga que buscar dónde continuar.
+
+\subsection{Capa de inteligencia artificial}
+
+Todos los adaptadores de IA comparten la interfaz \texttt{ClienteIA}. La variable \texttt{IA\_PROVEEDOR} elige el proveedor:
+
+\begin{itemize}
+  \item \texttt{gemini}: modelo \texttt{gemini-3.5-flash-lite} por defecto \parencite{geminiapi}.
+  \item \texttt{claude}: modelo \texttt{claude-opus-5-5} \parencite{claudeapi}.
+  \item \texttt{auto}: el primero que tenga clave configurada.
+  \item \texttt{demo}: reglas deterministas, sin red.
+\end{itemize}
+
+Las respuestas del modelo se piden en formato estructurado y se validan con un esquema; si la validación falla, se agota el tiempo de 20 segundos o el proveedor rechaza la solicitud, responde el adaptador determinista. Así, la práctica nunca se interrumpe por la IA. Las claves de acceso se guardan solo en variables de entorno o en un gestor de secretos, nunca en el repositorio.
+
+\subsection{Datos e indicadores}
+
+Las consultas SQL de los indicadores son la única fuente de las cifras del tablero \parencite{postgresql}. Un segundo cálculo independiente en Python con pandas las recalcula para verificarlas. Para un periodo y una entidad, los indicadores se definen así:
+
+\begin{align}
+I_1 &= \frac{\bar{S}_{\text{después}} - \bar{S}_{\text{antes}}}{\bar{S}_{\text{antes}}} \times 100 \\
+I_2 &= \frac{\text{certificados en el año con una certificación anterior}}{\text{certificados en el año}} \times 100 \\
+I_3 &= \frac{\text{encuestados que identifican al menos un aprendizaje}}{\text{encuestados que responden}} \times 100 \\
+I_4 &= \frac{\text{personas con acceso que usan la solución al menos una vez}}{\text{personas con acceso}} \times 100
+\end{align}
+
+donde $\bar{S}$ es la satisfacción promedio del servidor antes y después de la intervención (Indicador~1, satisfacción), $I_2$ mide la recurrencia, $I_3$ la recordación a tres meses e $I_4$ el uso activo. Se considera que tiene acceso quien aceptó el consentimiento informado. Los datos de la demostración son sintéticos, se generan con una semilla fija y usan fechas relativas al día actual.
+
+\section{Seguridad y privacidad}
+
+El tratamiento de datos sigue la Ley 1581 de 2012 \parencite{ley1581}. La Tabla~\ref{tab:datos} indica qué se guarda.
+
+\begin{table}[htbp]
+\caption{Datos que se guardan y datos que no}
+\label{tab:datos}
+\begin{tabularx}{\linewidth}{@{}LlL@{}}
+\toprule
+Dato & ¿Se guarda? & Dónde y por cuánto tiempo \\
+\midrule
+Texto de la conversación de práctica & No & Solo en memoria mientras dura (máximo 15 minutos). \\
+Puntajes por eje, experiencia, caso y fecha & Sí & Para la trayectoria y los agregados. \\
+Pregunta al asistente del wiki & No & Solo se registra que hubo consulta y qué documentos se citaron. \\
+Pulso de satisfacción y recordación & Sí & Para los indicadores 1 y 3. \\
+Asistencia y pruebas (CSV) & Sí & Eventos con identificador, curso y fecha. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Los controles principales son:
+
+\begin{itemize}
+  \item \textbf{Consentimiento explícito} antes de la primera práctica.
+  \item \textbf{Minimización ante la IA:} un filtro elimina correos, celulares, cédulas y nombres antes de cualquier llamada al proveedor.
+  \item \textbf{k-anonimidad mayor o igual a cinco} en el tablero \parencite{sweeney2002}: no se muestra ningún grupo de menos de cinco personas.
+  \item \textbf{Control de acceso por roles} en el servidor, no solo en la interfaz.
+  \item \textbf{Validación de toda entrada} con esquemas y límites de tamaño (5 MB y 20\,000 filas por archivo).
+  \item \textbf{Defensa contra la inyección de instrucciones:} el texto del servidor va delimitado, y el asistente solo puede citar documentos que se le entregaron, lo que se comprueba en código.
+\end{itemize}
+
+\section{Calidad y verificación}
+
+El backend cuenta con 49 pruebas automatizadas, que se ejecutan sin base de datos ni red. Cubren:
+
+\begin{itemize}
+  \item el flujo de práctica;
+  \item el evaluador: la respuesta buena supera a la mala por al menos seis puntos en todos los casos;
+  \item el filtro de datos personales;
+  \item la manipulación del ciudadano simulado;
+  \item el borrado de conversaciones;
+  \item la experiencia y la selección del caso;
+  \item el consejero basado en reglas.
+\end{itemize}
+
+Los indicadores se verifican comparando el SQL del tablero con el recálculo en pandas. Las pantallas se revisaron en el navegador en ambos temas y en tamaños de escritorio y celular.
+
+\section{Despliegue}
+
+Para desarrollo, la plataforma se levanta con Docker Compose en tres contenedores: base de datos, API y web. Para producción se proponen:
+
+\begin{itemize}
+  \item Azure Kubernetes Service, con los manifiestos incluidos en el repositorio.
+  \item Azure Database for PostgreSQL.
+  \item Azure Key Vault para los secretos.
+  \item Microsoft Entra ID para la identidad: roles de aplicación que se traducen a los tres roles de SAVIA.
+\end{itemize}
+
+Las prácticas en curso viven en la memoria del contenedor. Para escalar sin afinidad de sesión basta con cambiar el adaptador de ese puerto por uno de Redis.
+
+\section{Limitaciones y trabajo futuro}
+
+\begin{itemize}
+  \item La identificación de la demostración usa un encabezado simulado; en producción debe reemplazarse por Entra ID.
+  \item Falta definir con el área jurídica la política de retención (se propone tres años), la evaluación de impacto y el uso de un proveedor de IA externo. El modo determinista permite operar sin él mientras tanto.
+  \item Los datos son sintéticos. Antes de medir el impacto real del programa se necesita un piloto con servidores y una línea base.
+  \item La calidad de la evaluación con IA depende del modelo; conviene construir un conjunto de casos de referencia para vigilarla en cada cambio de proveedor o de prompt.
+\end{itemize}
+
+\section{Conclusiones}
+
+SAVIA convierte la formación del programa Cuidadores de la Confianza en una práctica continua, breve y medible:
+
+\begin{itemize}
+  \item El servidor recibe retroalimentación concreta, sustentada en el Manual de servicio y en la ley, cada vez que practica.
+  \item La Dirección de Calidad obtiene los cuatro indicadores oficiales calculados y verificados automáticamente.
+  \item La arquitectura hexagonal, el respaldo determinista de la IA y la minimización de datos permiten adoptar la solución de forma gradual y segura en el Distrito.
+\end{itemize}
+
+\printbibliography
+
+\appendix
+\section{Puesta en marcha}
+
+Con Docker Desktop instalado, desde la raíz del repositorio:
+
+\begin{verbatim}
+Copy-Item .env.example .env
+docker compose up --build
+\end{verbatim}
+
+La aplicación queda en \texttt{http://localhost:4200} y la API en \texttt{http://localhost:3000/salud}. Para usar un proveedor de IA real se definen en el archivo \texttt{.env} (que no se sube al repositorio):
+
+\begin{verbatim}
+IA_PROVEEDOR=gemini
+GEMINI_API_KEY=<clave>
+GEMINI_MODEL=gemini-3.5-flash-lite
+\end{verbatim}
+
+Para ejecutar las pruebas del backend:
+
+\begin{verbatim}
+cd backend; npm install; npm test
+\end{verbatim}
+
+\end{document}

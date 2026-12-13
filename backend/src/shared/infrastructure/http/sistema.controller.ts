@@ -9,6 +9,17 @@ import { PG_POOL } from '../database/database.module';
 export class SistemaController {
   constructor(@Inject(PG_POOL) private readonly pool: Pool) {}
 
+  /** La raíz de la API no es la app: lo dice en vez de responder "Cannot GET /". */
+  @Publico()
+  @Get()
+  raiz() {
+    return {
+      servicio: 'API de SAVIA (Práctica Confianza)',
+      nota: 'Esta es la API, no la aplicación. La app web es el despliegue del frontend, que reenvía /api a esta dirección.',
+      salud: '/salud',
+    };
+  }
+
   @Publico()
   @Get('salud')
   async salud() {

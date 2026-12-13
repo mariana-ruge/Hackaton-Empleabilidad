@@ -4,9 +4,14 @@ server {
   root /usr/share/nginx/html;
   index index.html;
 
+  # BACKEND_URL se toma del entorno al arrancar (plantilla de la imagen oficial de nginx).
+  #   Docker Compose / Kubernetes: http://backend:3000 (valor por defecto del Dockerfile)
+  #   Azure Container Apps:        https://<app-backend>.<entorno>.<region>.azurecontainerapps.io
   location /api/ {
-    proxy_pass http://backend:3000/;
-    proxy_set_header Host $host;
+    proxy_pass ${BACKEND_URL}/;
+    # $proxy_host = host de BACKEND_URL: Container Apps enruta por ese nombre, no por el del frontend.
+    proxy_set_header Host $proxy_host;
+    proxy_ssl_server_name on;
     proxy_set_header X-Real-IP $remote_addr;
   }
 

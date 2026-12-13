@@ -86,9 +86,14 @@ jobs:
           context: .
           file: backend/Dockerfile
           push: true
-          tags: ghcr.io/${{ github.repository_owner }}/practica-confianza-backend:${{ github.sha }}
+          # :latest es la que usan k8s/ y el script de Azure Container Apps.
+          tags: |
+            ghcr.io/${{ github.repository_owner }}/practica-confianza-backend:${{ github.sha }}
+            ghcr.io/${{ github.repository_owner }}/practica-confianza-backend:latest
       - uses: docker/build-push-action@v6
         with:
           context: frontend
           push: true
-          tags: ghcr.io/${{ github.repository_owner }}/practica-confianza-frontend:${{ github.sha }}
+          tags: |
+            ghcr.io/${{ github.repository_owner }}/practica-confianza-frontend:${{ github.sha }}
+            ghcr.io/${{ github.repository_owner }}/practica-confianza-frontend:latest
