@@ -109,6 +109,23 @@ CREATE TABLE asignacion (
 );
 CREATE INDEX idx_asignacion_cuidador ON asignacion (cuidador_id, fecha DESC);
 
+-- Registro de cada CSV subido (asistencia o pruebas). El archivo no se guarda: solo quién lo
+-- subió, cuándo y el resultado. Cada evento importado lleva datos.carga_id para rastrearlo.
+CREATE TABLE carga (
+  id            BIGSERIAL PRIMARY KEY,
+  tipo          TEXT NOT NULL CHECK (tipo IN ('asistencia', 'pruebas')),
+  archivo       TEXT NOT NULL,
+  usuario_id    INT  REFERENCES cuidador(id),
+  fecha         TIMESTAMPTZ NOT NULL DEFAULT now(),
+  filas         INT  NOT NULL DEFAULT 0,
+  insertadas    INT  NOT NULL DEFAULT 0,
+  duplicadas    INT  NOT NULL DEFAULT 0,               -- ya existían (mismo servidor, tipo, día y curso)
+  rechazadas    INT  NOT NULL DEFAULT 0,               -- no pasaron la validación
+  certificados  INT  NOT NULL DEFAULT 0,
+  errores       JSONB NOT NULL DEFAULT '[]'::jsonb      -- primeros 100 errores por fila
+);
+CREATE INDEX idx_carga_fecha ON carga (fecha DESC);
+
 -- Wiki: solo el contenido "aprobado" alimenta al asistente
 CREATE TABLE wiki_doc (
   id           TEXT PRIMARY KEY,

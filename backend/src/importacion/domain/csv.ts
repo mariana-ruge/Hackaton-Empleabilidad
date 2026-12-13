@@ -53,11 +53,44 @@ export function validarFilas<T>(filas: Record<string, string>[], esquema: z.ZodT
   return { validas, errores };
 }
 
+/** Lo que se registra de cada archivo subido (tabla carga). */
+export interface MetaCarga {
+  tipo: TipoImportacion;
+  archivo: string;
+  usuarioId: number;
+  filas: number;
+  errores: ErrorFila[];
+}
+
+export interface ResultadoGuardado {
+  cargaId: number;
+  insertadas: number;
+  duplicadas: number;
+  certificados: number;
+}
+
+export interface CargaRegistrada {
+  id: number;
+  tipo: TipoImportacion;
+  archivo: string;
+  usuario: string;
+  fecha: string;
+  filas: number;
+  insertadas: number;
+  duplicadas: number;
+  rechazadas: number;
+  certificados: number;
+}
+
 export interface ImportacionRepositorio {
   cuidadoresExistentes(ids: number[]): Promise<Set<number>>;
   cursos(): Promise<Map<number, string>>;
-  insertarAsistencia(filas: FilaAsistencia[], cursos: Map<number, string>): Promise<{ certificados: number }>;
-  insertarPruebas(filas: FilaPrueba[], cursos: Map<number, string>): Promise<void>;
+  /**
+   * Guarda en una transacción el registro de la carga y sus filas. Omite las filas que ya
+   * existen (mismo servidor, tipo, día y curso), también si se repiten dentro del archivo.
+   */
+  guardar(filas: Array<FilaAsistencia | FilaPrueba>, cursos: Map<number, string>, meta: MetaCarga): Promise<ResultadoGuardado>;
+  cargasRecientes(limite: number): Promise<CargaRegistrada[]>;
 }
 
 export const IMPORTACION_REPO = Symbol('IMPORTACION_REPO');

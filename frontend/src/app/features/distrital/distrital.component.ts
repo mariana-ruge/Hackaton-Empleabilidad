@@ -27,7 +27,7 @@ import { ProgramaRealComponent } from '../../shared/ui/programa-real.component';
     @if (d(); as d) {
       <div class="seccion-demo">
         <h2>Seguimiento en SAVIA</h2>
-        <span class="chip">Datos de demostración (sintéticos)</span>
+        <span class="chip">Población sintética calibrada con el programa real</span>
       </div>
       <div class="rejilla-4 kpis">
         <div class="kpi"><p class="rotulo">Entidades participantes</p><p class="valor">{{ d.kpis.entidadesParticipantes }}</p></div>

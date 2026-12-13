@@ -25,7 +25,14 @@ export class CuidaController {
     @Inject(RetosDiarios) private readonly retos: RetosDiarios,
     @Inject(Capsulas) private readonly capsulas: Capsulas,
     @Inject(Cursos) private readonly cursos: Cursos,
+    @Inject(CentroDistrital) private readonly distrital: CentroDistrital,
   ) {}
+
+  /** Cifras del programa Cuidadores de la Confianza (asistencia y certificación), calculadas en la base. */
+  @Get('cuida/programa')
+  programa() {
+    return this.distrital.programa();
+  }
 
   /** Todo lo que necesitan Inicio, Perfil, Ruta, Logros y Progreso del usuario actual. */
   @Get('cuida/resumen')

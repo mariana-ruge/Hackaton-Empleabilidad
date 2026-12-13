@@ -17,7 +17,7 @@ const MAX_FILAS = 20_000;
 export class ImportarCsv {
   constructor(private readonly repo: ImportacionRepositorio) {}
 
-  async ejecutar(tipo: TipoImportacion, contenido: string) {
+  async ejecutar(tipo: TipoImportacion, contenido: string, archivo = 'archivo.csv', usuarioId = 0) {
     const filas = parsearCsv(contenido);
     if (!filas.length) throw new DatosInvalidos('El archivo está vacío o no tiene encabezado.');
     if (filas.length > MAX_FILAS) throw new DatosInvalidos(`Máximo ${MAX_FILAS} filas por archivo.`);
@@ -37,10 +37,17 @@ export class ImportarCsv {
       return ok;
     });
 
-    let certificados = 0;
-    if (tipo === 'asistencia') certificados = (await this.repo.insertarAsistencia(aceptadas, cursos)).certificados;
-    else await this.repo.insertarPruebas(aceptadas as FilaPrueba[], cursos);
+    const todosErrores = [...errores, ...erroresRef];
+    const r = await this.repo.guardar(aceptadas, cursos, { tipo, archivo, usuarioId, filas: filas.length, errores: todosErrores });
 
-    return { tipo, filas: filas.length, insertadas: aceptadas.length, certificadosNuevos: certificados, errores: [...errores, ...erroresRef] };
+    return {
+      cargaId: r.cargaId,
+      tipo,
+      filas: filas.length,
+      insertadas: r.insertadas,
+      duplicadas: r.duplicadas,
+      certificadosNuevos: r.certificados,
+      errores: todosErrores,
+    };
   }
 }

@@ -8,7 +8,8 @@ import { ImportacionController, PgImportacionRepositorio } from './infrastructur
 @Module({
   controllers: [ImportacionController],
   providers: [
-    { provide: IMPORTACION_REPO, useFactory: (pool: Pool) => new PgImportacionRepositorio(pool), inject: [PG_POOL] },
+    { provide: PgImportacionRepositorio, useFactory: (pool: Pool) => new PgImportacionRepositorio(pool), inject: [PG_POOL] },
+    { provide: IMPORTACION_REPO, useExisting: PgImportacionRepositorio },
     { provide: ImportarCsv, useFactory: (repo: ImportacionRepositorio) => new ImportarCsv(repo), inject: [IMPORTACION_REPO] },
   ],
 })

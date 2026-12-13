@@ -1,22 +1,25 @@
-import { Component, computed, input, signal } from '@angular/core';
-import { PROGRAMA_REAL } from '../../core/programa-real';
+import { Component, computed, inject, input, signal } from '@angular/core';
+import { ApiService } from '../../core/api.service';
+import { ProgramaReal } from '../../core/models';
 import { IconoComponent } from './icono.component';
 
 const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 const NOMBRES_MES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
 
 /**
- * Cifras reales del programa Cuidadores de la Confianza (tablero público de Power BI).
+ * Cifras del programa Cuidadores de la Confianza, calculadas en la base (GET /api/cuida/programa).
+ * La población es sintética pero calibrada con los totales del tablero público de Power BI.
  * modo "completo": Centro distrital (KPI, asistencia por mes y entidades). modo "compacto": Inicio.
  */
 @Component({
   selector: 'pc-programa-real',
   imports: [IconoComponent],
   template: `
+    @if (p(); as p) {
     @if (modo() === 'compacto') {
       <section class="tarjeta compacto" aria-labelledby="programa-real-titulo">
         <div class="encabezado">
-          <span class="chip verde">Datos reales 2026</span>
+          <span class="chip verde">Programa {{ p.anio }}</span>
           <h2 id="programa-real-titulo">Haces parte de Cuidadores de la Confianza</h2>
         </div>
         <div class="cifras">
@@ -24,16 +27,16 @@ const NOMBRES_MES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Jul
           <div><p class="valor">{{ p.sesiones }}</p><p class="rotulo">sesiones de formación</p></div>
           <div><p class="valor verde-txt">{{ n(p.listosParaCertificarse) }}</p><p class="rotulo">listos para certificarse</p></div>
         </div>
-        <p class="mini suave">Programa distrital de la Secretaría General de Bogotá · actualizado {{ p.actualizacion }}</p>
+        <p class="mini suave">Programa distrital de la Secretaría General de Bogotá · cifras calibradas con su tablero de Power BI</p>
       </section>
     } @else {
       <section class="tarjeta" aria-labelledby="programa-real-titulo">
         <div class="tarjeta-titulo">
           <div>
-            <h2 id="programa-real-titulo">Programa real · Cuidadores de la Confianza 2026</h2>
-            <p class="mini suave">Cifras públicas del tablero de la Secretaría General · actualizado {{ p.actualizacion }}</p>
+            <h2 id="programa-real-titulo">Programa · Cuidadores de la Confianza {{ p.anio }}</h2>
+            <p class="mini suave">Calculado en la base de SAVIA · población sintética calibrada con el tablero de la Secretaría General</p>
           </div>
-          <span class="chip verde">Datos reales</span>
+          <span class="chip verde">Calibrado con datos reales</span>
         </div>
 
         <div class="kpis">
@@ -76,8 +79,9 @@ const NOMBRES_MES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Jul
             <button class="secundario" (click)="todas.set(!todas())">{{ todas() ? 'Ver solo las 10 primeras' : 'Ver las ' + p.listosPorEntidad.length + ' entidades' }}</button>
           </div>
         </div>
-        <p class="mini suave nota"><pc-icono nombre="alerta" [tam]="14" /> Una persona puede figurar en más de una entidad, por eso la suma por entidad es mayor que {{ n(p.listosParaCertificarse) }}. No se usan nombres ni documentos.</p>
+        <p class="mini suave nota"><pc-icono nombre="alerta" [tam]="14" /> Listos para certificarse: servidores con 3 o más sesiones en el año. No se usan nombres ni documentos.</p>
       </section>
+    }
     }
   `,
   styles: `
@@ -130,14 +134,20 @@ const NOMBRES_MES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Jul
 })
 export class ProgramaRealComponent {
   readonly modo = input<'completo' | 'compacto'>('completo');
-  readonly p = PROGRAMA_REAL;
+  private readonly api = inject(ApiService);
+  readonly p = signal<ProgramaReal | null>(null);
+
+  constructor() {
+    this.api.programa().subscribe({ next: (p) => this.p.set(p), error: () => this.p.set(null) });
+  }
+
   readonly todas = signal(false);
   /** Miles con punto, como en el tablero (5.773). */
   n(v: number) { return v.toLocaleString('es-CO'); }
 
   readonly meses = computed(() => {
     const totales = new Map<string, { total: number; dias: number }>();
-    for (const [fecha, n] of this.p.registrosPorDia) {
+    for (const [fecha, n] of this.p()?.registrosPorDia ?? []) {
       const t = totales.get(fecha.slice(0, 7)) ?? { total: 0, dias: 0 };
       totales.set(fecha.slice(0, 7), { total: t.total + n, dias: t.dias + 1 });
     }
@@ -146,11 +156,11 @@ export class ProgramaRealComponent {
       return { clave, ...t, etiqueta: MESES[i], nombre: `${NOMBRES_MES[i]} ${clave.slice(0, 4)}` };
     });
   });
-  readonly maxMes = computed(() => Math.max(...this.meses().map((m) => m.total)));
+  readonly maxMes = computed(() => Math.max(1, ...this.meses().map((m) => m.total)));
   readonly totalRegistros = computed(() => this.meses().reduce((a, m) => a + m.total, 0));
   readonly resumenMeses = computed(() => 'Registros de asistencia por mes: ' + this.meses().map((m) => `${m.etiqueta} ${this.n(m.total)}`).join(', '));
 
-  private readonly ordenadas = [...PROGRAMA_REAL.listosPorEntidad].sort((a, b) => b[1] - a[1]);
-  readonly maxEntidad = computed(() => this.ordenadas[0]?.[1] ?? 1);
-  readonly entidadesVisibles = computed(() => (this.todas() ? this.ordenadas : this.ordenadas.slice(0, 10)));
+  private readonly ordenadas = computed(() => [...(this.p()?.listosPorEntidad ?? [])].sort((a, b) => b[1] - a[1]));
+  readonly maxEntidad = computed(() => this.ordenadas()[0]?.[1] ?? 1);
+  readonly entidadesVisibles = computed(() => (this.todas() ? this.ordenadas() : this.ordenadas().slice(0, 10)));
 }

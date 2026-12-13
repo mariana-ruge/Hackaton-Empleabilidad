@@ -2,6 +2,16 @@ import { Pool } from 'pg';
 import { Puntajes } from '../../shared/domain/tipos';
 import { Capacidades } from '../domain/capacidades';
 
+/** Cifras del programa de formación, calculadas sobre la base (asistencia y certificaciones del año). */
+export interface ProgramaReal {
+  anio: number;
+  servidoresEntrenados: number;
+  sesiones: number;
+  listosParaCertificarse: number;
+  registrosPorDia: [string, number][];
+  listosPorEntidad: [string, number][];
+}
+
 export interface PerfilServidor {
   id: number;
   alias: string;
@@ -178,6 +188,41 @@ export class PgCuidaRepositorio {
       certificado: r.certificado,
       pendientes: r.pendientes,
     }));
+  }
+
+  /** Asistencia y certificaciones del programa en el año (por defecto, el actual). */
+  async programaReal(anio = new Date().getFullYear()): Promise<ProgramaReal> {
+    const [resumen, dias, entidades] = await Promise.all([
+      this.pool.query(
+        `SELECT count(DISTINCT cuidador_id)::int AS entrenados,
+                count(DISTINCT coalesce(datos->>'sesion', fecha::date::text || '/' || coalesce(datos->>'curso_id', '')))::int AS sesiones,
+                (SELECT count(*)::int FROM certificacion WHERE anio = $1) AS listos
+           FROM evento WHERE tipo = 'sesion_programa' AND extract(year FROM fecha) = $1`,
+        [anio],
+      ),
+      this.pool.query(
+        `SELECT to_char(fecha, 'YYYY-MM-DD') AS dia, count(*)::int AS n
+           FROM evento WHERE tipo = 'sesion_programa' AND extract(year FROM fecha) = $1
+          GROUP BY 1 ORDER BY 1`,
+        [anio],
+      ),
+      this.pool.query(
+        `SELECT e.nombre, count(*)::int AS n
+           FROM certificacion ce JOIN cuidador c ON c.id = ce.cuidador_id JOIN entidad e ON e.id = c.entidad_id
+          WHERE ce.anio = $1
+          GROUP BY e.nombre ORDER BY n DESC, e.nombre`,
+        [anio],
+      ),
+    ]);
+    const r = resumen.rows[0];
+    return {
+      anio,
+      servidoresEntrenados: r.entrenados,
+      sesiones: r.sesiones,
+      listosParaCertificarse: r.listos,
+      registrosPorDia: dias.rows.map((d) => [d.dia, d.n] as [string, number]),
+      listosPorEntidad: entidades.rows.map((e) => [e.nombre, e.n] as [string, number]),
+    };
   }
 
   /** Certificados emitidos por mes y entidad en los últimos `meses` meses (incluye el actual). */

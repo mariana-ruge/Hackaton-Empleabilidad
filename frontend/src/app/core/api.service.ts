@@ -26,6 +26,9 @@ import {
   CursoDetalle,
   CursoResumen,
   ResultadoCurso,
+  CargaRegistrada,
+  ProgramaReal,
+  ResultadoCarga,
 } from './models';
 
 /** Cliente del API. El proxy (proxy.conf.json / nginx) envía /api al backend. */
@@ -73,9 +76,10 @@ export class ApiService {
   importarCsv(tipo: 'asistencia' | 'pruebas', archivo: File) {
     const datos = new FormData();
     datos.append('archivo', archivo);
-    return this.http.post<{ filas: number; insertadas: number; certificadosNuevos: number; errores: Array<{ fila: number; mensaje: string }> }>(
-      `${this.base}/import/csv`, datos, { params: { tipo } });
+    return this.http.post<ResultadoCarga>(`${this.base}/import/csv`, datos, { params: { tipo } });
   }
+  programa() { return this.http.get<ProgramaReal>(`${this.base}/cuida/programa`); }
+  cargas() { return this.http.get<CargaRegistrada[]>(`${this.base}/import/cargas`); }
 
   // ---------- CUIDA · servidor ----------
   resumen() { return this.http.get<ResumenCuida>(`${this.base}/cuida/resumen`); }

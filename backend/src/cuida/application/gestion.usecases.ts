@@ -1,5 +1,4 @@
 import ExcelJS from 'exceljs';
-import { PROGRAMA_REAL } from '../../shared/infrastructure/contenido/programa-real';
 import { DatosInvalidos, SinPermiso } from '../../shared/domain/errores';
 import { Usuario } from '../../shared/domain/tipos';
 import { Contenido } from '../../shared/infrastructure/contenido/contenido';
@@ -15,7 +14,7 @@ import {
   nivelCapacidad,
   promedioGlobal,
 } from '../domain/capacidades';
-import { FilaServidor, PgCuidaRepositorio } from '../infrastructure/pg-cuida.repositorio';
+import { FilaServidor, PgCuidaRepositorio, ProgramaReal } from '../infrastructure/pg-cuida.repositorio';
 
 /** Por debajo de este % una dimensión es brecha. */
 export const UMBRAL_BRECHA = 70;
@@ -216,7 +215,7 @@ export class CentroDistrital {
 
     return {
       kpis: {
-        entidadesParticipantes: porEntidad.filter((e) => e.participantes > 0).length,
+        entidadesParticipantes: porEntidad.filter((e) => e.vinculados > 0).length,
         servidoresVinculados: total.total,
         servidoresCertificados: total.certificados,
         porcentajeCertificacion: total.porcentajeCertificacion,
@@ -237,7 +236,7 @@ export class CentroDistrital {
         .sort((a, b) => a.valor! - b.valor!),
       certificadosPorMes,
       umbralCertificacion: this.umbralCertificacion,
-      nota: 'Datos 100 % sintéticos. Agregados con k-anonimidad ≥ 5.',
+      nota: 'Población sintética calibrada con los totales reales del programa (Power BI). Agregados con k-anonimidad ≥ 5.',
     };
   }
 
@@ -257,12 +256,17 @@ export class CentroDistrital {
    * Reporte ejecutivo en Excel (.xlsx): abre en columnas en cualquier Excel, sin depender del separador
    * de listas del computador (un CSV con comas sale en una sola columna en Excel en español).
    */
+  /** Cifras del programa para cualquier usuario: solo agregados, sin personas. */
+  programa() {
+    return this.repo.programaReal();
+  }
+
   async reporteXlsx(u: Usuario): Promise<Buffer> {
-    const filas = await this.filasReporte(u);
+    const [filas, programa] = await Promise.all([this.filasReporte(u), this.repo.programaReal()]);
     const libro = new ExcelJS.Workbook();
     libro.creator = 'SAVIA · Práctica Confianza';
     libro.created = new Date();
-    agregarProgramaReal(libro);
+    agregarProgramaReal(libro, programa);
     const hoja = libro.addWorksheet('Seguimiento SAVIA (demo)', { views: [{ state: 'frozen', ySplit: 4 }] });
 
     const columnas = [
@@ -345,17 +349,16 @@ function encabezados(hoja: ExcelJS.Worksheet, fila: number, titulos: string[], d
   hoja.getRow(fila).height = 30;
 }
 
-/** Hojas con las cifras reales del programa (las mismas que muestra el Centro distrital). */
-function agregarProgramaReal(libro: ExcelJS.Workbook) {
-  const p = PROGRAMA_REAL;
+/** Hojas con las cifras del programa (las mismas que muestra el Centro distrital), leídas de la base. */
+function agregarProgramaReal(libro: ExcelJS.Workbook, p: ProgramaReal) {
   const hoja = libro.addWorksheet('Programa real');
   hoja.columns = [{ width: 38 }, { width: 16 }, { width: 4 }, { width: 70 }, { width: 18 }];
 
   hoja.mergeCells('A1:E1');
-  hoja.getCell('A1').value = 'Programa real · Cuidadores de la Confianza 2026';
+  hoja.getCell('A1').value = `Programa · Cuidadores de la Confianza ${p.anio}`;
   hoja.getCell('A1').font = { bold: true, size: 14, color: { argb: AZUL } };
   hoja.mergeCells('A2:E2');
-  hoja.getCell('A2').value = `Cifras públicas del tablero de la Secretaría General de Bogotá · actualizado ${p.actualizacion}. Solo datos agregados, sin nombres ni documentos.`;
+  hoja.getCell('A2').value = 'Calculado sobre la base de SAVIA (población sintética calibrada con el tablero Power BI de la Secretaría General). Solo agregados, sin nombres ni documentos.';
   hoja.getCell('A2').font = { italic: true, size: 10, color: { argb: 'FF555555' } };
 
   encabezados(hoja, 4, ['Indicador', 'Valor']);
@@ -403,7 +406,7 @@ function agregarProgramaReal(libro: ExcelJS.Workbook) {
     if (i % 2 === 1) [4, 5].forEach((c) => (f.getCell(c).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF3F6FA' } }));
   });
   const nota = hoja.getCell(`D${6 + entidades.length}`);
-  nota.value = `Una persona puede figurar en más de una entidad, por eso la suma por entidad es mayor que ${p.listosParaCertificarse.toLocaleString('es-CO')}.`;
+  nota.value = 'Servidores con 3 o más sesiones en el año (certificación del programa).';
   nota.font = { italic: true, size: 9, color: { argb: 'FF555555' } };
 
   // Detalle diario

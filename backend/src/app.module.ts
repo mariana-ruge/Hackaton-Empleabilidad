@@ -8,6 +8,7 @@ import { AuthGuard } from './shared/infrastructure/auth/auth';
 import { CuidaModule } from './cuida/cuida.module';
 import { ContenidoModule } from './shared/infrastructure/contenido/contenido.module';
 import { DatabaseModule } from './shared/infrastructure/database/database.module';
+import { PrepararBase } from './shared/infrastructure/database/preparar-base';
 import { FiltroErrores } from './shared/infrastructure/http/filtro-errores';
 import { SistemaController } from './shared/infrastructure/http/sistema.controller';
 import { IaModule } from './shared/infrastructure/ia/ia.module';
@@ -40,6 +41,7 @@ import { WikiModule } from './wiki/wiki.module';
   providers: [
     { provide: APP_GUARD, useClass: AuthGuard },
     { provide: APP_FILTER, useClass: FiltroErrores },
+    PrepararBase, // crea el esquema y carga los datos si la base está vacía
   ],
 })
 export class AppModule {}

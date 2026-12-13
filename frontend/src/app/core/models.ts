@@ -425,3 +425,38 @@ export const AVANZAR_INSIGNIA: Record<string, { texto: string; pista: string; ru
   mano: { texto: 'Practicar atención diferencial', pista: 'Cuenta cada simulación de un caso con enfoque diferencial.', ruta: '/practicar', query: { caso: 'pres-discapacidad-01' } },
   gran: { texto: 'Seguir mi ruta', pista: 'Sube tus 3 dimensiones a nivel Avanzado con el diagnóstico y la práctica.', ruta: '/ruta' },
 };
+
+/** Cifras del programa calculadas en la base (asistencia y certificaciones del año). */
+export interface ProgramaReal {
+  anio: number;
+  servidoresEntrenados: number;
+  sesiones: number;
+  listosParaCertificarse: number;
+  registrosPorDia: [string, number][];
+  listosPorEntidad: [string, number][];
+}
+
+/** Resultado de subir un CSV de asistencia o pruebas. */
+export interface ResultadoCarga {
+  cargaId: number;
+  tipo: 'asistencia' | 'pruebas';
+  filas: number;
+  insertadas: number;
+  duplicadas: number;
+  certificadosNuevos: number;
+  errores: Array<{ fila: number; mensaje: string }>;
+}
+
+/** Una fila del historial de archivos subidos. */
+export interface CargaRegistrada {
+  id: number;
+  tipo: 'asistencia' | 'pruebas';
+  archivo: string;
+  usuario: string;
+  fecha: string;
+  filas: number;
+  insertadas: number;
+  duplicadas: number;
+  rechazadas: number;
+  certificados: number;
+}
