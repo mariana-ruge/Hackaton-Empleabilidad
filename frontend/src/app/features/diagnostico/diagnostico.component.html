@@ -12,17 +12,34 @@
 
 @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
 
-<div class="rejilla-4 niveles">
-  @for (n of niveles; track n.nivel) {
-    <div class="kpi nivel" [class.actual]="store.resumen()?.capacidades?.nivel === n.nivel">
-      <span class="bolita" [style.background]="n.color" aria-hidden="true"></span>
-      <div>
-        <p class="negrita">{{ n.nivel }}{{ store.resumen()?.capacidades?.nivel === n.nivel ? ' (Tu nivel)' : '' }}</p>
-        <p class="mini">{{ n.rango }}</p>
-      </div>
-    </div>
-  }
-</div>
+<section class="tarjeta timeline-card" aria-label="Progresión de niveles de capacidad">
+  <ol class="timeline-niveles">
+    @for (n of niveles; track n.nivel; let i = $index) {
+      <li
+        class="timeline-paso"
+        [class.completado]="nivelActualIdx() > i"
+        [class.actual]="nivelActualIdx() === i"
+      >
+        <div class="timeline-riel" aria-hidden="true">
+          <span class="timeline-linea izq" [class.oculta]="i === 0" [class.activa]="nivelActualIdx() >= i"></span>
+          <span class="timeline-nodo" [style.--color-nodo]="n.color">
+            @if (nivelActualIdx() > i) { ✓ } @else { {{ i + 1 }} }
+          </span>
+          <span class="timeline-linea der" [class.oculta]="i === niveles.length - 1" [class.activa]="nivelActualIdx() > i"></span>
+        </div>
+        <div class="timeline-cuerpo">
+          <div class="timeline-titulo">
+            <p class="negrita">{{ n.nivel }}</p>
+            @if (nivelActualIdx() === i) {
+              <span class="chip amarillo">Tu nivel</span>
+            }
+          </div>
+          <p class="mini timeline-rango">{{ n.rango }}</p>
+        </div>
+      </li>
+    }
+  </ol>
+</section>
 
 @if (enCurso() && pregunta(); as p) {
   <section class="tarjeta pregunta" aria-live="polite">
@@ -104,7 +121,7 @@
     }
   } @else if (!store.cargando()) {
     <section class="tarjeta vacio">
-      <p>Aún no tienes diagnóstico. Toma 20 minutos y responde 12 casos prácticos.</p>
+      <p>Aún no tienes diagnóstico. Toma 10 minutos y responde 12 casos prácticos.</p>
       <button class="rojo" (click)="comenzar()" [disabled]="!preguntas().length">Comenzar diagnóstico</button>
     </section>
   }

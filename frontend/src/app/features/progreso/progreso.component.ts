@@ -22,7 +22,7 @@ const COLOR: Record<string, string> = { tecnicas: '#004182', socioemocionales: '
           <div class="kpi verde"><p class="rotulo">Promedio simulador</p><p class="valor">{{ r.progreso.promedioSimulador ?? '—' }}{{ r.progreso.promedioSimulador != null ? '%' : '' }}</p></div>
         </div>
       </section>
-      <p class="mini suave nota">Las horas son estimadas: 5 min por simulación, 3 min por reto, la duración de cada cápsula y 2 h por sesión del programa.</p>
+      <p class="mini suave nota">Las horas son estimadas: 5 min por simulación, 3 min por reto, la duración de cada cápsula y 90 min (1,5 h) por sesión del programa (3 sesiones = 4,5 h).</p>
 
       <div class="rejilla-progreso">
         <section class="tarjeta">
@@ -100,7 +100,7 @@ const COLOR: Record<string, string> = { tecnicas: '#004182', socioemocionales: '
     .nota { margin: -0.5rem 0 var(--espacio); }
     .rejilla-progreso { display: grid; gap: var(--espacio); grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; }
     .linea { width: 100%; display: block; }
-    .guia { stroke: #e3e7ed; stroke-dasharray: 4 4; }
+    .guia { stroke: var(--color-guia-svg); stroke-dasharray: 4 4; }
     .base { stroke: #d4d9e0; }
     .mes { font-size: 10px; fill: var(--color-texto-suave); }
     .mes.actual { fill: var(--color-primario); font-weight: 700; }

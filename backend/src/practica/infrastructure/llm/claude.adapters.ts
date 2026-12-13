@@ -2,7 +2,7 @@ import { Logger } from '@nestjs/common';
 import { z } from 'zod';
 import { FichaCaso, fichaParaIA } from '../../../shared/domain/ficha-caso';
 import { acotar, EjeSchema } from '../../../shared/domain/tipos';
-import { ClaudeCliente, conRespaldo } from '../../../shared/infrastructure/ia/claude.cliente';
+import { ClienteIA, conRespaldo } from '../../../shared/infrastructure/ia/claude.cliente';
 import { Conversacion, Turno } from '../../domain/entities/conversacion';
 import { CiudadanoIAPort, EvaluacionIA, EvaluadorIAPort, RespuestaCiudadano } from '../../domain/ports/out';
 
@@ -47,11 +47,11 @@ export class CiudadanoClaude implements CiudadanoIAPort {
   readonly nombre: string;
 
   constructor(
-    private readonly claude: ClaudeCliente,
+    private readonly claude: ClienteIA,
     private readonly prompt: string,
     private readonly respaldo: CiudadanoIAPort,
   ) {
-    this.nombre = `claude:${claude.modelo}`;
+    this.nombre = `ia:${claude.modelo}`;
   }
 
   responder(conv: Conversacion): Promise<RespuestaCiudadano> {
@@ -83,12 +83,12 @@ export class EvaluadorClaude implements EvaluadorIAPort {
   readonly nombre: string;
 
   constructor(
-    private readonly claude: ClaudeCliente,
+    private readonly claude: ClienteIA,
     private readonly prompt: string,
     private readonly rubrica: string,
     private readonly respaldo: EvaluadorIAPort,
   ) {
-    this.nombre = `claude:${claude.modelo}`;
+    this.nombre = `ia:${claude.modelo}`;
   }
 
   evaluar(ficha: FichaCaso, turnos: Turno[]): Promise<EvaluacionIA> {

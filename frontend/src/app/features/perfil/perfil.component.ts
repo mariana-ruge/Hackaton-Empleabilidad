@@ -67,7 +67,7 @@ const COLORES_CHIP = ['azul', 'rojo', 'amarillo', 'azul', 'verde'];
                 <span class="check"><pc-icono nombre="sello" [tam]="20" /></span>
               </div>
             } @empty {
-              <p class="suave pequeno">Completa 3 sesiones del programa para tu primera certificación. Llevas {{ r.progreso.sesionesAnio }}.</p>
+              <p class="suave pequeno">Completa 3 sesiones de 90 min (4,5 h en total) para obtener tu certificado. Llevas {{ r.progreso.sesionesAnio }}.</p>
             }
           </section>
           <section class="tarjeta">
@@ -94,7 +94,7 @@ const COLORES_CHIP = ['azul', 'rojo', 'amarillo', 'azul', 'verde'];
     .identidad { align-items: flex-start; gap: 1.25rem; flex-wrap: nowrap; }
     .avatar-grande {
       width: 96px; height: 96px; border-radius: 18px; display: grid; place-items: center; flex-shrink: 0;
-      background: var(--fondo-azul); color: var(--color-primario); font-size: 2rem; font-weight: 700; border: 4px solid #fff; box-shadow: 0 0 0 1px var(--color-borde);
+      background: var(--fondo-azul); color: var(--color-primario); font-size: 2rem; font-weight: 700; border: 4px solid var(--color-superficie); box-shadow: 0 0 0 1px var(--color-borde);
     }
     .perfil h1 { margin: 0; }
     .cargo { color: var(--color-rojo) !important; font-size: 1.1rem; margin: 0.35rem 0 0.5rem !important; }
@@ -117,7 +117,7 @@ const COLORES_CHIP = ['azul', 'rojo', 'amarillo', 'azul', 'verde'];
     .hito.rojo { background: var(--color-rojo-vivo); }
     .hito.amarillo { background: var(--color-amarillo); }
     .titulo-hito { color: var(--color-primario); font-size: 1.02rem; }
-    .certificado { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.9rem 1rem; margin-bottom: 0.75rem; border: 1px solid var(--color-borde); border-left: 4px solid var(--color-azul); border-radius: 10px; background: #fafbfc; }
+    .certificado { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.9rem 1rem; margin-bottom: 0.75rem; border: 1px solid var(--color-borde); border-left: 4px solid var(--color-azul); border-radius: 10px; background: var(--color-superficie-alt); }
     .certificado p { margin: 0; }
     .certificado.rojo { border-left-color: var(--color-rojo-vivo); }
     .certificado.amarillo { border-left-color: var(--color-amarillo); }

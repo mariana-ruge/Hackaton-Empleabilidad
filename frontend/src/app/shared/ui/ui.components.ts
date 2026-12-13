@@ -44,7 +44,7 @@ export class MedidorAnimoComponent {
   styles: `
     :host { display: flex; }
     :host:has(.propia) { justify-content: flex-end; }
-    .burbuja { max-width: 85%; padding: 0.6rem 0.9rem; border-radius: 14px; background: #fff; border: 1px solid var(--color-borde); margin: 0.25rem 0; }
+    .burbuja { max-width: 85%; padding: 0.6rem 0.9rem; border-radius: 14px; background: var(--color-superficie); border: 1px solid var(--color-borde); margin: 0.25rem 0; }
     .propia { background: #e0ecf5; border-color: #bcd3e6; }
   `,
 })

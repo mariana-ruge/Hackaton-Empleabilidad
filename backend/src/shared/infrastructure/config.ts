@@ -12,9 +12,11 @@ export const config = {
   databaseUrl:
     process.env.DATABASE_URL ?? 'postgresql://practica:practica_dev@localhost:5432/practica_confianza',
   ia: {
-    proveedor: (process.env.IA_PROVEEDOR ?? 'demo') as 'demo' | 'claude',
+    proveedor: (process.env.IA_PROVEEDOR ?? 'demo') as 'demo' | 'claude' | 'gemini',
     anthropicApiKey: process.env.ANTHROPIC_API_KEY || undefined,
     modelo: process.env.CLAUDE_MODEL ?? 'claude-opus-5-5',
+    geminiApiKey: process.env.GEMINI_API_KEY || undefined,
+    geminiModelo: process.env.GEMINI_MODEL ?? 'gemini-3.5-flash-lite',
   },
   umbralCertificacion: Number(process.env.UMBRAL_CERTIFICACION ?? 10),
   duracionPracticaSeg: 180,

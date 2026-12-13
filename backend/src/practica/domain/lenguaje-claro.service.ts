@@ -56,6 +56,34 @@ const MARCADORES_CIERRE = [
   'siguiente paso',
 ];
 
+const EXPRESIONES_HOSTILES: Array<{ etiqueta: string; patron: RegExp }> = [
+  { etiqueta: 'insulto o grosería', patron: /\b(estupid[oa]s?|idiotas?|imbecil(es)?|bob[oa]s?|tont[oa]s?|brut[oa]s?|inutil(es)?|pendej[oa]s?|huevon(es)?|guevon(es)?|malparid[oa]s?|hijueputas?|hp|gonorreas?|mierda|carajo|jodid[oa]s?|ridicul[oa]s?|basura|porqueria|fastidios[oa]s?|canson(es|a|as)?|pesad[oa]s?|loc[oa]s?|patetic[oa]s?|payas[oa]s?)\b/i },
+  { etiqueta: 'expulsión o desprecio', patron: /\b(larguese|vayase|vaya a joder|no joda|no moleste|dejeme en paz|cierre la boca|callese|de malas|a mi que|me importa un|no me importa|que pereza|no me da la gana|no le voy a atender|busquese otro|resuelvalo usted|no es mi problema|no es mi culpa|pierda el tiempo|no haga perder)\b/i },
+  { etiqueta: 'trato agresivo o autoritario', patron: /\b(que le pasa|usted que se cree|no sea terco|no sea necio|no sea grosero|deje de molestar|deje de joder|su problema|arregleselas|no tengo tiempo para usted)\b/i },
+];
+
+function sinTildes(texto: string): string {
+  return texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+/**
+ * Detecta lenguaje grosero, insultos, desprecio o maltrato hacia la ciudadanía.
+ * Usado para calibrar puntajes de rúbrica, tono de voz y perfil de habilidades.
+ */
+export function detectarTratoHostil(mensajesServidor: string[]): {
+  hostil: boolean;
+  coincidencias: string[];
+} {
+  const normalizado = sinTildes(mensajesServidor.join(' '));
+  const coincidencias: string[] = [];
+  for (const regla of EXPRESIONES_HOSTILES) {
+    if (regla.patron.test(normalizado)) {
+      coincidencias.push(regla.etiqueta);
+    }
+  }
+  return { hostil: coincidencias.length > 0, coincidencias };
+}
+
 export function analizarLenguajeClaro(mensajesServidor: string[]): MetricasLenguajeClaro {
   const textoCompleto = mensajesServidor.join(' ').trim();
   const textoLower = textoCompleto.toLowerCase();

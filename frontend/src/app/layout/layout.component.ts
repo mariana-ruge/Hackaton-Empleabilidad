@@ -82,9 +82,17 @@ export class LayoutComponent implements OnInit {
   readonly nombreRol = NOMBRE_ROL;
   readonly iniciales = computed(() => iniciales(this.auth.usuario()?.alias));
   readonly menuAbierto = signal(false);
+  readonly rachaAbierta = signal(false);
   readonly avisosAbierto = signal(false);
   readonly usuarioAbierto = signal(false);
+  readonly temaOscuro = signal(this.leerTemaInicial());
   readonly demos = signal<UsuarioDemo[]>([]);
+
+  readonly diasActivosTexto = computed(() => {
+    const dias = this.store.resumen()?.logros.rachaDiasSemana ?? [];
+    const activos = dias.filter((d) => d.activo).map((d) => d.dia);
+    return activos.length ? activos.join(', ') : '';
+  });
 
   readonly busqueda = signal('');
   readonly fuentesBusqueda = signal<{ wiki: WikiDoc[]; capsulas: Capsula[] } | null>(null);
@@ -108,8 +116,13 @@ export class LayoutComponent implements OnInit {
       const u = this.auth.usuario();
       if (u?.rol === 'cuidador' && u.consentimiento && !this.store.resumen()) this.store.cargar();
     });
+    effect(() => {
+      const oscuro = this.temaOscuro();
+      document.documentElement.setAttribute('data-tema', oscuro ? 'oscuro' : 'claro');
+    });
     this.router.events.pipe(filter((e) => e instanceof NavigationEnd)).subscribe(() => {
       this.menuAbierto.set(false);
+      this.rachaAbierta.set(false);
       this.avisosAbierto.set(false);
       this.usuarioAbierto.set(false);
     });
@@ -123,6 +136,7 @@ export class LayoutComponent implements OnInit {
   @HostListener('document:keydown.escape')
   cerrarTodo() {
     this.menuAbierto.set(false);
+    this.rachaAbierta.set(false);
     this.avisosAbierto.set(false);
     this.usuarioAbierto.set(false);
     this.busqueda.set('');
@@ -165,6 +179,27 @@ export class LayoutComponent implements OnInit {
     this.store.limpiar();
     this.auth.salir();
     this.router.navigate(['/entrar']);
+  }
+
+  alternarTema() {
+    const siguiente = !this.temaOscuro();
+    this.temaOscuro.set(siguiente);
+    try {
+      localStorage.setItem('savia-tema', siguiente ? 'oscuro' : 'claro');
+    } catch {
+      // Sin almacenamiento local disponible.
+    }
+  }
+
+  private leerTemaInicial(): boolean {
+    try {
+      const guardado = localStorage.getItem('savia-tema');
+      if (guardado === 'oscuro') return true;
+      if (guardado === 'claro') return false;
+    } catch {
+      // Ignora error de storage.
+    }
+    return typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches;
   }
 
   private normalizar(t: string) {

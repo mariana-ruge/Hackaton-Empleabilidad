@@ -1,6 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import * as fs from 'fs';
 import { resolverRutaContent } from '../../../shared/infrastructure/datos-sinteticos.store';
+import { detectarTratoHostil } from '../../domain/lenguaje-claro.service';
 
 export interface HabilidadesAcompanamiento {
   escucha_activa: number;          // 0..100
@@ -82,6 +83,7 @@ const LEX_PRISA = [
 const LEX_DEFENSIVO = [
   'no es mi culpa', 'no es aquí', 'no es aqui', 'no insista', 'no puedo hacer nada',
   'no se altere', 'no es mi problema', 'de malas', 'cállese', 'callese', 'me pone nervioso',
+  'lárguese', 'larguese', 'váyase', 'vayase', 'no me importa', 'no joda', 'idiota', 'estúpido', 'estupido', 'bobo', 'tonto', 'inútil', 'inutil', 'fastidioso', 'cansón', 'canson',
 ];
 const LEX_SEGURIDAD = [
   'con seguridad', 'total seguridad', 'con certeza', 'ruta exacta', 'paso exacto',
@@ -279,6 +281,7 @@ export class ModeloHabilidadesAcompanamiento {
   evaluarConversacion(
     mensajesServidor: string[],
     puntajeProsodiaPromedio?: number,
+    opciones?: { tratoHostil?: boolean; satisfaccionFinal?: number },
   ): EvaluacionHabilidadesDesarrolladas {
     const textoTotal = mensajesServidor.join(' ').trim();
 
@@ -308,17 +311,28 @@ export class ModeloHabilidadesAcompanamiento {
       };
     }
 
+    const tratoHostil = Boolean(opciones?.tratoHostil) || detectarTratoHostil(mensajesServidor).hostil;
     const x = this.extraerFeatures(textoTotal, mensajesServidor.length, puntajeProsodiaPromedio);
     const { y } = this.forward(x);
 
+    const factorSatisfaccion =
+      !tratoHostil && typeof opciones?.satisfaccionFinal === 'number' && opciones.satisfaccionFinal <= 25
+        ? 0.35 + (Math.max(0, opciones.satisfaccionFinal) / 100) * 0.65
+        : 1;
+
+    const escalar = (v: number, topeHostil: number) => {
+      const base = Math.round(v * 100 * factorSatisfaccion);
+      return tratoHostil ? Math.min(base, topeHostil) : base;
+    };
+
     const habilidades: HabilidadesAcompanamiento = {
-      escucha_activa: Math.round(y[0] * 100),
-      paciencia_y_calma: Math.round(y[1] * 100),
-      tolerancia_y_contencion: Math.round(y[2] * 100),
-      acompanamiento_empatico: Math.round(y[3] * 100),
-      comprension_profunda: Math.round(y[4] * 100),
-      calma_sin_prisa: Math.round(y[5] * 100),
-      seguridad_y_control: Math.round(y[6] * 100),
+      escucha_activa: escalar(y[0], 18),
+      paciencia_y_calma: escalar(y[1], 15),
+      tolerancia_y_contencion: escalar(y[2], 10),
+      acompanamiento_empatico: escalar(y[3], 10),
+      comprension_profunda: escalar(y[4], 18),
+      calma_sin_prisa: escalar(y[5], 20),
+      seguridad_y_control: escalar(y[6], 15),
     };
 
     const entradas = CLAVES.map((k) => ({ clave: k, valor: habilidades[k] }));
@@ -333,8 +347,10 @@ export class ModeloHabilidadesAcompanamiento {
       .map((e) => ETIQUETAS_LEGIBLES[e.clave]);
 
     const alertaAnsiedadSolucionRapida =
-      habilidades.calma_sin_prisa < 50 || (mensajesServidor.length <= 1 && habilidades.escucha_activa < 55);
-    const alertaInseguridad = habilidades.seguridad_y_control < 50;
+      tratoHostil ||
+      habilidades.calma_sin_prisa < 50 ||
+      (mensajesServidor.length <= 1 && habilidades.escucha_activa < 55);
+    const alertaInseguridad = tratoHostil || habilidades.seguridad_y_control < 50;
 
     const promedio = entradas.reduce((s, e) => s + e.valor, 0) / entradas.length;
     const perfilAcompanamiento =
@@ -344,13 +360,15 @@ export class ModeloHabilidadesAcompanamiento {
           ? 'Reforzar seguridad y control emocional (evitar duda o prisa)'
           : 'En desarrollo de paciencia y seguridad emocional';
 
-    const recomendacionDesarrollo = alertaInseguridad
-      ? 'Muestra mayor seguridad en lo que sabes y control emocional: evita frases de duda ("no sé", "tal vez") porque esa seguridad es lo que tranquiliza al ciudadano.'
-      : alertaAnsiedadSolucionRapida
-        ? 'Antes de buscar una solución rápida, haz una pausa, escucha y confirma que entendiste su necesidad real.'
-        : habilidadesPorDesarrollar.length > 0
-          ? `Sigue fortaleciendo: ${habilidadesPorDesarrollar.slice(0, 2).join(' y ')}.`
-          : 'Excelente balance: tu seguridad, control emocional y paciencia tranquilizan al ciudadano.';
+    const recomendacionDesarrollo = tratoHostil
+      ? 'Se detectó lenguaje hostil o irrespetuoso. En atención ciudadana el trato digno y el control emocional son obligatorios: escucha sin descalificar, valida la emoción y orienta con respeto.'
+      : alertaInseguridad
+        ? 'Muestra mayor seguridad en lo que sabes y control emocional: evita frases de duda ("no sé", "tal vez") porque esa seguridad es lo que tranquiliza al ciudadano.'
+        : alertaAnsiedadSolucionRapida
+          ? 'Antes de buscar una solución rápida, haz una pausa, escucha y confirma que entendiste su necesidad real.'
+          : habilidadesPorDesarrollar.length > 0
+            ? `Sigue fortaleciendo: ${habilidadesPorDesarrollar.slice(0, 2).join(' y ')}.`
+            : 'Excelente balance: tu seguridad, control emocional y paciencia tranquilizan al ciudadano.';
 
     return {
       habilidades,

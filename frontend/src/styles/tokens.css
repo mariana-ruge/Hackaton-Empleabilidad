@@ -1,8 +1,12 @@
 /* Tokens de SAVIA, tomados de los mockups de Figma (Alcaldía Mayor de Bogotá). */
 :root {
+  color-scheme: light;
+
   /* Marca */
-  --color-primario: #12345a;        /* azul institucional: títulos, botones oscuros */
+  --color-primario: #12345a;        /* azul institucional: títulos, acentos */
   --color-primario-oscuro: #0b2440;
+  --color-boton-primario: #12345a;
+  --color-boton-primario-hover: #0b2440;
   --color-rojo: #b81d18;            /* llamado a la acción */
   --color-rojo-vivo: #d7281e;
   --color-amarillo: #ffd500;
@@ -24,6 +28,12 @@
   /* Superficies y texto */
   --color-fondo: #f6f7f9;
   --color-superficie: #ffffff;
+  --color-superficie-alt: #fafbfc;
+  --color-cabecera-fondo: rgb(255 255 255 / 0.96);
+  --color-barra-fondo: #e3e7ed;
+  --color-guia-svg: #e6e9ee;
+  --color-meta-svg: #c49a00;
+  --color-meta-txt: #8a6d00;
   --color-borde: #e2e6ec;
   --color-texto: #1d2b3a;
   --color-texto-suave: #5d6a7a;
@@ -41,5 +51,91 @@
   --espacio: 20px;
   --toque-minimo: 44px;
   --sombra: 0 1px 2px rgb(18 52 90 / 0.06);
+  --sombra-panel: 0 10px 30px rgb(18 52 90 / 0.15);
   --ancho-lateral: 264px;
+}
+
+/* Tema oscuro SAVIA: contraste AA+, superficies azul noche institucional */
+[data-tema='oscuro'] {
+  color-scheme: dark;
+
+  --color-primario: #93c5fd;
+  --color-primario-oscuro: #bfdbfe;
+  --color-boton-primario: #1d4ed8;
+  --color-boton-primario-hover: #2563eb;
+  --color-rojo: #f87171;
+  --color-rojo-vivo: #ef4444;
+  --color-amarillo: #facc15;
+  --color-azul: #60a5fa;
+  --color-verde: #4ade80;
+
+  --fondo-rojo: rgb(239 68 68 / 0.14);
+  --borde-rojo: rgb(248 113 113 / 0.35);
+  --fondo-amarillo: rgb(250 204 21 / 0.13);
+  --borde-amarillo: rgb(250 204 21 / 0.38);
+  --texto-amarillo: #fde047;
+  --fondo-verde: rgb(74 222 128 / 0.13);
+  --borde-verde: rgb(74 222 128 / 0.34);
+  --fondo-azul: rgb(96 165 250 / 0.14);
+  --borde-azul: rgb(96 165 250 / 0.35);
+  --fondo-gris: #1e2b44;
+
+  --color-fondo: #0b1220;
+  --color-superficie: #131d31;
+  --color-superficie-alt: #18253d;
+  --color-cabecera-fondo: rgb(19 29 49 / 0.94);
+  --color-barra-fondo: #253451;
+  --color-guia-svg: #253451;
+  --color-meta-svg: #facc15;
+  --color-meta-txt: #fde047;
+  --color-borde: #263654;
+  --color-texto: #e6edf7;
+  --color-texto-suave: #9aaac2;
+
+  --color-alerta: #fde047;
+  --sombra: 0 2px 8px rgb(0 0 0 / 0.35);
+  --sombra-panel: 0 14px 36px rgb(0 0 0 / 0.55);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema='claro']) {
+    color-scheme: dark;
+
+    --color-primario: #93c5fd;
+    --color-primario-oscuro: #bfdbfe;
+    --color-boton-primario: #1d4ed8;
+    --color-boton-primario-hover: #2563eb;
+    --color-rojo: #f87171;
+    --color-rojo-vivo: #ef4444;
+    --color-amarillo: #facc15;
+    --color-azul: #60a5fa;
+    --color-verde: #4ade80;
+
+    --fondo-rojo: rgb(239 68 68 / 0.14);
+    --borde-rojo: rgb(248 113 113 / 0.35);
+    --fondo-amarillo: rgb(250 204 21 / 0.13);
+    --borde-amarillo: rgb(250 204 21 / 0.38);
+    --texto-amarillo: #fde047;
+    --fondo-verde: rgb(74 222 128 / 0.13);
+    --borde-verde: rgb(74 222 128 / 0.34);
+    --fondo-azul: rgb(96 165 250 / 0.14);
+    --borde-azul: rgb(96 165 250 / 0.35);
+    --fondo-gris: #1e2b44;
+
+    --color-fondo: #0b1220;
+    --color-superficie: #131d31;
+    --color-superficie-alt: #18253d;
+    --color-cabecera-fondo: rgb(19 29 49 / 0.94);
+    --color-barra-fondo: #253451;
+    --color-guia-svg: #253451;
+    --color-meta-svg: #facc15;
+    --color-meta-txt: #fde047;
+    --color-borde: #263654;
+    --color-texto: #e6edf7;
+    --color-texto-suave: #9aaac2;
+
+    --color-alerta: #fde047;
+    --sombra: 0 2px 8px rgb(0 0 0 / 0.35);
+    --sombra-panel: 0 14px 36px rgb(0 0 0 / 0.55);
+  }
 }

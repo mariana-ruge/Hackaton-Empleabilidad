@@ -11,7 +11,7 @@ import { IconoComponent } from '../../shared/ui/icono.component';
     <section class="tarjeta cabecera-pagina">
       <div>
         <h1>Tu ruta para convertirte en un Cuidador de la Confianza</h1>
-        <p>Ruta personalizada en 5 etapas según tu diagnóstico{{ store.resumen() ? ' en ' + store.resumen()!.perfil.entidad : '' }}.</p>
+        <p>Ruta personalizada en 5 etapas · 3 sesiones de 90 min (4,5 horas de formación para certificarte){{ store.resumen() ? ' en ' + store.resumen()!.perfil.entidad : '' }}.</p>
       </div>
       <a class="boton rojo" routerLink="/practicar"><pc-icono nombre="chat" [tam]="18" /> Ir a práctica en Simulador IA</a>
     </section>
@@ -30,7 +30,7 @@ import { IconoComponent } from '../../shared/ui/icono.component';
         @for (e of r.ruta.etapas; track e.numero) {
           <article class="tarjeta etapa" [class.curso]="e.estado === 'En curso'">
             <div class="fila entre">
-              <span class="mono" [class.rojo]="e.estado === 'En curso'">Etapa {{ e.numero }} · {{ e.minutos }} min</span>
+              <span class="mono" [class.rojo]="e.estado === 'En curso'">Etapa {{ e.numero }}@if (e.minutos !== null) { · {{ e.minutos }} min }</span>
               <span class="chip" [class.verde]="e.estado === 'Completada'" [class.amarillo]="e.estado === 'En curso'">{{ e.estado }}</span>
             </div>
             <h2>{{ e.numero }}. {{ e.nombre }}</h2>
@@ -62,7 +62,7 @@ import { IconoComponent } from '../../shared/ui/icono.component';
     .recomendacion > div { flex: 1; min-width: 220px; }
     .recomendacion p { margin: 0; }
     .recomendacion .negrita { color: var(--color-primario); font-size: 1.05rem; margin-bottom: 0.2rem; }
-    .chispa { width: 44px; height: 44px; border-radius: 12px; background: var(--color-primario); color: #fff; display: grid; place-items: center; flex-shrink: 0; }
+    .chispa { width: 44px; height: 44px; border-radius: 12px; background: var(--color-boton-primario); color: #fff; display: grid; place-items: center; flex-shrink: 0; }
     .avance { border: 1px solid var(--borde-azul); }
     .etapas { display: grid; gap: var(--espacio); grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
     .etapa { display: flex; flex-direction: column; margin: 0; }
