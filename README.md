@@ -35,6 +35,7 @@ Dependiendo de cómo prefieras ejecutar el proyecto, necesitas:
 
 - **CON Docker:** `Git` + `Docker Desktop` (Windows/macOS) o `Docker Engine + Compose plugin` (Linux).
 - **SIN Docker:** `Git` + `Node.js 20 LTS+` (`npm 10+`) + una base de datos **PostgreSQL 15+** (en la nube con **Neon Postgres** o instalada localmente).
+- **Proveedor de IA (opcional, intercambiable):** puedes conectar **Google Gemini** (`GEMINI_API_KEY`) o **Anthropic Claude** (`ANTHROPIC_API_KEY`), usar detección automática (`IA_PROVEEDOR=auto`) o correr 100 % sin llaves con el motor determinista local (`IA_PROVEEDOR=demo`).
 
 ### Instalación rápida de herramientas base por sistema operativo (opcional)
 
@@ -108,28 +109,36 @@ cp .env.example .env
 nano .env
 ```
 
-Ajusta los valores principales en `.env`:
+Ajusta los valores principales en `.env`. SAVIA soporta indistintamente **Google Gemini** o **Anthropic Claude** para el simulador (texto y voz), el evaluador por rúbrica, el asistente RAG y el consejero de casos difíciles:
 
 ```env
-# Proveedor de IA: demo | gemini | claude | auto
-# - demo: reglas deterministas locales, funciona 100 % sin internet ni API keys.
-# - gemini: usa Google Gemini con respaldo automático al modo demo si falla la red.
-IA_PROVEEDOR=gemini
+# --- Proveedor de IA: gemini | claude | auto | demo ---
+# - gemini: usa Google Gemini (con failover automático entre modelos y respaldo demo).
+# - claude: usa Anthropic Claude (con respaldo automático al modo demo).
+# - auto:   elige Gemini si hay GEMINI_API_KEY; si no, Claude si hay ANTHROPIC_API_KEY; si no, demo.
+# - demo:   reglas deterministas locales, funciona 100 % sin internet ni API keys.
+IA_PROVEEDOR=auto
+
+# Opción 1: Usar Google Gemini
 GEMINI_API_KEY=TU_API_KEY_DE_GEMINI
 GEMINI_MODEL=gemini-3.5-flash-lite
 
-# API
+# Opción 2: Usar Anthropic Claude
+ANTHROPIC_API_KEY=TU_API_KEY_DE_CLAUDE
+CLAUDE_MODEL=claude-opus-5-5
+
+# --- API ---
 PORT=3000
 CORS_ORIGIN=http://localhost:4200
 
-# Base de datos (usada cuando corres SIN Docker):
+# --- Base de datos (usada cuando corres SIN Docker) ---
 # Ejemplo con PostgreSQL local:
 DATABASE_URL=postgresql://practica:practica_dev@localhost:5432/practica_confianza
 # Ejemplo con Neon Postgres / nube (con SSL):
 # DATABASE_URL=postgresql://usuario:clave@ep-ejemplo.us-east-1.aws.neon.tech/neondb?sslmode=require
 ```
 
-> **Nota:** Si no cuentas con una clave de IA, deja `IA_PROVEEDOR=demo` y toda la plataforma funcionará con el motor determinista local.
+> **Nota:** Puedes configurar **Google Gemini** (`IA_PROVEEDOR=gemini`), **Anthropic Claude** (`IA_PROVEEDOR=claude`) o dejar `IA_PROVEEDOR=auto` con cualquiera de las dos llaves. Si no cuentas con API key o falla la conexión, el sistema cae de forma transparente en `IA_PROVEEDOR=demo` para que la experiencia nunca se interrumpa.
 
 ---
 
