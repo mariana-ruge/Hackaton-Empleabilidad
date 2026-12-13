@@ -25,6 +25,9 @@ export interface CuidadorRecord {
   rol: Rol;
   entidadId: string;
   cargo: string;
+  nivelEmpleo: 'Contratista' | 'Profesional' | 'Asistencial/Auxiliar' | 'Técnico' | 'Asesor' | 'Directivo';
+  trabajaEnServicio: boolean;
+  cicloVital: '18-28' | '29-59' | '60+';
   canal: Canal;
   vinculacion: 'planta' | 'contrato';
   consentimiento: boolean;
@@ -145,6 +148,9 @@ export class DatosSinteticosStore {
         rol: 'cuidador',
         entidadId: 'ent-red-cade',
         cargo: 'Orientadora de Atención a la Ciudadanía',
+        nivelEmpleo: 'Asistencial/Auxiliar',
+        trabajaEnServicio: true,
+        cicloVital: '29-59',
         canal: 'presencial',
         vinculacion: 'planta',
         consentimiento: true,
@@ -160,6 +166,9 @@ export class DatosSinteticosStore {
         rol: 'lider_entidad',
         entidadId: 'ent-movilidad',
         cargo: 'Enlace Distrital de Servicio',
+        nivelEmpleo: 'Profesional',
+        trabajaEnServicio: true,
+        cicloVital: '29-59',
         canal: 'telefonico',
         vinculacion: 'planta',
         consentimiento: true,
@@ -175,6 +184,9 @@ export class DatosSinteticosStore {
         rol: 'direccion_calidad',
         entidadId: 'ent-red-cade',
         cargo: 'Profesional Dirección Distrital de Calidad',
+        nivelEmpleo: 'Profesional',
+        trabajaEnServicio: true,
+        cicloVital: '29-59',
         canal: 'chat',
         vinculacion: 'planta',
         consentimiento: true,
@@ -192,15 +204,38 @@ export class DatosSinteticosStore {
       const certEsteAnio = i % 5 === 0;
       const certPrevias = certEsteAnio && i % 10 === 0 ? 1 : 0;
 
+      // Distribuciones calibradas con Caracterización Oficial 2025 (3.404 únicos):
+      // 53% contratista, 81% ciclo vital 29-59, 65% trabaja en área de servicio, 42% Contratista / 29% Profesional / 14% Asistencial
+      const mod100 = i % 100;
+      const esContratista = mod100 < 53;
+      const nivelEmpleo: CuidadorRecord['nivelEmpleo'] =
+        mod100 < 42
+          ? 'Contratista'
+          : mod100 < 71
+            ? 'Profesional'
+            : mod100 < 85
+              ? 'Asistencial/Auxiliar'
+              : mod100 < 94
+                ? 'Técnico'
+                : mod100 < 98
+                  ? 'Asesor'
+                  : 'Directivo';
+      const cicloVital: CuidadorRecord['cicloVital'] =
+        mod100 < 81 ? '29-59' : mod100 < 95 ? '18-28' : '60+';
+      const trabajaEnServicio = mod100 < 65;
+
       this.cuidadores.push({
         id,
         nombreDemo: `Servidor ${i}`,
         correo: `servidor.${i}@bogota.gov.co`,
         rol: 'cuidador',
         entidadId: entidad.id,
-        cargo: i % 2 === 0 ? 'Auxiliar de Atención' : 'Profesional de Servicio',
+        cargo: nivelEmpleo === 'Asistencial/Auxiliar' ? 'Auxiliar de Atención' : `${nivelEmpleo} de Servicio`,
+        nivelEmpleo,
+        trabajaEnServicio,
+        cicloVital,
         canal: canales[i % 3],
-        vinculacion: i % 3 === 0 ? 'contrato' : 'planta',
+        vinculacion: esContratista ? 'contrato' : 'planta',
         consentimiento: true,
         sesionesPrograma: certEsteAnio ? 3 : i % 3,
         certificacionesPrevias: certPrevias,

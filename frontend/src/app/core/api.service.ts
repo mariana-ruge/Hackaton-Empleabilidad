@@ -35,6 +35,27 @@ export class ApiService {
     });
   }
 
+  listarCasos(): Observable<any[]> {
+    return this.http.get<any[]>(`${this.baseUrl}/casos`, { headers: this.headers() });
+  }
+
+  configurarCiudadano(payload: {
+    poblacion: string;
+    situacion: string;
+    canal: 'presencial' | 'telefonico' | 'chat';
+    emocionInicial: number;
+    cicloVital: '18-28' | '29-59' | '60+';
+  }): Observable<any> {
+    return this.http.post(`${this.baseUrl}/casos/configurar`, payload, { headers: this.headers() });
+  }
+
+  reentrenarIA(payload: {
+    texto: string;
+    perfil: 'referente' | 'ansioso' | 'inseguro';
+  }): Observable<any> {
+    return this.http.post(`${this.baseUrl}/ia/reentrenar`, payload, { headers: this.headers() });
+  }
+
   iniciarPractica(casoId?: string): Observable<any> {
     return this.http.post(
       `${this.baseUrl}/practicas`,
@@ -43,10 +64,10 @@ export class ApiService {
     );
   }
 
-  enviarMensaje(sesionId: string, mensaje: string): Observable<any> {
+  enviarMensaje(sesionId: string, mensaje: string, metricasVoz?: any): Observable<any> {
     return this.http.post(
       `${this.baseUrl}/practicas/${sesionId}/mensajes`,
-      { mensaje },
+      metricasVoz ? { mensaje, metricasVoz } : { mensaje },
       { headers: this.headers() },
     );
   }
@@ -69,6 +90,17 @@ export class ApiService {
       },
       { headers: this.headers() },
     );
+  }
+
+  registrarRetroalimentacionSesion(payload: {
+    cuidador_id: string;
+    valor: number;
+    momento: 'antes' | 'despues';
+    fortalezas: string[];
+    debilidades: string[];
+    comentario?: string;
+  }): Observable<any> {
+    return this.http.post(`${this.baseUrl}/pulsos`, payload, { headers: this.headers() });
   }
 
   preguntarWiki(pregunta: string): Observable<any> {

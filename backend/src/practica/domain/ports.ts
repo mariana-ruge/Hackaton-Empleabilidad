@@ -44,6 +44,9 @@ export interface SesionRepositoryPort {
 export const TOKENS = {
   PROVEEDOR_IA: Symbol('PROVEEDOR_IA'),
   PROVEEDOR_RESPALDO: Symbol('PROVEEDOR_RESPALDO'),
+  RED_ADAPTATIVA: Symbol('RED_ADAPTATIVA'),
+  EVALUADOR_VOZ: Symbol('EVALUADOR_VOZ'),
+  MODELO_HABILIDADES: Symbol('MODELO_HABILIDADES'),
   PII_FILTER: Symbol('PII_FILTER'),
   SESION_REPO: Symbol('SESION_REPO'),
 } as const;

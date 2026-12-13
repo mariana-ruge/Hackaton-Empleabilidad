@@ -37,10 +37,42 @@ export const FichaCasoSchema = z.object({
 });
 export type FichaCaso = z.infer<typeof FichaCasoSchema>;
 
+export const MetricasVozSchema = z.object({
+  rmsPromedio: z.number().min(0).max(1),        // Intensidad media normalizada (0-1)
+  picosVolumen: z.number().int().min(0),        // Cantidad de picos altos de volumen
+  variabilidadTonoHz: z.number().min(0).max(300), // Dispersión de frecuencia fundamental (Hz)
+  palabrasPorMinuto: z.number().min(0).max(350),  // Ritmo del habla (meta servicio: 110-150 ppm)
+  duracionSegundos: z.number().min(0.5).max(180),
+  relacionSilencio: z.number().min(0).max(1),   // Proporción de pausas (0-1)
+});
+export type MetricasVoz = z.infer<typeof MetricasVozSchema>;
+
+export const TonoVozSchema = z.enum([
+  'empatico_sereno',
+  'apresurado_ansioso',
+  'monotono_distante',
+  'tenso_elevado',
+]);
+export type TonoVoz = z.infer<typeof TonoVozSchema>;
+
+export const EvaluacionTonoVozSchema = z.object({
+  tonoDetectado: TonoVozSchema,
+  etiqueta: z.string(),
+  confianza: z.number().min(0).max(1),
+  puntajeProsodia: z.number().int().min(0).max(4),
+  distribucionTonos: z.record(TonoVozSchema, z.number()),
+  recomendacionVoz: z.string(),
+  impactoEmocionCiudadano: z.number().int().min(-1).max(2),
+  capasActivas: z.number().int(),
+  tiempoInferenciaMs: z.number(),
+});
+export type EvaluacionTonoVoz = z.infer<typeof EvaluacionTonoVozSchema>;
+
 export const TurnoSchema = z.object({
   rol: z.enum(['ciudadano', 'servidor']),
   mensaje: z.string(),
   emocion: z.number().int().min(0).max(10).optional(),
+  tonoVoz: EvaluacionTonoVozSchema.optional(),
   timestamp: z.string(),
 });
 export type Turno = z.infer<typeof TurnoSchema>;
@@ -124,6 +156,9 @@ export const PulsoInputSchema = z.object({
   cuidador_id: z.string(),
   valor: z.number().int().min(1).max(5),
   momento: z.enum(['antes', 'despues']),
+  fortalezas: z.array(z.string()).optional(),
+  debilidades: z.array(z.string()).optional(),
+  comentario: z.string().max(400).optional(),
 });
 
 export const RecordacionInputSchema = z.object({

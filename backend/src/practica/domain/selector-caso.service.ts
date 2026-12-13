@@ -12,11 +12,15 @@ export function seleccionarCasoDelDia(
   canalCuidador: Canal,
   historial: HistorialResumen[],
   casos: FichaCaso[],
+  excluirIds: string[] = [],
 ): { caso: FichaCaso; ejeMasDebil: Eje; razon: string } {
   const aprobados = casos.filter((c) => c.estado === 'aprobado');
-  const ultimos3 = new Set(historial.slice(-3).map((h) => h.casoId));
-  const candidatos = aprobados.filter((c) => !ultimos3.has(c.id));
-  const pool = candidatos.length > 0 ? candidatos : aprobados;
+  const excluidos = new Set([...historial.slice(-3).map((h) => h.casoId), ...excluirIds]);
+
+  const candidatos = aprobados.filter((c) => !excluidos.has(c.id));
+  const ultimoExcluido = excluirIds[excluirIds.length - 1];
+  const sinUltimo = ultimoExcluido ? aprobados.filter((c) => c.id !== ultimoExcluido) : aprobados;
+  const pool = candidatos.length > 0 ? candidatos : sinUltimo.length > 0 ? sinUltimo : aprobados;
 
   if (historial.length === 0) {
     const porCanal = pool.find((c) => c.canal === canalCuidador) ?? pool[0];

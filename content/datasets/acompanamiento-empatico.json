@@ -1,0 +1,112 @@
+{
+  "version": "2.0-validacion-psicologia",
+  "criterio_psicologico": [
+    "Un ciudadano se vuelve insistente cuando siente que no le solucionan o no lo entienden.",
+    "El servidor debe mostrarse seguro de lo que sabe y con control de sus emociones, porque esa seguridad tranquiliza al ciudadano.",
+    "Enfoque diferencial ampliado: población adulta 29-59 años y respeto pleno a la orientación sexual."
+  ],
+  "referencias_datasets_publicos": [
+    "BrunoGR/HEAR-Hispanic_Emotional_Accompaniment_Responses (Hugging Face)",
+    "thu-coai/esconv (Emotional Support Conversation — estrategias Exploration, Comforting, Restatement)",
+    "facebook/empathetic_dialogues (32 categorías emocionales)",
+    "somosnlp-hackathon-2022/MESD (prosodia y emoción en voz en español)"
+  ],
+  "muestras": [
+    {
+      "texto": "Tómese su tiempo, estoy aquí para escucharle con calma. Cuénteme primero qué ocurrió en sus visitas anteriores para entender bien su situación y darle una respuesta segura.",
+      "etiquetas": { "escucha_activa": 0.95, "paciencia_y_calma": 0.98, "tolerancia_y_contencion": 0.92, "acompanamiento_empatico": 0.96, "comprension_profunda": 0.94, "calma_sin_prisa": 0.98, "seguridad_y_control": 0.92 }
+    },
+    {
+      "texto": "Entiendo perfectamente su frustración después de haber venido dos veces. Le confirmo con seguridad cuál es el paso exacto; revisemos juntos con calma para que salga hoy con solución.",
+      "etiquetas": { "escucha_activa": 0.9, "paciencia_y_calma": 0.95, "tolerancia_y_contencion": 0.96, "acompanamiento_empatico": 0.95, "comprension_profunda": 0.9, "calma_sin_prisa": 0.95, "seguridad_y_control": 0.96 }
+    },
+    {
+      "texto": "Si le parece bien, primero escuchemos con tranquilidad su necesidad completa y luego le indico con certeza la ruta exacta. ¿Qué es lo que más le preocupa hoy?",
+      "etiquetas": { "escucha_activa": 0.96, "paciencia_y_calma": 0.94, "tolerancia_y_contencion": 0.9, "acompanamiento_empatico": 0.92, "comprension_profunda": 0.95, "calma_sin_prisa": 0.96, "seguridad_y_control": 0.93 }
+    },
+    {
+      "texto": "Lamento mucho la espera que tuvo en la fila. Pase con calma al módulo accesible, le hablo directamente a usted y la acompaño con total claridad en cada parte del formulario.",
+      "etiquetas": { "escucha_activa": 0.88, "paciencia_y_calma": 0.93, "tolerancia_y_contencion": 0.95, "acompanamiento_empatico": 0.97, "comprension_profunda": 0.88, "calma_sin_prisa": 0.92, "seguridad_y_control": 0.94 }
+    },
+    {
+      "texto": "Permítame confirmar si entendí bien: usted ya realizó el pago y lo que le preocupa es perder el cupo por la foto borrosa. Tenga la tranquilidad de que lo podemos resolver hoy mismo, estoy con usted.",
+      "etiquetas": { "escucha_activa": 0.97, "paciencia_y_calma": 0.92, "tolerancia_y_contencion": 0.93, "acompanamiento_empatico": 0.94, "comprension_profunda": 0.98, "calma_sin_prisa": 0.94, "seguridad_y_control": 0.95 }
+    },
+    {
+      "texto": "No se preocupe si no maneja internet; podemos hacerlo despacio y por escrito. Le aseguro que con el certificado presencial queda listo. ¿Qué horario le queda más cómodo?",
+      "etiquetas": { "escucha_activa": 0.92, "paciencia_y_calma": 0.96, "tolerancia_y_contencion": 0.92, "acompanamiento_empatico": 0.95, "comprension_profunda": 0.93, "calma_sin_prisa": 0.96, "seguridad_y_control": 0.95 }
+    },
+    {
+      "texto": "Tiene toda la razón en sentirse molesto cuando siente que nadie le escucha ni le da una respuesta clara. Mantengo toda mi atención en su caso y le garantizo una orientación precisa.",
+      "etiquetas": { "escucha_activa": 0.94, "paciencia_y_calma": 0.95, "tolerancia_y_contencion": 0.98, "acompanamiento_empatico": 0.95, "comprension_profunda": 0.9, "calma_sin_prisa": 0.95, "seguridad_y_control": 0.96 }
+    },
+    {
+      "texto": "Antes de darle un paso final, quisiera asegurarme de haber entendido todo lo que necesita. Conozco bien este trámite y lo vamos a dejar claro hoy. ¿Hay algún detalle adicional?",
+      "etiquetas": { "escucha_activa": 0.95, "paciencia_y_calma": 0.93, "tolerancia_y_contencion": 0.88, "acompanamiento_empatico": 0.9, "comprension_profunda": 0.97, "calma_sin_prisa": 0.95, "seguridad_y_control": 0.95 }
+    },
+    {
+      "texto": "Le confirmo con total seguridad que los derechos y requisitos para su pareja son exactamente los mismos. Respeto plenamente su orientación sexual; hagamos el registro juntos con tranquilidad.",
+      "etiquetas": { "escucha_activa": 0.92, "paciencia_y_calma": 0.95, "tolerancia_y_contencion": 0.98, "acompanamiento_empatico": 0.97, "comprension_profunda": 0.93, "calma_sin_prisa": 0.94, "seguridad_y_control": 0.99 }
+    },
+    {
+      "texto": "Tenga la seguridad de que aquí sí le vamos a dar una solución clara y sin prejuicios. Cuénteme qué soporte trae hoy para verificarlo de inmediato con calma.",
+      "etiquetas": { "escucha_activa": 0.93, "paciencia_y_calma": 0.94, "tolerancia_y_contencion": 0.96, "acompanamiento_empatico": 0.94, "comprension_profunda": 0.94, "calma_sin_prisa": 0.93, "seguridad_y_control": 0.98 }
+    },
+    {
+      "texto": "Entiendo que tenga poco tiempo laboral y quiera certeza. Le explico de forma segura los dos pasos exactos y confirmamos juntos que todo quede en orden.",
+      "etiquetas": { "escucha_activa": 0.9, "paciencia_y_calma": 0.92, "tolerancia_y_contencion": 0.93, "acompanamiento_empatico": 0.92, "comprension_profunda": 0.95, "calma_sin_prisa": 0.9, "seguridad_y_control": 0.97 }
+    },
+    {
+      "texto": "Comprendo que esto le genere estrés. Respire tranquilo, mantengo el control del proceso y no cerramos hasta que usted sienta total claridad y tranquilidad.",
+      "etiquetas": { "escucha_activa": 0.9, "paciencia_y_calma": 0.97, "tolerancia_y_contencion": 0.95, "acompanamiento_empatico": 0.96, "comprension_profunda": 0.89, "calma_sin_prisa": 0.97, "seguridad_y_control": 0.96 }
+    },
+    {
+      "texto": "Dígame rápido qué necesita porque hay mucha gente esperando y debo atender el siguiente turno.",
+      "etiquetas": { "escucha_activa": 0.1, "paciencia_y_calma": 0.08, "tolerancia_y_contencion": 0.12, "acompanamiento_empatico": 0.08, "comprension_profunda": 0.1, "calma_sin_prisa": 0.05, "seguridad_y_control": 0.15 }
+    },
+    {
+      "texto": "Eso no es aquí, vaya rápido a Movilidad y radique allá. Siguiente por favor.",
+      "etiquetas": { "escucha_activa": 0.08, "paciencia_y_calma": 0.1, "tolerancia_y_contencion": 0.1, "acompanamiento_empatico": 0.05, "comprension_profunda": 0.12, "calma_sin_prisa": 0.06, "seguridad_y_control": 0.18 }
+    },
+    {
+      "texto": "Mire, para acabar rápido: le falta el certificado, bájelo por internet y vuelva otro día.",
+      "etiquetas": { "escucha_activa": 0.12, "paciencia_y_calma": 0.1, "tolerancia_y_contencion": 0.15, "acompanamiento_empatico": 0.1, "comprension_profunda": 0.15, "calma_sin_prisa": 0.08, "seguridad_y_control": 0.2 }
+    },
+    {
+      "texto": "Ya le dije que el plazo es 15 días hábiles, no insista más que yo no puedo hacer nada.",
+      "etiquetas": { "escucha_activa": 0.1, "paciencia_y_calma": 0.08, "tolerancia_y_contencion": 0.05, "acompanamiento_empatico": 0.08, "comprension_profunda": 0.15, "calma_sin_prisa": 0.12, "seguridad_y_control": 0.1 }
+    },
+    {
+      "texto": "Necesito su cédula rápido para mirar y cerrar esto de una vez.",
+      "etiquetas": { "escucha_activa": 0.18, "paciencia_y_calma": 0.12, "tolerancia_y_contencion": 0.2, "acompanamiento_empatico": 0.12, "comprension_profunda": 0.18, "calma_sin_prisa": 0.08, "seguridad_y_control": 0.22 }
+    },
+    {
+      "texto": "No se altere que no es mi culpa si usted no trajo los papeles completos.",
+      "etiquetas": { "escucha_activa": 0.08, "paciencia_y_calma": 0.12, "tolerancia_y_contencion": 0.05, "acompanamiento_empatico": 0.05, "comprension_profunda": 0.1, "calma_sin_prisa": 0.2, "seguridad_y_control": 0.08 }
+    },
+    {
+      "texto": "La verdad no sé bien si eso aplica para su pareja, creo que tal vez le toca preguntar en otra oficina porque no estoy seguro.",
+      "etiquetas": { "escucha_activa": 0.25, "paciencia_y_calma": 0.35, "tolerancia_y_contencion": 0.3, "acompanamiento_empatico": 0.2, "comprension_profunda": 0.18, "calma_sin_prisa": 0.35, "seguridad_y_control": 0.05 }
+    },
+    {
+      "texto": "Ay no tengo idea de cómo funciona ese trámite, supongo que puede intentar después, me pone nervioso que me insista así.",
+      "etiquetas": { "escucha_activa": 0.12, "paciencia_y_calma": 0.15, "tolerancia_y_contencion": 0.1, "acompanamiento_empatico": 0.1, "comprension_profunda": 0.1, "calma_sin_prisa": 0.2, "seguridad_y_control": 0.04 }
+    },
+    {
+      "texto": "Mmm creo que le falta un papel pero no estoy seguro de cuál es, tal vez en internet diga.",
+      "etiquetas": { "escucha_activa": 0.2, "paciencia_y_calma": 0.3, "tolerancia_y_contencion": 0.3, "acompanamiento_empatico": 0.2, "comprension_profunda": 0.15, "calma_sin_prisa": 0.3, "seguridad_y_control": 0.08 }
+    },
+    {
+      "texto": "En resumen, suba el archivo antes del jueves y listo. ¿Algo más? Que tengo otros chats.",
+      "etiquetas": { "escucha_activa": 0.15, "paciencia_y_calma": 0.12, "tolerancia_y_contencion": 0.22, "acompanamiento_empatico": 0.15, "comprension_profunda": 0.2, "calma_sin_prisa": 0.07, "seguridad_y_control": 0.25 }
+    },
+    {
+      "texto": "Buenos días, indíqueme su radicado y reviso el estado de su petición.",
+      "etiquetas": { "escucha_activa": 0.55, "paciencia_y_calma": 0.6, "tolerancia_y_contencion": 0.55, "acompanamiento_empatico": 0.45, "comprension_profunda": 0.55, "calma_sin_prisa": 0.58, "seguridad_y_control": 0.62 }
+    },
+    {
+      "texto": "Entiendo su caso. Debe traer el certificado de residencia y presentarlo en el SuperCADE.",
+      "etiquetas": { "escucha_activa": 0.52, "paciencia_y_calma": 0.58, "tolerancia_y_contencion": 0.6, "acompanamiento_empatico": 0.5, "comprension_profunda": 0.55, "calma_sin_prisa": 0.55, "seguridad_y_control": 0.65 }
+    }
+  ]
+}

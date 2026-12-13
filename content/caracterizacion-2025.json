@@ -1,0 +1,41 @@
+{
+  "fuente": "Caracterización de Usuarios y Grupos de Interés 2025-2026 — Secretaría General Alcaldía Mayor de Bogotá (Dirección Distrital de Calidad del Servicio)",
+  "totales_2025": {
+    "participaciones": 13936,
+    "entrenados_unicos": 7326,
+    "caracterizados_completos": 3404,
+    "sesiones_cualificacion": 118,
+    "entidades_participantes": 54,
+    "satisfaccion_inmediata_pct": 98,
+    "brecha_asincronica_sin_caracterizar": 3922
+  },
+  "distribuciones": {
+    "modalidad": { "virtual_sincronica": 0.673, "presencial": 0.327 },
+    "ciclo_vital": { "29_59": 0.8105, "18_28": 0.1384, "60_mas": 0.0508, "menor_18": 0.0003 },
+    "vinculacion": { "contratista": 0.53, "carrera_administrativa": 0.29, "provisionalidad": 0.07, "temporal": 0.05, "otro": 0.05, "libre_nombramiento": 0.01 },
+    "nivel_cargo": { "contratista": 0.42, "profesional": 0.29, "asistencial_auxiliar": 0.14, "tecnico": 0.09, "otro": 0.03, "asesor": 0.02, "directivo": 0.01 },
+    "trabaja_en_servicio_ciudadania": { "si": 0.65, "no": 0.35 }
+  },
+  "modulos_oficiales_por_eje": {
+    "hacer": {
+      "modulo": "Protocolos del Servicio a la Ciudadanía",
+      "modalidad_recomendada_2026": "Virtual Sincrónica (51,9% de adopción)",
+      "enfoque": "Lineamientos, verificación clara y rutas de atención"
+    },
+    "contener": {
+      "modulo": "Explorando mis Emociones en el Servicio",
+      "modalidad_recomendada_2026": "Presencial selectiva / taller vivencial (18,2% presencial)",
+      "enfoque": "Control emocional, paciencia, tolerancia y contención"
+    },
+    "solucionar": {
+      "modulo": "Rutas de Servicio a la Ciudadanía y Expertos del Servicio",
+      "modalidad_recomendada_2026": "Mixta (Virtual Sincrónica + práctica situada presencial)",
+      "enfoque": "Resolución segura sin improvisar ni rebotar al ciudadano"
+    },
+    "reaccionar": {
+      "modulo": "Conoce y conecta con la ciudadanía",
+      "modalidad_recomendada_2026": "Virtual Sincrónica con microprácticas activas (30,2% virtual)",
+      "enfoque": "Escucha activa, enfoque diferencial y manejo de cambios de ánimo"
+    }
+  }
+}
