@@ -5,11 +5,12 @@ import { mensajeError } from '../../core/auth';
 import { ResumenDistrital, Tablero, ValorIndicador } from '../../core/models';
 import { IconoComponent } from '../../shared/ui/icono.component';
 import { descargarReporte } from '../gestion/reporte';
+import { ProgramaRealComponent } from '../../shared/ui/programa-real.component';
 
 /** 10. Centro de inteligencia del aprendizaje distrital (mockup). Solo Dirección de Calidad. */
 @Component({
   selector: 'pc-distrital',
-  imports: [DecimalPipe, IconoComponent],
+  imports: [DecimalPipe, IconoComponent, ProgramaRealComponent],
   template: `
     <section class="tarjeta cabecera-pagina">
       <div>
@@ -21,7 +22,13 @@ import { descargarReporte } from '../gestion/reporte';
 
     @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
 
+    <pc-programa-real />
+
     @if (d(); as d) {
+      <div class="seccion-demo">
+        <h2>Seguimiento en SAVIA</h2>
+        <span class="chip">Datos de demostración (sintéticos)</span>
+      </div>
       <div class="rejilla-4 kpis">
         <div class="kpi"><p class="rotulo">Entidades participantes</p><p class="valor">{{ d.kpis.entidadesParticipantes }}</p></div>
         <div class="kpi"><p class="rotulo">Servidores vinculados</p><p class="valor">{{ d.kpis.servidoresVinculados | number }}</p></div>
@@ -115,6 +122,9 @@ import { descargarReporte } from '../gestion/reporte';
   styles: `
     .sobretitulo { color: var(--color-rojo) !important; font-weight: 700; font-size: 0.78rem !important; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.4rem !important; }
     .cabecera-pagina h1 { margin: 0; }
+    pc-programa-real { margin-bottom: var(--espacio); }
+    .seccion-demo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 0 0 0.75rem; }
+    .seccion-demo h2 { margin: 0; }
     .kpis { display: grid; gap: 0.75rem; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: var(--espacio); }
     @media (max-width: 960px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .kpis .kpi { background: var(--color-superficie); border-color: var(--color-borde); }

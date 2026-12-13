@@ -1,4 +1,5 @@
 import ExcelJS from 'exceljs';
+import { PROGRAMA_REAL } from '../../shared/infrastructure/contenido/programa-real';
 import { DatosInvalidos, SinPermiso } from '../../shared/domain/errores';
 import { Usuario } from '../../shared/domain/tipos';
 import { Contenido } from '../../shared/infrastructure/contenido/contenido';
@@ -261,7 +262,8 @@ export class CentroDistrital {
     const libro = new ExcelJS.Workbook();
     libro.creator = 'SAVIA · Práctica Confianza';
     libro.created = new Date();
-    const hoja = libro.addWorksheet('Reporte ejecutivo', { views: [{ state: 'frozen', ySplit: 4 }] });
+    agregarProgramaReal(libro);
+    const hoja = libro.addWorksheet('Seguimiento SAVIA (demo)', { views: [{ state: 'frozen', ySplit: 4 }] });
 
     const columnas = [
       { titulo: 'Entidad', ancho: 42 },
@@ -278,7 +280,7 @@ export class CentroDistrital {
     const ultima = String.fromCharCode(64 + columnas.length);
 
     hoja.mergeCells(`A1:${ultima}1`);
-    hoja.getCell('A1').value = 'Reporte ejecutivo · Cuidadores de la Confianza';
+    hoja.getCell('A1').value = 'Seguimiento en SAVIA · datos de demostración';
     hoja.getCell('A1').font = { bold: true, size: 14, color: { argb: 'FF12345A' } };
     hoja.mergeCells(`A2:${ultima}2`);
     hoja.getCell('A2').value = `Generado el ${new Date().toLocaleDateString('es-CO', { day: '2-digit', month: 'long', year: 'numeric' })} · Meta de certificación: ${this.umbralCertificacion} % · Datos sintéticos, agregados con k-anonimidad ≥ ${this.contenido.reglas.umbralKAnonimidad} ("—" = grupo muy pequeño para mostrar).`;
@@ -326,4 +328,94 @@ export class CentroDistrital {
     );
     return '﻿' + [encabezado.join(','), ...lineas].join('\r\n') + '\r\n';
   }
+}
+
+const AZUL = 'FF12345A';
+const NOMBRES_MES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+
+/** Pone una fila de encabezados con fondo azul y letra blanca. */
+function encabezados(hoja: ExcelJS.Worksheet, fila: number, titulos: string[], desdeColumna = 1) {
+  titulos.forEach((t, i) => {
+    const celda = hoja.getRow(fila).getCell(desdeColumna + i);
+    celda.value = t;
+    celda.font = { bold: true, color: { argb: 'FFFFFFFF' } };
+    celda.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: AZUL } };
+    celda.alignment = { vertical: 'middle', horizontal: i === 0 ? 'left' : 'center', wrapText: true };
+  });
+  hoja.getRow(fila).height = 30;
+}
+
+/** Hojas con las cifras reales del programa (las mismas que muestra el Centro distrital). */
+function agregarProgramaReal(libro: ExcelJS.Workbook) {
+  const p = PROGRAMA_REAL;
+  const hoja = libro.addWorksheet('Programa real');
+  hoja.columns = [{ width: 38 }, { width: 16 }, { width: 4 }, { width: 70 }, { width: 18 }];
+
+  hoja.mergeCells('A1:E1');
+  hoja.getCell('A1').value = 'Programa real · Cuidadores de la Confianza 2026';
+  hoja.getCell('A1').font = { bold: true, size: 14, color: { argb: AZUL } };
+  hoja.mergeCells('A2:E2');
+  hoja.getCell('A2').value = `Cifras públicas del tablero de la Secretaría General de Bogotá · actualizado ${p.actualizacion}. Solo datos agregados, sin nombres ni documentos.`;
+  hoja.getCell('A2').font = { italic: true, size: 10, color: { argb: 'FF555555' } };
+
+  encabezados(hoja, 4, ['Indicador', 'Valor']);
+  const indicadores: [string, number][] = [
+    ['Servidores entrenados', p.servidoresEntrenados],
+    ['Sesiones de formación', p.sesiones],
+    ['Listos para certificarse', p.listosParaCertificarse],
+    ['Entidades con servidores listos', p.listosPorEntidad.length],
+  ];
+  indicadores.forEach(([t, v], i) => {
+    const fila = hoja.getRow(5 + i);
+    fila.getCell(1).value = t;
+    fila.getCell(2).value = v;
+    fila.getCell(2).numFmt = '#,##0';
+    fila.getCell(2).alignment = { horizontal: 'center' };
+  });
+
+  // Asistencia por mes
+  const porMes = new Map<string, number>();
+  for (const [fecha, n] of p.registrosPorDia) porMes.set(fecha.slice(0, 7), (porMes.get(fecha.slice(0, 7)) ?? 0) + n);
+  encabezados(hoja, 11, ['Asistencia por mes', 'Registros']);
+  let fila = 12;
+  for (const [mes, n] of porMes) {
+    hoja.getCell(`A${fila}`).value = `${NOMBRES_MES[Number(mes.slice(5, 7)) - 1]} ${mes.slice(0, 4)}`;
+    hoja.getCell(`B${fila}`).value = n;
+    hoja.getCell(`B${fila}`).numFmt = '#,##0';
+    hoja.getCell(`B${fila}`).alignment = { horizontal: 'center' };
+    fila++;
+  }
+  hoja.getCell(`A${fila}`).value = 'Total';
+  hoja.getCell(`A${fila}`).font = { bold: true };
+  hoja.getCell(`B${fila}`).value = { formula: `SUM(B12:B${fila - 1})`, result: [...porMes.values()].reduce((a, b) => a + b, 0) };
+  hoja.getCell(`B${fila}`).numFmt = '#,##0';
+  hoja.getCell(`B${fila}`).font = { bold: true };
+  hoja.getCell(`B${fila}`).alignment = { horizontal: 'center' };
+
+  // Listos para certificarse por entidad (columnas D y E)
+  encabezados(hoja, 4, ['Entidad', 'Listos para certificarse'], 4);
+  const entidades = [...p.listosPorEntidad].sort((a, b) => b[1] - a[1]);
+  entidades.forEach(([nombre, n], i) => {
+    const f = hoja.getRow(5 + i);
+    f.getCell(4).value = `${i + 1}. ${nombre}`;
+    f.getCell(5).value = n;
+    f.getCell(5).alignment = { horizontal: 'center' };
+    if (i % 2 === 1) [4, 5].forEach((c) => (f.getCell(c).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF3F6FA' } }));
+  });
+  const nota = hoja.getCell(`D${6 + entidades.length}`);
+  nota.value = `Una persona puede figurar en más de una entidad, por eso la suma por entidad es mayor que ${p.listosParaCertificarse.toLocaleString('es-CO')}.`;
+  nota.font = { italic: true, size: 9, color: { argb: 'FF555555' } };
+
+  // Detalle diario
+  const dias = libro.addWorksheet('Asistencia por día', { views: [{ state: 'frozen', ySplit: 1 }] });
+  dias.columns = [{ width: 14 }, { width: 24 }];
+  encabezados(dias, 1, ['Fecha', 'Registros de asistencia']);
+  p.registrosPorDia.forEach(([fecha, n], i) => {
+    const f = dias.getRow(2 + i);
+    f.getCell(1).value = new Date(`${fecha}T12:00:00Z`);
+    f.getCell(1).numFmt = 'dd/mm/yyyy';
+    f.getCell(2).value = n;
+    f.getCell(2).alignment = { horizontal: 'center' };
+  });
+  dias.autoFilter = { from: 'A1', to: `B${1 + p.registrosPorDia.length}` };
 }
