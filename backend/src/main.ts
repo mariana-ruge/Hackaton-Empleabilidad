@@ -39,6 +39,20 @@ async function bootstrap() {
   });
 
   if (frontendDir) {
+    // Sirve bundles ES Module intactos (*.js.asset) sin transpilación CommonJS de Vercel
+    expressApp.use((req: Request, res: Response, next: NextFunction) => {
+      if ((req.method === 'GET' || req.method === 'HEAD') && (req.path.endsWith('.js') || req.path.endsWith('.mjs'))) {
+        const seguro = path.normalize(req.path).replace(/^(\.\.(\/|\\|$))+/, '');
+        const assetPath = path.join(frontendDir, `${seguro}.asset`);
+        if (assetPath.startsWith(frontendDir) && fs.existsSync(assetPath)) {
+          res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+          res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+          fs.createReadStream(assetPath).pipe(res);
+          return;
+        }
+      }
+      next();
+    });
     expressApp.use(express.static(frontendDir, { index: false }));
     expressApp.use((req: Request & { esApi?: boolean }, res: Response, next: NextFunction) => {
       if (
