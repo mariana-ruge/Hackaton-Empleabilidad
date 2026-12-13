@@ -33,18 +33,18 @@ export class ClaudeAdapter implements ProveedorIAPort {
   private readonly promptEvaluador: string;
   private readonly promptAsistente: string;
 
-  constructor(apiKey: string, model = 'claude-sonnet-4-20250514') {
+  constructor(apiKey: string, model = 'claude-opus-5-5') {
     this.client = new Anthropic({ apiKey });
     this.model = model;
-    this.promptCiudadano = fs.readFileSync(resolverRutaContent('prompts', 'ciudadano.md'), 'utf8');
-    this.promptEvaluador = fs.readFileSync(resolverRutaContent('prompts', 'evaluador.md'), 'utf8');
-    this.promptAsistente = fs.readFileSync(resolverRutaContent('prompts', 'asistente.md'), 'utf8');
+    this.promptCiudadano = fs.readFileSync(resolverRutaContent('prompts', 'voz', 'ciudadano.md'), 'utf8');
+    this.promptEvaluador = fs.readFileSync(resolverRutaContent('prompts', 'voz', 'evaluador.md'), 'utf8');
+    this.promptAsistente = fs.readFileSync(resolverRutaContent('prompts', 'voz', 'asistente.md'), 'utf8');
   }
 
   private async llamarConReintento<T>(
     systemPrompt: string,
     userPrompt: string,
-    schema: z.ZodType<T, z.ZodTypeDef, unknown>,
+    schema: z.ZodType<T>,
     temperature: number,
   ): Promise<T> {
     let ultimoError: unknown;
@@ -53,7 +53,6 @@ export class ClaudeAdapter implements ProveedorIAPort {
         const res = await this.client.messages.create({
           model: this.model,
           max_tokens: 900,
-          temperature,
           system: systemPrompt,
           messages: [{ role: 'user', content: userPrompt }],
         });

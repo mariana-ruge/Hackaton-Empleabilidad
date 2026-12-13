@@ -1,0 +1,45 @@
+# /api/* -> backend (sin el prefijo /api), el resto -> frontend.
+# Afinidad por cookie: una práctica en curso debe seguir en el mismo pod.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: api
+  namespace: practica-confianza
+  annotations:
+    nginx.ingress.kubernetes.io/use-regex: "true"
+    nginx.ingress.kubernetes.io/rewrite-target: /$2
+    nginx.ingress.kubernetes.io/affinity: "cookie"
+    nginx.ingress.kubernetes.io/session-cookie-name: "pc-afinidad"
+    nginx.ingress.kubernetes.io/session-cookie-max-age: "1800"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts: [practica-confianza.example.gov.co]
+      secretName: practica-confianza-tls
+  rules:
+    - host: practica-confianza.example.gov.co
+      http:
+        paths:
+          - path: /api(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend:
+              service: { name: backend, port: { number: 3000 } }
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: web
+  namespace: practica-confianza
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts: [practica-confianza.example.gov.co]
+      secretName: practica-confianza-tls
+  rules:
+    - host: practica-confianza.example.gov.co
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service: { name: frontend, port: { number: 80 } }

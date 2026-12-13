@@ -8,5 +8,52 @@
     "canal_del_cuidador_dificultad_media"
   ],
   "umbralKAnonimidad": 5,
-  "diasRecordacion": 90
+  "diasRecordacion": 90,
+  "recomendacionPorEje": {
+    "hacer": {
+      "sesion": "Protocolo de saludo, identificación de la necesidad y verificación de datos",
+      "curso": "Modelo de servicio 2.0",
+      "microtarea": "En tu próxima atención, pregunta \"¿en qué le puedo ayudar?\" y repite la necesidad antes de responder.",
+      "wiki": "wiki-contencion-emocional"
+    },
+    "contener": {
+      "sesion": "Taller práctico de contención emocional: nombrar la emoción y no discutir",
+      "curso": "Gestión de emociones en la atención",
+      "microtarea": "Antes de dar información, nombra la emoción: \"Entiendo que esto le molesta\".",
+      "wiki": "wiki-contencion-emocional"
+    },
+    "solucionar": {
+      "sesion": "Ruta de trámites, documentos faltantes y remisiones con lenguaje claro",
+      "curso": "Ruta de trámites y remisiones",
+      "microtarea": "Cierra cada atención con un resumen de máximo tres pasos y pregunta si quedó claro.",
+      "wiki": "wiki-docs-faltantes-v3"
+    },
+    "reaccionar": {
+      "sesion": "Manejo de cambios de ánimo y de información nueva durante la atención",
+      "curso": "Manejo de situaciones difíciles",
+      "microtarea": "Cuando el ciudadano cambie de tono, haz una pausa, valida y vuelve al siguiente paso concreto.",
+      "wiki": "wiki-contencion-emocional"
+    }
+  },
+  "xp": {
+    "porCompletar": 10,
+    "porPuntoSobrePromedio": 5,
+    "factorCasoRepetido": 0.5,
+    "topeDiario": 100,
+    "niveles": [
+      {
+        "nombre": "Aprendiz",
+        "desde": 0
+      },
+      {
+        "nombre": "Constante",
+        "desde": 150
+      },
+      {
+        "nombre": "Referente",
+        "desde": 500
+      }
+    ],
+    "metaMensualPracticasPorCuidador": 2
+  }
 }

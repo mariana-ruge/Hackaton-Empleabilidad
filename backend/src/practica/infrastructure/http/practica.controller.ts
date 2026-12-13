@@ -1,96 +1,42 @@
-import { Body, Controller, Get, Headers, Inject, Optional, Param, Post } from '@nestjs/common';
-import { DatosSinteticosStore } from '../../../shared/infrastructure/datos-sinteticos.store';
-import { CerrarPracticaUseCase } from '../../application/cerrar-practica.usecase';
-import { EnviarMensajeUseCase } from '../../application/enviar-mensaje.usecase';
-import { IniciarPracticaUseCase } from '../../application/iniciar-practica.usecase';
-import { ProveedorIAPort, TOKENS } from '../../domain/ports';
+import { Body, Controller, HttpCode, Inject, Param, ParseUUIDPipe, Post } from '@nestjs/common';
+import { z } from 'zod';
+import { Usuario } from '../../../shared/domain/tipos';
+import { Roles, UsuarioActual } from '../../../shared/infrastructure/auth/auth';
+import { validar } from '../../../shared/infrastructure/http/validar';
+import { CerrarPracticaUseCase, EnviarMensajeUseCase, IniciarPracticaUseCase } from '../../domain/ports/in';
+import { PRACTICA_TOKENS } from '../../domain/ports/out';
 
-import { MetricasVoz } from '../../../shared/domain/types';
-import { ModeloHabilidadesAcompanamiento } from '../llm/habilidades-acompanamiento.mlp';
-import { OrquestadorIASegura } from '../llm/orquestador-ia.adapter';
+const IniciarSchema = z.object({ casoId: z.string().max(80).optional() }).default({});
+const MensajeSchema = z.object({ texto: z.string().min(1).max(600) });
 
-@Controller()
+@Controller('practicas')
+@Roles('cuidador', 'lider_entidad', 'direccion_calidad')
 export class PracticaController {
   constructor(
-    @Inject(DatosSinteticosStore) private readonly store: DatosSinteticosStore,
-    @Inject(IniciarPracticaUseCase) private readonly iniciarUC: IniciarPracticaUseCase,
-    @Inject(EnviarMensajeUseCase) private readonly enviarMensajeUC: EnviarMensajeUseCase,
-    @Inject(CerrarPracticaUseCase) private readonly cerrarUC: CerrarPracticaUseCase,
-    @Inject(TOKENS.PROVEEDOR_IA) private readonly proveedorIA: ProveedorIAPort,
-    @Optional() @Inject(TOKENS.MODELO_HABILIDADES) private readonly modeloHabilidades?: ModeloHabilidadesAcompanamiento,
+    @Inject(PRACTICA_TOKENS.INICIAR) private readonly iniciar: IniciarPracticaUseCase,
+    @Inject(PRACTICA_TOKENS.ENVIAR) private readonly enviar: EnviarMensajeUseCase,
+    @Inject(PRACTICA_TOKENS.CERRAR) private readonly cerrar: CerrarPracticaUseCase,
   ) {}
 
-  @Get()
-  raiz() {
-    return {
-      servicio: 'API Práctica Confianza — Cuidadores de la Confianza 2.0',
-      estado: 'ok',
-      endpoints: [
-        'GET /salud',
-        'GET /yo',
-        'POST /practicas',
-        'POST /practicas/:id/mensajes',
-        'POST /practicas/:id/cerrar',
-        'GET /cuidadores/:id/trayectoria',
-        'GET /cuidadores/:id/pendientes',
-        'GET /wiki',
-        'POST /wiki/preguntar',
-        'GET /tablero',
-      ],
-    };
+  /** Crea la sesión efímera con el caso recomendado y devuelve el primer mensaje del ciudadano. */
+  @Post()
+  crear(@UsuarioActual() u: Usuario, @Body() body: unknown) {
+    const { casoId } = validar(IniciarSchema, body ?? {});
+    return this.iniciar.ejecutar(u, casoId);
   }
 
-  @Get('salud')
-  salud() {
-    const telemetriaIA =
-      this.proveedorIA instanceof OrquestadorIASegura ? this.proveedorIA.obtenerTelemetria() : null;
-    return {
-      estado: 'ok',
-      proveedorIA: this.proveedorIA.nombre,
-      redAdaptativa: { arquitectura: 'MLP-Residual-5-capas (12->32->32->16->8->4)', cpuOnly: true },
-      modeloTonoVoz: { arquitectura: 'MLP-Prosodia-4-capas (6->24->16->8->4)', audioCrudoGuardado: false },
-      modeloHabilidadesAcompanamiento: this.modeloHabilidades
-        ? {
-            arquitectura: 'MLP-Supervisado-3-capas (12->20->7 Sigmoid)',
-            muestrasEntrenadas: this.modeloHabilidades.muestrasEntrenadas,
-            epocas: this.modeloHabilidades.epocas,
-            lossFinal: this.modeloHabilidades.lossFinal,
-          }
-        : null,
-      telemetriaIA,
-      casosAprobados: this.store.casos.filter((c) => c.estado === 'aprobado').length,
-      wikiAprobados: this.store.wikiDocs.filter((w) => w.estado === 'aprobado').length,
-      cuidadoresRegistrados: this.store.cuidadores.length,
-    };
+  /** Turno del servidor (pasa por el filtro de datos personales); responde el ciudadano. */
+  @Post(':id/mensajes')
+  @HttpCode(200)
+  mensaje(@UsuarioActual() u: Usuario, @Param('id', ParseUUIDPipe) id: string, @Body() body: unknown) {
+    const { texto } = validar(MensajeSchema, body);
+    return this.enviar.ejecutar(u, id, texto);
   }
 
-  @Get('yo')
-  yo(@Headers('x-demo-user') demoUser?: string) {
-    const user = this.store.resolverUsuario(demoUser);
-    const entidad = this.store.entidades.find((e) => e.id === user.entidadId);
-    return {
-      ...user,
-      entidadNombre: entidad?.nombre ?? '',
-      nivelTrayectoria: this.store.obtenerNivelTrayectoria(user),
-      usuariosDemoDisponibles: ['demo-servidor', 'demo-lider', 'demo-direccion'],
-    };
-  }
-
-  @Post('practicas')
-  iniciar(@Headers('x-demo-user') demoUser?: string, @Body() body?: { casoId?: string }) {
-    return this.iniciarUC.ejecutar(demoUser || 'demo-servidor', body?.casoId);
-  }
-
-  @Post('practicas/:id/mensajes')
-  enviarMensaje(
-    @Param('id') sesionId: string,
-    @Body() body: { mensaje: string; metricasVoz?: MetricasVoz },
-  ) {
-    return this.enviarMensajeUC.ejecutar(sesionId, body?.mensaje, body?.metricasVoz);
-  }
-
-  @Post('practicas/:id/cerrar')
-  cerrar(@Param('id') sesionId: string) {
-    return this.cerrarUC.ejecutar(sesionId);
+  /** Evalúa, guarda los puntajes y borra la conversación. */
+  @Post(':id/cerrar')
+  @HttpCode(200)
+  cerrarPractica(@UsuarioActual() u: Usuario, @Param('id', ParseUUIDPipe) id: string) {
+    return this.cerrar.ejecutar(u, id);
   }
 }

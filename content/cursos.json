@@ -1,0 +1,566 @@
+[
+  {
+    "id": "monserrate",
+    "nombre": "Cerro Monserrate · Identidad",
+    "grupo": "Ciudad",
+    "color": "#146c43",
+    "minutos": 8,
+    "descripcion": "Conocer la ciudad que servimos: orientar con información verificada y orgullo bogotano.",
+    "leccion": [
+      "Monserrate es uno de los cerros tutelares de Bogotá y un símbolo de identidad para quienes vivimos y visitamos la ciudad.",
+      "Se puede subir por teleférico, funicular o sendero peatonal. Antes de orientar, confirma horarios y condiciones en el canal oficial: cambian con frecuencia.",
+      "Cuando no sabes un dato, no lo inventes: dilo con honestidad y remite al canal oficial que sí lo tiene.",
+      "Orientar bien a un visitante también es servicio a la ciudadanía: es la imagen de Bogotá."
+    ],
+    "fuente": "Manual de Servicio a la Ciudadanía, protocolo de orientación e información",
+    "preguntas": [
+      {
+        "pregunta": "Un turista te pregunta a qué hora cierra el teleférico de Monserrate y no estás seguro. ¿Qué haces?",
+        "opciones": ["Le das una hora aproximada para no quedar mal", "Le dices que no tienes el dato confirmado y le indicas el canal oficial donde lo encuentra", "Le dices que ese tema no es de tu entidad y terminas la atención"],
+        "correcta": 1,
+        "explicacion": "La información imprecisa genera desconfianza. Reconocer que no sabes y remitir a la fuente oficial protege al ciudadano."
+      },
+      {
+        "pregunta": "¿Por qué conocer los símbolos de la ciudad ayuda al servicio?",
+        "opciones": ["Porque permite orientar mejor y genera cercanía con la ciudadanía", "Porque es obligatorio recitarlos en cada atención", "No ayuda; solo importa el trámite"],
+        "correcta": 0,
+        "explicacion": "Conocer el territorio permite orientar con precisión y conectar con las personas que atendemos."
+      },
+      {
+        "pregunta": "¿Cuáles son formas de subir a Monserrate?",
+        "opciones": ["Solo en carro particular", "Teleférico, funicular o sendero peatonal", "Solo por sendero peatonal"],
+        "correcta": 1,
+        "explicacion": "Hay tres formas de acceso: teleférico, funicular y sendero. Los horarios se confirman en el canal oficial."
+      },
+      {
+        "pregunta": "Un ciudadano extranjero no habla bien español y pide indicaciones. ¿Cuál es la mejor práctica?",
+        "opciones": ["Hablar más fuerte para que entienda", "Usar frases cortas, apoyarte en mapas o información escrita y verificar que entendió", "Pedirle que vuelva con un traductor"],
+        "correcta": 1,
+        "explicacion": "El lenguaje claro y los apoyos visuales facilitan la comunicación. Subir la voz no mejora la comprensión."
+      },
+      {
+        "pregunta": "¿Qué actitud refleja identidad y orgullo por la ciudad en la atención?",
+        "opciones": ["Quejarse de la ciudad con el visitante", "Orientar con amabilidad y datos verificados, mostrando lo mejor de Bogotá", "Evitar hablar de temas de ciudad"],
+        "correcta": 1,
+        "explicacion": "Cada atención es una oportunidad para mostrar una ciudad cuidadora y confiable."
+      }
+    ]
+  },
+  {
+    "id": "plaza-bolivar",
+    "nombre": "Plaza de Bolívar · Centralidad",
+    "grupo": "Ciudad",
+    "color": "#b81d18",
+    "minutos": 10,
+    "descripcion": "Entender quién lidera el servicio a la ciudadanía en Bogotá y cómo se articula el Distrito.",
+    "leccion": [
+      "En la Plaza de Bolívar están el Palacio Liévano (sede de la Alcaldía Mayor), el Capitolio Nacional, la Catedral Primada y el Palacio de Justicia.",
+      "La Secretaría General de la Alcaldía Mayor lidera la Política Pública Distrital de Servicio a la Ciudadanía (Decreto 197 de 2014).",
+      "Todas las entidades del Distrito comparten estándares de servicio: el ciudadano no debe sentir que cambia de reglas al cambiar de entidad.",
+      "Cuando un caso no es de tu entidad, se traslada a la competente y se le informa al ciudadano."
+    ],
+    "fuente": "Decreto Distrital 197 de 2014 · Política Pública Distrital de Servicio a la Ciudadanía",
+    "preguntas": [
+      {
+        "pregunta": "¿Qué edificio de la Plaza de Bolívar es sede de la Alcaldía Mayor de Bogotá?",
+        "opciones": ["El Capitolio Nacional", "El Palacio Liévano", "La Catedral Primada"],
+        "correcta": 1,
+        "explicacion": "El Palacio Liévano es la sede de la Alcaldía Mayor. El Capitolio es la sede del Congreso."
+      },
+      {
+        "pregunta": "¿Qué norma adopta la Política Pública Distrital de Servicio a la Ciudadanía?",
+        "opciones": ["Decreto Distrital 197 de 2014", "Ley 100 de 1993", "Código Nacional de Tránsito"],
+        "correcta": 0,
+        "explicacion": "El Decreto 197 de 2014 adopta la política que orienta el servicio en todas las entidades del Distrito."
+      },
+      {
+        "pregunta": "¿Qué entidad lidera la política de servicio a la ciudadanía en el Distrito?",
+        "opciones": ["La Secretaría General de la Alcaldía Mayor", "Cada entidad por su cuenta, sin coordinación", "El Concejo de Bogotá"],
+        "correcta": 0,
+        "explicacion": "La Secretaría General coordina la política y los estándares de servicio de todo el Distrito."
+      },
+      {
+        "pregunta": "Un ciudadano llega con una petición que corresponde a otra entidad. ¿Qué haces?",
+        "opciones": ["Le dices que se equivocó de lugar y que averigüe solo", "Le explicas qué entidad es la competente, trasladas la petición si aplica y le informas", "Archivas la petición"],
+        "correcta": 1,
+        "explicacion": "Si no eres competente, se traslada a quien lo es y se informa al ciudadano. Nunca se le deja sin respuesta."
+      },
+      {
+        "pregunta": "¿Qué significa que el servicio del Distrito sea articulado?",
+        "opciones": ["Que el ciudadano recibe el mismo estándar de trato y respuesta en cualquier entidad", "Que todas las entidades hacen los mismos trámites", "Que solo se atiende en la Plaza de Bolívar"],
+        "correcta": 0,
+        "explicacion": "La articulación busca que la experiencia sea coherente sin importar la entidad o el canal."
+      }
+    ]
+  },
+  {
+    "id": "movilidad",
+    "nombre": "Movilidad y Acceso",
+    "grupo": "Ciudad",
+    "color": "#b81d18",
+    "minutos": 8,
+    "descripcion": "Orientar sobre cómo llegar a los puntos de atención y reducir barreras de acceso.",
+    "leccion": [
+      "TransMilenio opera en Bogotá desde el año 2000 y TransMiCable conecta zonas de ladera, como Ciudad Bolívar.",
+      "Las personas con movilidad reducida, mayores, gestantes y con niños pequeños tienen prelación en sillas y filas.",
+      "Al orientar, ofrece varias opciones (transporte, canal virtual o telefónico) y evita que el ciudadano haga viajes innecesarios.",
+      "Pregunta primero si el trámite se puede hacer por un canal no presencial: ahorra tiempo y dinero."
+    ],
+    "fuente": "Manual de Servicio a la Ciudadanía · Canales de atención",
+    "preguntas": [
+      {
+        "pregunta": "Una persona vive lejos y pregunta si debe venir en persona. ¿Qué haces primero?",
+        "opciones": ["Le pides que venga para estar seguros", "Revisas si el trámite se puede hacer por canal virtual o telefónico", "Le dices que no sabes"],
+        "correcta": 1,
+        "explicacion": "Evitar desplazamientos innecesarios es parte de un servicio accesible."
+      },
+      {
+        "pregunta": "¿Desde qué año opera TransMilenio en Bogotá?",
+        "opciones": ["1990", "2000", "2015"],
+        "correcta": 1,
+        "explicacion": "TransMilenio inició operación en el año 2000."
+      },
+      {
+        "pregunta": "¿Qué sistema conecta zonas de ladera como Ciudad Bolívar con la red de transporte?",
+        "opciones": ["TransMiCable", "El metro elevado", "El tren de cercanías"],
+        "correcta": 0,
+        "explicacion": "TransMiCable es un cable aéreo que conecta barrios de ladera con TransMilenio."
+      },
+      {
+        "pregunta": "Un ciudadano llegó tarde porque el transporte se demoró y el turno ya pasó. ¿Qué haces?",
+        "opciones": ["Le dices que pida otro turno otro día", "Revisas con empatía las opciones disponibles hoy para atenderle o reprogramar sin otra fila", "Le explicas que la puntualidad es su responsabilidad"],
+        "correcta": 1,
+        "explicacion": "La empatía y la búsqueda de alternativas reducen la frustración y la necesidad de volver."
+      },
+      {
+        "pregunta": "¿Quiénes tienen prelación en filas y sillas de atención?",
+        "opciones": ["Quien llegue primero, sin excepción", "Personas mayores, con discapacidad, gestantes y con niños pequeños en brazos", "Solo quienes tengan cita"],
+        "correcta": 1,
+        "explicacion": "La atención preferencial es un deber para estos grupos."
+      }
+    ]
+  },
+  {
+    "id": "red-cade",
+    "nombre": "Red CADE · Servicio Distrital",
+    "grupo": "Ciudad",
+    "color": "#004182",
+    "minutos": 12,
+    "descripcion": "Conocer los canales del Distrito y los plazos para responder peticiones.",
+    "leccion": [
+      "La Red CADE (SuperCADE, CADE y otros puntos) reúne trámites de varias entidades en un mismo lugar. La Línea 195 es el canal telefónico distrital.",
+      "Bogotá Te Escucha es el sistema distrital para registrar y hacer seguimiento a peticiones, quejas, reclamos, sugerencias y denuncias.",
+      "Plazos de la Ley 1755 de 2015: 15 días hábiles para peticiones en general, 10 para solicitud de documentos e información y 30 para consultas.",
+      "Las peticiones también pueden ser verbales y deben registrarse (Decreto 1166 de 2016)."
+    ],
+    "fuente": "Ley 1755 de 2015 · Decreto 1166 de 2016 · Red CADE",
+    "preguntas": [
+      {
+        "pregunta": "¿Cuál es el plazo general para responder un derecho de petición?",
+        "opciones": ["5 días hábiles", "15 días hábiles", "30 días calendario"],
+        "correcta": 1,
+        "explicacion": "La Ley 1755 de 2015 fija 15 días hábiles como plazo general."
+      },
+      {
+        "pregunta": "¿Cuál es el plazo para responder una solicitud de documentos o información?",
+        "opciones": ["10 días hábiles", "15 días hábiles", "2 meses"],
+        "correcta": 0,
+        "explicacion": "Las solicitudes de documentos e información se responden en 10 días hábiles."
+      },
+      {
+        "pregunta": "¿Cuál es el plazo para responder una consulta a una autoridad?",
+        "opciones": ["10 días hábiles", "30 días hábiles", "No tiene plazo"],
+        "correcta": 1,
+        "explicacion": "Las consultas tienen un plazo de 30 días hábiles."
+      },
+      {
+        "pregunta": "Un ciudadano presenta su queja de forma verbal. ¿Qué haces?",
+        "opciones": ["Le pides que la traiga por escrito", "La registras: las peticiones verbales son válidas", "Le das un consejo y no registras nada"],
+        "correcta": 1,
+        "explicacion": "El Decreto 1166 de 2016 regula las peticiones verbales: deben registrarse."
+      },
+      {
+        "pregunta": "¿Qué es Bogotá Te Escucha?",
+        "opciones": ["Una emisora distrital", "El sistema distrital para registrar y hacer seguimiento a peticiones ciudadanas", "Un programa de música en parques"],
+        "correcta": 1,
+        "explicacion": "Bogotá Te Escucha permite radicar y consultar el estado de peticiones ante el Distrito."
+      }
+    ]
+  },
+  {
+    "id": "biodiversidad",
+    "nombre": "Biodiversidad y Entorno",
+    "grupo": "Ciudad",
+    "color": "#146c43",
+    "minutos": 8,
+    "descripcion": "Cuidar el entorno desde el servicio: canales digitales, menos papel y orientación ambiental.",
+    "leccion": [
+      "Bogotá tiene cerros orientales, humedales, el Jardín Botánico José Celestino Mutis y, en la localidad de Sumapaz, uno de los páramos más extensos del mundo.",
+      "Promover canales digitales y evitar copias innecesarias reduce el uso de papel y los desplazamientos.",
+      "Las denuncias ambientales se orientan a la autoridad ambiental competente (Secretaría Distrital de Ambiente).",
+      "Un punto de atención limpio y ordenado también comunica respeto por el ciudadano."
+    ],
+    "fuente": "Manual de Servicio a la Ciudadanía · Buenas prácticas ambientales",
+    "preguntas": [
+      {
+        "pregunta": "Un ciudadano quiere denunciar un relleno ilegal en un humedal. ¿A dónde lo orientas?",
+        "opciones": ["A la Secretaría Distrital de Ambiente, la autoridad ambiental del Distrito", "A ninguna parte, no es tema de servicio", "A la Registraduría"],
+        "correcta": 0,
+        "explicacion": "Las denuncias ambientales se dirigen a la autoridad ambiental competente."
+      },
+      {
+        "pregunta": "¿Qué práctica reduce el impacto ambiental en la atención?",
+        "opciones": ["Pedir copias impresas de todos los documentos", "Recibir documentos digitales cuando el trámite lo permite", "Imprimir cada turno dos veces"],
+        "correcta": 1,
+        "explicacion": "Usar canales y documentos digitales ahorra papel y desplazamientos."
+      },
+      {
+        "pregunta": "¿En qué localidad de Bogotá se encuentra el páramo de Sumapaz?",
+        "opciones": ["Sumapaz", "Chapinero", "Kennedy"],
+        "correcta": 0,
+        "explicacion": "La localidad 20 de Bogotá, Sumapaz, alberga gran parte de este páramo."
+      },
+      {
+        "pregunta": "¿Cómo se llama el Jardín Botánico de Bogotá?",
+        "opciones": ["José Celestino Mutis", "Simón Bolívar", "Francisco José de Caldas"],
+        "correcta": 0,
+        "explicacion": "Es el Jardín Botánico José Celestino Mutis."
+      },
+      {
+        "pregunta": "¿Por qué evitar trámites presenciales innecesarios también es cuidar el entorno?",
+        "opciones": ["Porque reduce desplazamientos, emisiones y uso de papel", "No tiene relación", "Porque los puntos presenciales van a cerrar"],
+        "correcta": 0,
+        "explicacion": "Cada viaje evitado reduce tiempo, costos y emisiones."
+      }
+    ]
+  },
+  {
+    "id": "cultura",
+    "nombre": "Cultura y Saber",
+    "grupo": "Ciudad",
+    "color": "#6b3fa0",
+    "minutos": 8,
+    "descripcion": "Aprender continuamente y comunicar en lenguaje claro.",
+    "leccion": [
+      "BibloRed es la red de bibliotecas públicas de Bogotá; la Biblioteca Virgilio Barco fue diseñada por el arquitecto Rogelio Salmona.",
+      "El lenguaje claro usa frases cortas, palabras conocidas y un orden lógico: primero lo que la persona necesita saber.",
+      "Evita siglas y tecnicismos; si debes usarlos, explícalos.",
+      "Verifica la comprensión: pide al ciudadano que te cuente con sus palabras qué hará después."
+    ],
+    "fuente": "Guía de Lenguaje Claro para Servidores Públicos de Colombia",
+    "preguntas": [
+      {
+        "pregunta": "¿Qué es BibloRed?",
+        "opciones": ["La red de bibliotecas públicas de Bogotá", "Un sistema de radicación de PQRS", "Una red de transporte"],
+        "correcta": 0,
+        "explicacion": "BibloRed agrupa las bibliotecas públicas del Distrito."
+      },
+      {
+        "pregunta": "¿Qué arquitecto diseñó la Biblioteca Virgilio Barco?",
+        "opciones": ["Rogelio Salmona", "Fernando Botero", "Le Corbusier"],
+        "correcta": 0,
+        "explicacion": "Rogelio Salmona diseñó la Biblioteca Virgilio Barco."
+      },
+      {
+        "pregunta": "¿Cuál de estas frases está en lenguaje claro?",
+        "opciones": ["Se procederá a efectuar la radicación del requerimiento conforme al procedimiento", "Hoy radicamos su solicitud. En 15 días hábiles le respondemos a su correo", "Su PQRSD surtirá el trámite de ley"],
+        "correcta": 1,
+        "explicacion": "Frases cortas, sujeto claro y lo que pasará después."
+      },
+      {
+        "pregunta": "¿Cómo verificas que el ciudadano entendió los pasos?",
+        "opciones": ["Le preguntas '¿entendió?'", "Le pides que te cuente con sus palabras qué hará después", "Le entregas un folleto y terminas"],
+        "correcta": 1,
+        "explicacion": "Pedir que lo repita con sus palabras revela dudas que un 'sí' oculta."
+      },
+      {
+        "pregunta": "Debes mencionar una sigla, como PQRSD. ¿Qué haces?",
+        "opciones": ["La dices sin explicar, todos la conocen", "La explicas: peticiones, quejas, reclamos, sugerencias y denuncias", "Evitas hablar del tema"],
+        "correcta": 1,
+        "explicacion": "Las siglas sin explicación son una barrera de comprensión."
+      }
+    ]
+  },
+  {
+    "id": "inclusion-discapacidad",
+    "nombre": "Atención Inclusiva · Discapacidad",
+    "grupo": "Enfoque diferencial",
+    "color": "#004182",
+    "minutos": 12,
+    "descripcion": "Atender a personas con discapacidad con autonomía, respeto y ajustes razonables.",
+    "leccion": [
+      "La Ley Estatutaria 1618 de 2013 garantiza el ejercicio pleno de los derechos de las personas con discapacidad, incluidos los ajustes razonables.",
+      "Habla directamente con la persona, no con su acompañante o intérprete.",
+      "Pregunta antes de ayudar y cómo prefiere que lo hagas; no muevas una silla de ruedas ni toques un perro guía sin permiso.",
+      "La Ley 982 de 2005 reconoce la Lengua de Señas Colombiana; el Centro de Relevo apoya la comunicación con personas sordas."
+    ],
+    "fuente": "Ley Estatutaria 1618 de 2013 · Ley 982 de 2005",
+    "preguntas": [
+      {
+        "pregunta": "Una persona sorda llega con un intérprete. ¿A quién miras y le hablas?",
+        "opciones": ["Al intérprete", "A la persona sorda", "A ninguno, escribes todo"],
+        "correcta": 1,
+        "explicacion": "El intérprete es un apoyo: la conversación es con la persona."
+      },
+      {
+        "pregunta": "Ves a una persona en silla de ruedas frente a una rampa empinada. ¿Qué haces?",
+        "opciones": ["Empujas la silla de inmediato", "Le preguntas si desea ayuda y cómo prefiere recibirla", "No haces nada para no incomodar"],
+        "correcta": 1,
+        "explicacion": "Preguntar primero respeta la autonomía de la persona."
+      },
+      {
+        "pregunta": "¿Qué ley garantiza los derechos de las personas con discapacidad en Colombia?",
+        "opciones": ["Ley Estatutaria 1618 de 2013", "Ley 1755 de 2015", "Ley 1257 de 2008"],
+        "correcta": 0,
+        "explicacion": "La Ley 1618 de 2013 establece medidas para el ejercicio efectivo de sus derechos."
+      },
+      {
+        "pregunta": "Una persona ciega llega con su perro guía. ¿Qué es correcto?",
+        "opciones": ["Acariciar al perro para que se calme", "No distraer al perro y ofrecer orientación verbal clara", "Pedir que el perro espere afuera"],
+        "correcta": 1,
+        "explicacion": "El perro guía está trabajando; distraerlo pone en riesgo a la persona. Tiene derecho a entrar."
+      },
+      {
+        "pregunta": "¿Qué es un ajuste razonable?",
+        "opciones": ["Un descuento en el trámite", "Una adaptación necesaria para que la persona acceda al servicio en igualdad de condiciones", "Un trato especial que se da solo si sobra tiempo"],
+        "correcta": 1,
+        "explicacion": "Los ajustes razonables eliminan barreras sin imponer una carga desproporcionada."
+      }
+    ]
+  },
+  {
+    "id": "habitante-calle",
+    "nombre": "Habitante de Calle · Dignidad",
+    "grupo": "Enfoque diferencial",
+    "color": "#3d4a5c",
+    "minutos": 10,
+    "descripcion": "Atender a ciudadanos habitantes de calle con dignidad y sin discriminación.",
+    "leccion": [
+      "La Ley 1641 de 2013 establece los lineamientos de la política pública para habitantes de la calle.",
+      "Son ciudadanos con los mismos derechos: se atienden en igualdad de condiciones, sin exigir condiciones de presentación personal.",
+      "Pregunta y usa su nombre. Evita expresiones despectivas.",
+      "En Bogotá, la Secretaría Distrital de Integración Social ofrece servicios para esta población: conoce la ruta para orientar."
+    ],
+    "fuente": "Ley 1641 de 2013 · Secretaría Distrital de Integración Social",
+    "preguntas": [
+      {
+        "pregunta": "Un ciudadano habitante de calle pide información. ¿Cómo lo atiendes?",
+        "opciones": ["Con el mismo trato y tiempo que a cualquier ciudadano", "Rápido para que no incomode a otros", "Le pides que vuelva más presentable"],
+        "correcta": 0,
+        "explicacion": "La dignidad y la igualdad no dependen de la apariencia."
+      },
+      {
+        "pregunta": "¿Qué ley fija los lineamientos de la política pública para habitantes de la calle?",
+        "opciones": ["Ley 1641 de 2013", "Ley 1618 de 2013", "Ley 982 de 2005"],
+        "correcta": 0,
+        "explicacion": "La Ley 1641 de 2013 orienta la política pública para esta población."
+      },
+      {
+        "pregunta": "¿Cómo te diriges a la persona?",
+        "opciones": ["Le preguntas su nombre y lo usas", "Usas apodos para generar confianza", "No te diriges a ella, hablas con el vigilante"],
+        "correcta": 0,
+        "explicacion": "Llamar a alguien por su nombre reconoce su dignidad."
+      },
+      {
+        "pregunta": "La persona necesita alimentación o un lugar para dormir. ¿A qué entidad del Distrito la orientas?",
+        "opciones": ["Secretaría Distrital de Integración Social", "Secretaría de Hacienda", "Secretaría de Movilidad"],
+        "correcta": 0,
+        "explicacion": "Integración Social ofrece servicios sociales para habitantes de calle."
+      },
+      {
+        "pregunta": "La persona no tiene documento de identidad. ¿Qué haces?",
+        "opciones": ["Te niegas a atenderla", "Le das la orientación posible y le indicas cómo tramitar su documento", "Le dices que es su culpa"],
+        "correcta": 1,
+        "explicacion": "Siempre se puede orientar; además, el documento es la puerta a otros derechos."
+      }
+    ]
+  },
+  {
+    "id": "enfoque-etnico",
+    "nombre": "Enfoque Étnico · Intercultural",
+    "grupo": "Enfoque diferencial",
+    "color": "#8a5a00",
+    "minutos": 10,
+    "descripcion": "Reconocer la diversidad étnica y cultural y atender sin barreras de idioma ni estereotipos.",
+    "leccion": [
+      "La Constitución (artículo 7) reconoce y protege la diversidad étnica y cultural de la Nación.",
+      "En Colombia se reconocen pueblos indígenas, comunidades negras y afrocolombianas, raizales, palenqueras y el pueblo Rrom (gitano).",
+      "Usa los términos con los que la persona se autorreconoce y evita estereotipos.",
+      "Si la persona no habla español con fluidez, busca un intérprete o apoyo de su comunidad y usa lenguaje claro."
+    ],
+    "fuente": "Constitución Política de Colombia, art. 7 · Enfoque diferencial étnico",
+    "preguntas": [
+      {
+        "pregunta": "¿Qué artículo de la Constitución reconoce la diversidad étnica y cultural?",
+        "opciones": ["Artículo 7", "Artículo 100", "Artículo 1 del Código de Policía"],
+        "correcta": 0,
+        "explicacion": "El artículo 7 dice que el Estado reconoce y protege la diversidad étnica y cultural."
+      },
+      {
+        "pregunta": "¿Cuál de estos grupos es reconocido como grupo étnico en Colombia?",
+        "opciones": ["El pueblo Rrom (gitano)", "Los hinchas de fútbol", "Los trabajadores independientes"],
+        "correcta": 0,
+        "explicacion": "Se reconocen pueblos indígenas, comunidades negras, afrocolombianas, raizales, palenqueras y Rrom."
+      },
+      {
+        "pregunta": "Una mujer indígena habla poco español. ¿Qué haces?",
+        "opciones": ["Le pides que vuelva con alguien que hable español", "Usas lenguaje claro y gestionas apoyo de intérprete o de su comunidad", "Llenas el formulario por ella sin preguntarle"],
+        "correcta": 1,
+        "explicacion": "El idioma no puede ser una barrera para acceder al servicio."
+      },
+      {
+        "pregunta": "¿Cómo debes referirte a la pertenencia étnica de una persona?",
+        "opciones": ["Con el término con el que ella se autorreconoce", "Con el término que uses normalmente", "No se debe mencionar nunca"],
+        "correcta": 0,
+        "explicacion": "El autorreconocimiento es la base del enfoque étnico."
+      },
+      {
+        "pregunta": "¿Qué es un estereotipo en la atención?",
+        "opciones": ["Suponer cosas de una persona por su origen o apariencia", "Un formato de atención", "Un protocolo aprobado"],
+        "correcta": 0,
+        "explicacion": "Los estereotipos llevan a tratos injustos; cada persona se atiende según su necesidad."
+      }
+    ]
+  },
+  {
+    "id": "personas-mayores",
+    "nombre": "Personas Mayores · Respeto",
+    "grupo": "Enfoque diferencial",
+    "color": "#b85c00",
+    "minutos": 8,
+    "descripcion": "Atender a las personas mayores con prelación, paciencia y sin infantilizar.",
+    "leccion": [
+      "La Ley 1251 de 2008 protege los derechos de las personas mayores; en Colombia se considera persona mayor a quien tiene 60 años o más.",
+      "Tienen derecho a atención preferencial.",
+      "Trátalas como adultas: evita diminutivos como 'abuelito' y no hables con su acompañante en lugar de con ellas.",
+      "Habla con calma, de frente y con frases claras; no subas la voz a menos que te lo pidan."
+    ],
+    "fuente": "Ley 1251 de 2008 · Atención preferencial",
+    "preguntas": [
+      {
+        "pregunta": "¿Desde qué edad se considera persona mayor en Colombia?",
+        "opciones": ["50 años", "60 años", "75 años"],
+        "correcta": 1,
+        "explicacion": "La Ley 1251 de 2008 define persona mayor desde los 60 años."
+      },
+      {
+        "pregunta": "¿Cuál es la forma respetuosa de dirigirte a una persona mayor?",
+        "opciones": ["'Abuelito, venga le explico'", "'Señor Gómez, con gusto le explico'", "Hablarle solo a su hijo"],
+        "correcta": 1,
+        "explicacion": "Los diminutivos infantilizan. Usa su nombre y trátala como adulta."
+      },
+      {
+        "pregunta": "Una persona mayor no escucha bien. ¿Qué haces?",
+        "opciones": ["Gritas para que entienda", "Hablas de frente, despacio y con frases cortas; apoyas con texto escrito", "Le explicas a su acompañante"],
+        "correcta": 1,
+        "explicacion": "Hablar de frente y despacio facilita la lectura de labios y la comprensión."
+      },
+      {
+        "pregunta": "Una persona mayor llega y hay fila larga. ¿Qué corresponde?",
+        "opciones": ["Que haga la fila como todos", "Atención preferencial", "Que vuelva otro día"],
+        "correcta": 1,
+        "explicacion": "Las personas mayores tienen derecho a atención preferencial."
+      },
+      {
+        "pregunta": "La persona necesita más tiempo para entender un trámite digital. ¿Qué haces?",
+        "opciones": ["Le acompañas paso a paso con paciencia", "Le dices que pida ayuda a un nieto", "Haces el trámite sin explicarle"],
+        "correcta": 0,
+        "explicacion": "Acompañar paso a paso fortalece su autonomía y reduce la brecha digital."
+      }
+    ]
+  },
+  {
+    "id": "gestantes-infancia",
+    "nombre": "Gestantes y Primera Infancia",
+    "grupo": "Enfoque diferencial",
+    "color": "#0d6e78",
+    "minutos": 8,
+    "descripcion": "Atención prioritaria a mujeres gestantes y a niñas y niños en primera infancia.",
+    "leccion": [
+      "La ley ordena atención especial y preferente a mujeres gestantes, niñas, niños y adolescentes, personas mayores y personas con discapacidad (Ley 1437 de 2011, art. 5).",
+      "La primera infancia va de los 0 a los 6 años (Código de la Infancia y la Adolescencia, Ley 1098 de 2006, art. 29).",
+      "El interés superior de niñas y niños orienta cualquier decisión que los afecte.",
+      "Ofrece silla, prelación en el turno y espacios seguros mientras se atiende."
+    ],
+    "fuente": "Ley 1437 de 2011, art. 5 · Ley 1098 de 2006",
+    "preguntas": [
+      {
+        "pregunta": "Una mujer gestante llega a un punto con fila larga. ¿Qué haces?",
+        "opciones": ["Le pides que haga la fila", "Le das atención preferente y le ofreces silla", "Le dices que vuelva cuando haya menos gente"],
+        "correcta": 1,
+        "explicacion": "Las mujeres gestantes tienen derecho a atención especial y preferente."
+      },
+      {
+        "pregunta": "¿Qué edades comprende la primera infancia?",
+        "opciones": ["De 0 a 6 años", "De 0 a 12 años", "De 6 a 14 años"],
+        "correcta": 0,
+        "explicacion": "El Código de la Infancia y la Adolescencia define la primera infancia de 0 a 6 años."
+      },
+      {
+        "pregunta": "¿Qué principio orienta las decisiones que afectan a niñas y niños?",
+        "opciones": ["El interés superior del niño", "El orden de llegada", "La conveniencia de la entidad"],
+        "correcta": 0,
+        "explicacion": "El interés superior de niñas y niños prevalece."
+      },
+      {
+        "pregunta": "¿Qué norma ordena atención especial y preferente a gestantes y niños en las entidades?",
+        "opciones": ["Ley 1437 de 2011, artículo 5", "Ley 769 de 2002", "Decreto 197 de 2014"],
+        "correcta": 0,
+        "explicacion": "El artículo 5 del Código de Procedimiento Administrativo establece ese derecho."
+      },
+      {
+        "pregunta": "Una madre llega con un bebé que llora y está angustiada. ¿Qué haces?",
+        "opciones": ["Le pides que calme al bebé antes de atenderla", "Validas su situación con calma, agilizas la atención y le ofreces un espacio cómodo", "La atiendes más rápido sin escucharla"],
+        "correcta": 1,
+        "explicacion": "Contener la emoción y agilizar sin dejar de escuchar es la combinación correcta."
+      }
+    ]
+  },
+  {
+    "id": "genero-diversidad",
+    "nombre": "Género y Diversidad",
+    "grupo": "Enfoque diferencial",
+    "color": "#6b3fa0",
+    "minutos": 10,
+    "descripcion": "Atender sin discriminación por orientación sexual o identidad de género.",
+    "leccion": [
+      "La Ley 1482 de 2011 sanciona actos de discriminación, incluida la basada en orientación sexual.",
+      "Usa el nombre y los pronombres con que la persona se identifica, aunque no coincidan con el documento.",
+      "No pidas explicaciones sobre la identidad u orientación de nadie: no son necesarias para el trámite.",
+      "La Ley 1257 de 2008 protege a las mujeres frente a la violencia; en Bogotá existe la Línea Púrpura Distrital para orientarlas."
+    ],
+    "fuente": "Ley 1482 de 2011 · Ley 1257 de 2008",
+    "preguntas": [
+      {
+        "pregunta": "Una mujer trans se presenta con un nombre distinto al de su cédula. ¿Cómo te diriges a ella?",
+        "opciones": ["Con el nombre de la cédula", "Con el nombre con que se identifica", "Evitas usar cualquier nombre"],
+        "correcta": 1,
+        "explicacion": "Usar su nombre identitario es una forma básica de respeto. El documento solo se usa donde el trámite lo exige."
+      },
+      {
+        "pregunta": "¿Es necesario preguntar la orientación sexual para hacer un trámite?",
+        "opciones": ["Sí, siempre", "No, salvo que un formulario estadístico la pida de forma voluntaria", "Solo si la persona parece diferente"],
+        "correcta": 1,
+        "explicacion": "Preguntar sin necesidad es invasivo y puede ser discriminatorio."
+      },
+      {
+        "pregunta": "¿Qué ley sanciona actos de discriminación en Colombia?",
+        "opciones": ["Ley 1482 de 2011", "Ley 1755 de 2015", "Ley 100 de 1993"],
+        "correcta": 0,
+        "explicacion": "La Ley 1482 de 2011 sanciona la discriminación, incluida la basada en orientación sexual."
+      },
+      {
+        "pregunta": "Una mujer cuenta durante la atención que sufre violencia en casa. ¿Qué haces?",
+        "opciones": ["Le dices que ese no es tema de la entidad", "Escuchas sin juzgar y la orientas a la ruta de atención, como la Línea Púrpura Distrital", "Le aconsejas que lo arregle en familia"],
+        "correcta": 1,
+        "explicacion": "La Ley 1257 de 2008 protege a las mujeres; orientar a la ruta puede salvar vidas."
+      },
+      {
+        "pregunta": "Un compañero hace un chiste sobre la apariencia de un ciudadano LGBTIQ+. ¿Qué es lo correcto?",
+        "opciones": ["Reírse para no quedar mal", "No participar y recordar con respeto que todos merecen el mismo trato", "Ignorarlo, no es tu problema"],
+        "correcta": 1,
+        "explicacion": "La cultura de servicio se construye también entre compañeros."
+      }
+    ]
+  }
+]

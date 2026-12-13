@@ -1,0 +1,27 @@
+import * as fs from 'fs';
+import * as path from 'path';
+
+function primeraRutaExistente(...rutas: string[]): string {
+  return rutas.find((r) => fs.existsSync(r)) ?? rutas[0];
+}
+
+/** Configuración leída del entorno (ver .env.example). */
+export const config = {
+  puerto: Number(process.env.PORT ?? 3000),
+  corsOrigen: process.env.CORS_ORIGIN ?? 'http://localhost:4200',
+  databaseUrl:
+    process.env.DATABASE_URL ?? 'postgresql://practica:practica_dev@localhost:5432/practica_confianza',
+  ia: {
+    proveedor: (process.env.IA_PROVEEDOR ?? 'demo') as 'demo' | 'claude',
+    anthropicApiKey: process.env.ANTHROPIC_API_KEY || undefined,
+    modelo: process.env.CLAUDE_MODEL ?? 'claude-opus-5-5',
+  },
+  umbralCertificacion: Number(process.env.UMBRAL_CERTIFICACION ?? 10),
+  duracionPracticaSeg: 180,
+  contenidoDir:
+    process.env.CONTENT_DIR ??
+    primeraRutaExistente(path.resolve(process.cwd(), '../content'), path.resolve(process.cwd(), 'content')),
+  consultasDir:
+    process.env.QUERIES_DIR ??
+    primeraRutaExistente(path.resolve(process.cwd(), '../db/queries'), path.resolve(process.cwd(), 'db/queries')),
+};

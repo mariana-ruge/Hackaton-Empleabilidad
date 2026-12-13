@@ -1,0 +1,111 @@
+<section class="tarjeta cabecera-pagina">
+  <div>
+    <h1>Práctica diaria y Simulador IA</h1>
+    <p>Resuelve el reto del día o entrena casos ciudadanos reales con retroalimentación inteligente.</p>
+  </div>
+  <div class="fila">
+    @if (store.resumen(); as r) {
+      <span class="chip amarillo racha"><pc-icono nombre="fuego" [tam]="16" /> {{ r.logros.rachaSemanas }} {{ r.logros.rachaSemanas === 1 ? 'semana' : 'semanas' }}</span>
+    }
+    <div class="pestanas" role="tablist" aria-label="Modo de práctica">
+      <button role="tab" [attr.aria-selected]="pestana() === 'reto'" [class.activa]="pestana() === 'reto'" (click)="pestana.set('reto')">Reto del día</button>
+      <button role="tab" [attr.aria-selected]="pestana() === 'simulador'" [class.activa]="pestana() === 'simulador'" (click)="pestana.set('simulador')">
+        <pc-icono nombre="robot" [tam]="18" /> Simulador IA
+      </button>
+    </div>
+  </div>
+</section>
+
+@if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+
+@if (pestana() === 'reto') {
+  @if (reto(); as r) {
+    <section class="tarjeta reto" aria-live="polite">
+      <div class="fila entre">
+        <div class="fila"><span class="chip rojo">Reto del día</span><span class="chip">{{ r.categoria }}</span></div>
+        <span class="mono">{{ r.minutos }} min · Nivel {{ r.nivel }}</span>
+      </div>
+      <h2>{{ r.pregunta }}</h2>
+      <div role="radiogroup" [attr.aria-label]="r.pregunta">
+        @for (o of r.opciones; track $index) {
+          <button [class]="claseOpcion($index)" role="radio" [attr.aria-checked]="opcionMarcada() === $index" (click)="responder($index)" [disabled]="!!respuesta()">
+            {{ 'ABC'[$index] }}. {{ o }}
+          </button>
+        }
+      </div>
+      @if (respuesta(); as res) {
+        <div class="explicacion" [class.bien]="res.correcta" role="status">
+          <p class="negrita">{{ res.correcta ? '¡Correcto! +1 reto completado' : 'Esta vez no. Repasa y vuelve mañana.' }}</p>
+          <p>{{ res.explicacion }}</p>
+          <p class="mini suave">Fuente: {{ res.fuente }}</p>
+        </div>
+      }
+    </section>
+  } @else {
+    <p class="suave">Cargando el reto del día…</p>
+  }
+} @else {
+  <section class="tarjeta simulador">
+    <span class="caja"><pc-icono nombre="chat" [tam]="30" /></span>
+    <div>
+      <span class="chip amarillo">Simulador IA</span>
+      <h2>Atiende a un ciudadano simulado durante 3 minutos</h2>
+      <p class="suave">El ciudadano reacciona a lo que dices. Al terminar recibes tu puntaje en Hacer, Contener, Solucionar y Reaccionar, y una frase para mejorar. La conversación se borra al terminar.</p>
+      @if (pendientes()?.casoDelDia; as c) {
+        <p class="pequeno"><strong>Caso recomendado:</strong> {{ c.caso.titulo }} — {{ c.razon }}</p>
+      }
+      <div class="fila">
+        <a class="boton rojo" routerLink="/practicar" [queryParams]="pendientes()?.casoDelDia ? { caso: pendientes()!.casoDelDia!.caso.id } : {}"><pc-icono nombre="play" [tam]="16" /> Empezar simulación</a>
+        <a class="boton secundario" routerLink="/simulador-voz"><pc-icono nombre="chat" [tam]="16" /> Practicar por voz</a>
+        <a class="boton secundario" routerLink="/progreso">Ver mis resultados</a>
+      </div>
+    </div>
+  </section>
+}
+
+@if (pendientes()?.recordacion) {
+  <a class="tarjeta recordacion" routerLink="/recordacion">
+    <pc-icono nombre="reloj" [tam]="22" />
+    <span><strong>Repaso de 90 días:</strong> tienes una pregunta rápida sobre lo que viste en el programa.</span>
+    <pc-icono nombre="derecha" />
+  </a>
+}
+
+<h2 class="titulo-seccion">Microaprendizaje</h2>
+<div class="rejilla-4 capsulas">
+  @for (c of capsulas(); track c.id) {
+    <button class="tarjeta capsula" (click)="abrir(c)">
+      <span class="fila entre"><span class="chip" [class]="'chip ' + colorTipo(c.tipo)">{{ c.tipo }}</span><span class="mono">{{ c.minutos }} min</span></span>
+      <span class="titulo-cap">{{ c.titulo }}</span>
+      <span class="estado fila entre" [class.hecha]="c.completada">
+        <span>{{ c.completada ? 'Completada' : 'Disponible' }}</span>
+        <pc-icono [nombre]="c.completada ? 'checkCirculo' : 'play'" [tam]="18" />
+      </span>
+    </button>
+  }
+</div>
+
+<dialog #visor class="visor" (close)="abierta.set(null)" aria-labelledby="titulo-capsula">
+  @if (abierta(); as c) {
+    <div class="fila entre">
+      <span class="chip" [class]="'chip ' + colorTipo(c.tipo)">{{ c.tipo }} · {{ c.minutos }} min</span>
+      <button class="secundario cerrar" (click)="cerrar()" aria-label="Cerrar"><pc-icono nombre="cerrar" [tam]="18" /></button>
+    </div>
+    <h2 id="titulo-capsula">{{ c.titulo }}</h2>
+    <p class="mini suave">{{ nombreDimension[c.dimension] }}</p>
+    <ol class="puntos">
+      @for (p of c.puntos; track p) { <li>{{ p }}</li> }
+    </ol>
+    <p class="mini suave">Fuente: {{ c.fuente }}</p>
+    <div class="fila">
+      @if (c.casoId) {
+        <a class="boton secundario" routerLink="/practicar" [queryParams]="{ caso: c.casoId }" (click)="cerrar()">Practicar este caso</a>
+      }
+      @if (c.completada) {
+        <span class="exito"><pc-icono nombre="checkCirculo" [tam]="18" /> Completada</span>
+      } @else {
+        <button class="rojo" (click)="completar(c)">Marcar como completada</button>
+      }
+    </div>
+  }
+</dialog>

@@ -41,15 +41,15 @@ export class GeminiAdapter implements ProveedorIAPort {
   constructor(apiKey: string, model = 'gemini-3.5-flash-lite') {
     this.apiKey = apiKey;
     this.model = model;
-    this.promptCiudadano = fs.readFileSync(resolverRutaContent('prompts', 'ciudadano.md'), 'utf8');
-    this.promptEvaluador = fs.readFileSync(resolverRutaContent('prompts', 'evaluador.md'), 'utf8');
-    this.promptAsistente = fs.readFileSync(resolverRutaContent('prompts', 'asistente.md'), 'utf8');
+    this.promptCiudadano = fs.readFileSync(resolverRutaContent('prompts', 'voz', 'ciudadano.md'), 'utf8');
+    this.promptEvaluador = fs.readFileSync(resolverRutaContent('prompts', 'voz', 'evaluador.md'), 'utf8');
+    this.promptAsistente = fs.readFileSync(resolverRutaContent('prompts', 'voz', 'asistente.md'), 'utf8');
   }
 
   private async llamarConReintento<T>(
     systemPrompt: string,
     userPrompt: string,
-    schema: z.ZodType<T, z.ZodTypeDef, unknown>,
+    schema: z.ZodType<T>,
     temperature: number,
   ): Promise<T> {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${this.model}:generateContent?key=${encodeURIComponent(this.apiKey)}`;

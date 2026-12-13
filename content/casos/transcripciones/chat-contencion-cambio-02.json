@@ -1,0 +1,13 @@
+{
+  "buena": [
+    "¡Hola! Con gusto reviso. ¿Me regala el número de radicado de su permiso para verificarlo?",
+    "Gracias. Revisé su solicitud y falta un soporte legible del documento. Entiendo que esto le preocupa, lo lamento, es una noticia que no esperaba. ¿Tiene el documento a la mano?",
+    "Tranquila, todavía hay tiempo. Tome una foto clara o escanee el documento en PDF y adjúntelo en el mismo radicado antes del jueves a las 4 p. m.",
+    "En resumen: envíe el documento legible en PDF antes del jueves a las 4 p. m. y su permiso sigue en trámite para la feria. ¿Le quedó claro?"
+  ],
+  "mala": [
+    "Le falta un documento.",
+    "Eso es su culpa por mandar una foto borrosa.",
+    "Pues inadmisión, toca radicar de nuevo."
+  ]
+}

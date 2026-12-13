@@ -1,0 +1,203 @@
+id,entidad_id,alias,cargo,canal,rol,consentimiento,fecha_alta
+1,1,Cuidador demo,Auxiliar administrativo,telefonico,cuidador,True,2024-12-09
+2,1,Cuidador 0002,Auxiliar administrativo,chat,cuidador,True,2024-10-03
+3,1,Cuidador 0003,Profesional universitario,presencial,cuidador,True,2024-01-19
+4,1,Cuidador 0004,Profesional universitario,telefonico,cuidador,True,2026-02-05
+5,1,Cuidador 0005,Técnico operativo,presencial,cuidador,True,2024-05-12
+6,1,Cuidador 0006,Auxiliar administrativo,presencial,cuidador,True,2026-06-20
+7,1,Cuidador 0007,Técnico operativo,chat,cuidador,True,2026-12-13
+8,1,Cuidador 0008,Auxiliar administrativo,chat,cuidador,True,2025-05-25
+9,1,Cuidador 0009,Técnico operativo,presencial,cuidador,True,2025-12-09
+10,1,Cuidador 0010,Orientador de servicio,telefonico,cuidador,True,2025-09-25
+11,1,Cuidador 0011,Orientador de servicio,chat,cuidador,True,2025-10-14
+12,1,Cuidador 0012,Auxiliar administrativo,chat,cuidador,True,2024-03-26
+13,1,Cuidador 0013,Orientador de servicio,telefonico,cuidador,True,2024-08-18
+14,1,Cuidador 0014,Orientador de servicio,presencial,cuidador,True,2024-10-12
+15,1,Cuidador 0015,Profesional universitario,chat,cuidador,True,2024-07-01
+16,1,Cuidador 0016,Técnico operativo,telefonico,cuidador,True,2024-06-26
+17,1,Cuidador 0017,Profesional universitario,chat,cuidador,True,2024-10-17
+18,1,Cuidador 0018,Auxiliar administrativo,presencial,cuidador,True,2025-03-26
+19,1,Cuidador 0019,Auxiliar administrativo,telefonico,cuidador,True,2026-09-27
+20,1,Cuidador 0020,Auxiliar administrativo,chat,cuidador,True,2024-01-09
+21,1,Cuidador 0021,Orientador de servicio,presencial,cuidador,True,2024-11-13
+22,1,Cuidador 0022,Orientador de servicio,chat,cuidador,True,2025-09-26
+23,1,Cuidador 0023,Técnico operativo,presencial,cuidador,False,2025-10-24
+24,1,Cuidador 0024,Profesional universitario,chat,cuidador,True,2024-01-10
+25,1,Cuidador 0025,Técnico operativo,chat,cuidador,True,2024-10-23
+26,1,Cuidador 0026,Profesional universitario,telefonico,cuidador,True,2024-07-22
+27,1,Cuidador 0027,Profesional universitario,telefonico,cuidador,True,2024-12-07
+28,1,Cuidador 0028,Orientador de servicio,chat,cuidador,True,2026-07-27
+29,1,Cuidador 0029,Auxiliar administrativo,telefonico,cuidador,False,2024-04-24
+30,1,Cuidador 0030,Técnico operativo,presencial,cuidador,True,2025-04-18
+31,1,Cuidador 0031,Técnico operativo,telefonico,cuidador,True,2024-04-20
+32,1,Cuidador 0032,Orientador de servicio,chat,cuidador,True,2025-01-03
+33,1,Cuidador 0033,Orientador de servicio,telefonico,cuidador,True,2025-07-27
+34,1,Cuidador 0034,Orientador de servicio,presencial,cuidador,True,2025-01-24
+35,1,Cuidador 0035,Técnico operativo,presencial,cuidador,True,2025-02-06
+36,1,Cuidador 0036,Auxiliar administrativo,presencial,cuidador,True,2024-05-02
+37,1,Cuidador 0037,Orientador de servicio,telefonico,cuidador,True,2025-12-07
+38,1,Cuidador 0038,Profesional universitario,telefonico,cuidador,True,2026-02-25
+39,1,Cuidador 0039,Profesional universitario,telefonico,cuidador,False,2024-01-08
+40,1,Cuidador 0040,Profesional universitario,chat,cuidador,True,2025-05-28
+41,1,Cuidador 0041,Auxiliar administrativo,telefonico,cuidador,True,2026-10-09
+42,1,Cuidador 0042,Auxiliar administrativo,chat,cuidador,True,2025-07-05
+43,1,Cuidador 0043,Técnico operativo,presencial,cuidador,True,2024-06-23
+44,1,Cuidador 0044,Orientador de servicio,chat,cuidador,True,2025-09-13
+45,1,Cuidador 0045,Auxiliar administrativo,presencial,cuidador,False,2024-10-25
+46,1,Cuidador 0046,Orientador de servicio,presencial,cuidador,True,2025-07-21
+47,1,Cuidador 0047,Orientador de servicio,telefonico,cuidador,True,2024-09-19
+48,1,Cuidador 0048,Técnico operativo,chat,cuidador,True,2025-04-24
+49,1,Cuidador 0049,Técnico operativo,telefonico,cuidador,True,2026-06-10
+50,1,Cuidador 0050,Auxiliar administrativo,presencial,cuidador,True,2026-02-24
+51,1,Cuidador 0051,Técnico operativo,chat,cuidador,True,2025-08-04
+52,1,Cuidador 0052,Profesional universitario,presencial,cuidador,True,2025-01-27
+53,1,Cuidador 0053,Técnico operativo,presencial,cuidador,True,2025-01-17
+54,1,Cuidador 0054,Auxiliar administrativo,presencial,cuidador,True,2025-05-18
+55,1,Cuidador 0055,Profesional universitario,telefonico,cuidador,True,2024-07-21
+56,1,Cuidador 0056,Auxiliar administrativo,telefonico,cuidador,True,2024-11-11
+57,1,Cuidador 0057,Profesional universitario,presencial,cuidador,True,2024-04-15
+58,1,Cuidador 0058,Auxiliar administrativo,presencial,cuidador,True,2026-12-03
+59,1,Cuidador 0059,Técnico operativo,chat,cuidador,True,2024-12-08
+60,1,Cuidador 0060,Técnico operativo,telefonico,cuidador,True,2025-01-06
+61,1,Cuidador 0061,Técnico operativo,telefonico,cuidador,True,2024-01-22
+62,1,Cuidador 0062,Técnico operativo,telefonico,cuidador,True,2024-08-03
+63,1,Cuidador 0063,Orientador de servicio,telefonico,cuidador,True,2024-04-17
+64,1,Cuidador 0064,Profesional universitario,telefonico,cuidador,True,2026-09-18
+65,1,Cuidador 0065,Profesional universitario,presencial,cuidador,True,2026-08-20
+66,1,Cuidador 0066,Orientador de servicio,telefonico,cuidador,True,2026-11-02
+67,1,Cuidador 0067,Técnico operativo,telefonico,cuidador,True,2026-04-20
+68,1,Cuidador 0068,Profesional universitario,telefonico,cuidador,True,2026-08-02
+69,1,Cuidador 0069,Auxiliar administrativo,presencial,cuidador,True,2026-01-20
+70,1,Cuidador 0070,Auxiliar administrativo,presencial,cuidador,True,2025-08-03
+71,1,Cuidador 0071,Profesional universitario,telefonico,cuidador,True,2024-11-09
+72,1,Cuidador 0072,Técnico operativo,chat,cuidador,True,2025-06-26
+73,1,Cuidador 0073,Orientador de servicio,telefonico,cuidador,True,2026-02-03
+74,1,Cuidador 0074,Auxiliar administrativo,telefonico,cuidador,True,2025-01-02
+75,1,Cuidador 0075,Orientador de servicio,chat,cuidador,True,2024-02-13
+76,1,Cuidador 0076,Auxiliar administrativo,presencial,cuidador,True,2024-04-10
+77,1,Cuidador 0077,Auxiliar administrativo,presencial,cuidador,True,2024-08-25
+78,1,Cuidador 0078,Profesional universitario,telefonico,cuidador,True,2026-08-08
+79,1,Cuidador 0079,Profesional universitario,telefonico,cuidador,True,2026-05-14
+80,1,Cuidador 0080,Auxiliar administrativo,presencial,cuidador,True,2025-12-27
+81,2,Cuidador 0081,Técnico operativo,chat,cuidador,True,2025-09-13
+82,2,Cuidador 0082,Técnico operativo,telefonico,cuidador,True,2024-05-09
+83,2,Cuidador 0083,Profesional universitario,presencial,cuidador,False,2024-01-03
+84,2,Cuidador 0084,Técnico operativo,telefonico,cuidador,True,2024-01-26
+85,2,Cuidador 0085,Orientador de servicio,telefonico,cuidador,True,2024-02-14
+86,2,Cuidador 0086,Orientador de servicio,chat,cuidador,True,2025-11-21
+87,2,Cuidador 0087,Auxiliar administrativo,chat,cuidador,True,2026-04-04
+88,2,Cuidador 0088,Auxiliar administrativo,chat,cuidador,True,2026-10-09
+89,2,Cuidador 0089,Técnico operativo,presencial,cuidador,True,2025-05-10
+90,2,Cuidador 0090,Profesional universitario,telefonico,cuidador,True,2025-06-10
+91,2,Cuidador 0091,Profesional universitario,telefonico,cuidador,True,2024-03-24
+92,2,Cuidador 0092,Orientador de servicio,chat,cuidador,True,2024-04-07
+93,2,Cuidador 0093,Orientador de servicio,telefonico,cuidador,True,2026-12-11
+94,2,Cuidador 0094,Auxiliar administrativo,chat,cuidador,True,2024-03-05
+95,2,Cuidador 0095,Auxiliar administrativo,chat,cuidador,False,2024-02-12
+96,2,Cuidador 0096,Profesional universitario,telefonico,cuidador,True,2026-11-28
+97,2,Cuidador 0097,Técnico operativo,presencial,cuidador,True,2025-07-25
+98,2,Cuidador 0098,Técnico operativo,telefonico,cuidador,True,2026-03-02
+99,2,Cuidador 0099,Profesional universitario,presencial,cuidador,True,2025-05-07
+100,2,Cuidador 0100,Auxiliar administrativo,telefonico,cuidador,True,2026-07-21
+101,2,Cuidador 0101,Profesional universitario,chat,cuidador,False,2025-08-10
+102,2,Cuidador 0102,Profesional universitario,presencial,cuidador,False,2026-12-22
+103,2,Cuidador 0103,Técnico operativo,telefonico,cuidador,True,2025-04-20
+104,2,Cuidador 0104,Auxiliar administrativo,chat,cuidador,True,2024-11-19
+105,2,Cuidador 0105,Profesional universitario,presencial,cuidador,True,2024-11-12
+106,2,Cuidador 0106,Técnico operativo,telefonico,cuidador,True,2024-07-01
+107,2,Cuidador 0107,Auxiliar administrativo,presencial,cuidador,True,2026-10-19
+108,2,Cuidador 0108,Auxiliar administrativo,presencial,cuidador,True,2025-06-25
+109,2,Cuidador 0109,Técnico operativo,presencial,cuidador,True,2025-07-06
+110,2,Cuidador 0110,Orientador de servicio,telefonico,cuidador,True,2025-05-12
+111,2,Cuidador 0111,Auxiliar administrativo,presencial,cuidador,True,2024-07-14
+112,2,Cuidador 0112,Técnico operativo,telefonico,cuidador,True,2025-06-24
+113,2,Cuidador 0113,Auxiliar administrativo,telefonico,cuidador,True,2024-08-25
+114,2,Cuidador 0114,Técnico operativo,telefonico,cuidador,True,2025-11-10
+115,2,Cuidador 0115,Técnico operativo,presencial,cuidador,True,2024-12-05
+116,2,Cuidador 0116,Profesional universitario,chat,cuidador,True,2026-04-14
+117,2,Cuidador 0117,Profesional universitario,chat,cuidador,True,2026-07-02
+118,2,Cuidador 0118,Orientador de servicio,telefonico,cuidador,False,2025-09-24
+119,2,Cuidador 0119,Orientador de servicio,chat,cuidador,True,2026-10-04
+120,2,Cuidador 0120,Profesional universitario,presencial,cuidador,False,2025-01-10
+121,2,Cuidador 0121,Auxiliar administrativo,telefonico,cuidador,True,2024-11-01
+122,2,Cuidador 0122,Auxiliar administrativo,telefonico,cuidador,True,2026-07-01
+123,2,Cuidador 0123,Profesional universitario,telefonico,cuidador,True,2024-04-24
+124,2,Cuidador 0124,Técnico operativo,presencial,cuidador,True,2026-08-22
+125,2,Cuidador 0125,Orientador de servicio,presencial,cuidador,True,2025-07-04
+126,2,Cuidador 0126,Profesional universitario,telefonico,cuidador,True,2025-02-01
+127,2,Cuidador 0127,Orientador de servicio,chat,cuidador,True,2024-11-01
+128,2,Cuidador 0128,Profesional universitario,presencial,cuidador,True,2026-10-12
+129,2,Cuidador 0129,Profesional universitario,chat,cuidador,True,2024-01-28
+130,2,Cuidador 0130,Orientador de servicio,presencial,cuidador,True,2024-05-24
+131,2,Cuidador 0131,Auxiliar administrativo,telefonico,cuidador,False,2024-09-20
+132,2,Cuidador 0132,Auxiliar administrativo,presencial,cuidador,True,2026-04-27
+133,2,Cuidador 0133,Profesional universitario,telefonico,cuidador,True,2026-05-28
+134,2,Cuidador 0134,Profesional universitario,presencial,cuidador,True,2024-09-25
+135,2,Cuidador 0135,Técnico operativo,chat,cuidador,True,2025-10-02
+136,2,Cuidador 0136,Orientador de servicio,telefonico,cuidador,True,2025-02-12
+137,2,Cuidador 0137,Profesional universitario,presencial,cuidador,True,2024-06-10
+138,2,Cuidador 0138,Técnico operativo,telefonico,cuidador,True,2026-06-09
+139,2,Cuidador 0139,Orientador de servicio,chat,cuidador,True,2025-11-13
+140,2,Cuidador 0140,Orientador de servicio,presencial,cuidador,True,2025-04-19
+141,2,Cuidador 0141,Profesional universitario,chat,cuidador,True,2025-01-08
+142,2,Cuidador 0142,Auxiliar administrativo,chat,cuidador,True,2025-12-03
+143,2,Cuidador 0143,Orientador de servicio,telefonico,cuidador,True,2026-03-03
+144,2,Cuidador 0144,Auxiliar administrativo,telefonico,cuidador,True,2026-04-09
+145,2,Cuidador 0145,Orientador de servicio,chat,cuidador,True,2024-03-01
+146,2,Cuidador 0146,Orientador de servicio,chat,cuidador,True,2026-11-15
+147,2,Cuidador 0147,Técnico operativo,presencial,cuidador,True,2025-11-21
+148,2,Cuidador 0148,Auxiliar administrativo,telefonico,cuidador,True,2024-05-26
+149,2,Cuidador 0149,Técnico operativo,presencial,cuidador,True,2024-09-04
+150,2,Cuidador 0150,Auxiliar administrativo,telefonico,cuidador,False,2025-11-24
+151,3,Cuidador 0151,Profesional universitario,chat,cuidador,True,2026-09-18
+152,3,Cuidador 0152,Profesional universitario,presencial,cuidador,True,2026-07-16
+153,3,Cuidador 0153,Profesional universitario,presencial,cuidador,True,2026-09-18
+154,3,Cuidador 0154,Orientador de servicio,presencial,cuidador,True,2024-11-03
+155,3,Cuidador 0155,Técnico operativo,presencial,cuidador,True,2025-11-02
+156,3,Cuidador 0156,Profesional universitario,telefonico,cuidador,True,2026-11-18
+157,3,Cuidador 0157,Auxiliar administrativo,presencial,cuidador,True,2026-12-24
+158,3,Cuidador 0158,Profesional universitario,presencial,cuidador,True,2024-12-03
+159,3,Cuidador 0159,Técnico operativo,chat,cuidador,True,2025-07-12
+160,3,Cuidador 0160,Profesional universitario,chat,cuidador,True,2025-11-01
+161,3,Cuidador 0161,Profesional universitario,telefonico,cuidador,True,2025-01-13
+162,3,Cuidador 0162,Técnico operativo,chat,cuidador,True,2024-06-01
+163,3,Cuidador 0163,Orientador de servicio,presencial,cuidador,True,2026-08-05
+164,3,Cuidador 0164,Técnico operativo,telefonico,cuidador,True,2026-06-19
+165,3,Cuidador 0165,Profesional universitario,presencial,cuidador,True,2024-11-24
+166,3,Cuidador 0166,Orientador de servicio,telefonico,cuidador,True,2026-03-15
+167,3,Cuidador 0167,Profesional universitario,telefonico,cuidador,True,2026-03-05
+168,3,Cuidador 0168,Profesional universitario,telefonico,cuidador,True,2025-04-24
+169,3,Cuidador 0169,Auxiliar administrativo,presencial,cuidador,True,2024-10-01
+170,3,Cuidador 0170,Orientador de servicio,chat,cuidador,True,2026-10-10
+171,3,Cuidador 0171,Orientador de servicio,presencial,cuidador,True,2024-03-24
+172,3,Cuidador 0172,Profesional universitario,presencial,cuidador,True,2025-08-11
+173,3,Cuidador 0173,Auxiliar administrativo,telefonico,cuidador,True,2024-11-27
+174,3,Cuidador 0174,Orientador de servicio,chat,cuidador,True,2026-06-15
+175,3,Cuidador 0175,Auxiliar administrativo,presencial,cuidador,True,2025-06-03
+176,3,Cuidador 0176,Auxiliar administrativo,telefonico,cuidador,True,2024-01-01
+177,3,Cuidador 0177,Profesional universitario,chat,cuidador,True,2026-08-01
+178,3,Cuidador 0178,Técnico operativo,telefonico,cuidador,False,2024-01-06
+179,3,Cuidador 0179,Profesional universitario,telefonico,cuidador,True,2026-05-16
+180,3,Cuidador 0180,Auxiliar administrativo,telefonico,cuidador,True,2025-01-28
+181,3,Cuidador 0181,Profesional universitario,presencial,cuidador,True,2025-02-14
+182,3,Cuidador 0182,Técnico operativo,telefonico,cuidador,True,2024-10-24
+183,3,Cuidador 0183,Técnico operativo,telefonico,cuidador,True,2024-10-27
+184,3,Cuidador 0184,Profesional universitario,chat,cuidador,True,2025-05-19
+185,3,Cuidador 0185,Técnico operativo,presencial,cuidador,True,2026-03-11
+186,3,Cuidador 0186,Orientador de servicio,chat,cuidador,True,2024-06-24
+187,3,Cuidador 0187,Auxiliar administrativo,telefonico,cuidador,True,2025-05-18
+188,3,Cuidador 0188,Profesional universitario,presencial,cuidador,True,2025-02-05
+189,3,Cuidador 0189,Auxiliar administrativo,chat,cuidador,True,2025-02-04
+190,3,Cuidador 0190,Auxiliar administrativo,chat,cuidador,True,2024-04-24
+191,3,Cuidador 0191,Técnico operativo,telefonico,cuidador,True,2025-03-05
+192,3,Cuidador 0192,Profesional universitario,telefonico,cuidador,True,2026-02-09
+193,3,Cuidador 0193,Profesional universitario,telefonico,cuidador,True,2024-01-09
+194,3,Cuidador 0194,Técnico operativo,telefonico,cuidador,True,2024-08-23
+195,3,Cuidador 0195,Técnico operativo,telefonico,cuidador,True,2026-11-03
+196,3,Cuidador 0196,Profesional universitario,telefonico,cuidador,True,2024-07-12
+197,3,Cuidador 0197,Profesional universitario,presencial,cuidador,True,2025-05-06
+198,3,Cuidador 0198,Orientador de servicio,chat,cuidador,True,2025-10-26
+199,3,Cuidador 0199,Técnico operativo,presencial,cuidador,True,2025-10-23
+200,3,Cuidador 0200,Auxiliar administrativo,presencial,cuidador,True,2026-03-13
+201,1,Líder demo · Entidad A,Profesional especializado,presencial,lider_entidad,True,2025-01-15
+202,1,Dirección de Calidad demo,Profesional especializado,presencial,direccion_calidad,True,2025-01-15

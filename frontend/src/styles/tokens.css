@@ -1,14 +1,45 @@
+/* Tokens de SAVIA, tomados de los mockups de Figma (Alcaldía Mayor de Bogotá). */
 :root {
-  --color-primary: #0F3D5E;
-  --color-primary-dark: #09273D;
-  --color-accent: #D97706;
-  --color-success: #15803D;
-  --color-warning: #B45309;
-  --color-danger: #B91C1C;
-  --color-surface: #FFFFFF;
-  --color-bg: #F8FAFC;
-  --color-text: #0F172A;
-  --color-muted: #475569;
-  --radius: 12px;
-  --min-touch: 44px;
+  /* Marca */
+  --color-primario: #12345a;        /* azul institucional: títulos, botones oscuros */
+  --color-primario-oscuro: #0b2440;
+  --color-rojo: #b81d18;            /* llamado a la acción */
+  --color-rojo-vivo: #d7281e;
+  --color-amarillo: #ffd500;
+  --color-azul: #004182;
+  --color-verde: #146c43;
+
+  /* Fondos suaves */
+  --fondo-rojo: #fdf2f3;
+  --borde-rojo: #f5c9cc;
+  --fondo-amarillo: #fff8d6;
+  --borde-amarillo: #f2dc7a;
+  --texto-amarillo: #6b5300;
+  --fondo-verde: #eaf6f0;
+  --borde-verde: #b9dcc9;
+  --fondo-azul: #e8f0f9;
+  --borde-azul: #bcd0e6;
+  --fondo-gris: #f1f3f6;
+
+  /* Superficies y texto */
+  --color-fondo: #f6f7f9;
+  --color-superficie: #ffffff;
+  --color-borde: #e2e6ec;
+  --color-texto: #1d2b3a;
+  --color-texto-suave: #5d6a7a;
+
+  /* Compatibilidad con nombres anteriores */
+  --color-acento: var(--color-amarillo);
+  --color-exito: var(--color-verde);
+  --color-alerta: #9a6b00;
+  --color-peligro: var(--color-rojo);
+
+  --fuente: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fuente-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Consolas, monospace;
+  --radio: 14px;
+  --radio-sm: 10px;
+  --espacio: 20px;
+  --toque-minimo: 44px;
+  --sombra: 0 1px 2px rgb(18 52 90 / 0.06);
+  --ancho-lateral: 264px;
 }

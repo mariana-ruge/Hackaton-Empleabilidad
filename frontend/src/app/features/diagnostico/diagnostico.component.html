@@ -1,0 +1,111 @@
+<section class="tarjeta cabecera-pagina">
+  <div>
+    <h1>Diagnóstico de capacidades</h1>
+    <p>Evalúa tus tres dimensiones clave y obtén un reporte personalizado de fortalezas y oportunidades.</p>
+  </div>
+  @if (!enCurso()) {
+    <button class="rojo" (click)="comenzar()" [disabled]="!preguntas().length">
+      <pc-icono nombre="playCirculo" [tam]="20" /> {{ store.resumen()?.capacidades?.inicial ? 'Repetir diagnóstico' : 'Comenzar diagnóstico' }}
+    </button>
+  }
+</section>
+
+@if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+
+<div class="rejilla-4 niveles">
+  @for (n of niveles; track n.nivel) {
+    <div class="kpi nivel" [class.actual]="store.resumen()?.capacidades?.nivel === n.nivel">
+      <span class="bolita" [style.background]="n.color" aria-hidden="true"></span>
+      <div>
+        <p class="negrita">{{ n.nivel }}{{ store.resumen()?.capacidades?.nivel === n.nivel ? ' (Tu nivel)' : '' }}</p>
+        <p class="mini">{{ n.rango }}</p>
+      </div>
+    </div>
+  }
+</div>
+
+@if (enCurso() && pregunta(); as p) {
+  <section class="tarjeta pregunta" aria-live="polite">
+    <div class="fila entre">
+      <p class="azul negrita">Pregunta de diagnóstico · Caso práctico</p>
+      <p class="mono">Dimensión: {{ corto[p.dimension] }} · {{ indice() + 1 }}/{{ preguntas().length }}</p>
+    </div>
+    <div class="barra"><span [style.width.%]="((indice() + 1) / preguntas().length) * 100"></span></div>
+    <p class="caso">{{ p.caso }} <strong>{{ p.pregunta }}</strong></p>
+    <div role="radiogroup" [attr.aria-label]="p.pregunta">
+      @for (o of p.opciones; track $index) {
+        <button class="opcion" role="radio" [attr.aria-checked]="respuestas()[p.id] === $index" [class.elegida]="respuestas()[p.id] === $index" (click)="elegir($index)">
+          {{ 'ABCD'[$index] }}. {{ o }}
+        </button>
+      }
+    </div>
+    <div class="fila entre">
+      <button class="secundario" (click)="anterior()" [disabled]="indice() === 0">Anterior</button>
+      <button (click)="siguiente()" [disabled]="respuestas()[p.id] === undefined || enviando()">
+        {{ indice() === preguntas().length - 1 ? (enviando() ? 'Calculando…' : 'Ver mi resultado') : 'Siguiente' }}
+      </button>
+    </div>
+  </section>
+} @else {
+  @if (recienTerminado()) {
+    <p class="tarjeta exito" role="status"><pc-icono nombre="checkCirculo" [tam]="18" /> ¡Listo! Actualizamos tu reporte y tu ruta de aprendizaje.</p>
+  }
+  @if (capacidades(); as c) {
+    <div class="rejilla-diag">
+      <section class="tarjeta">
+        <div class="tarjeta-titulo"><h2>Gráfica de capacidades</h2><span class="chip rojo">{{ store.resumen()?.capacidades?.global }}% Global</span></div>
+        <svg viewBox="0 0 300 220" class="grafica" role="img"
+          [attr.aria-label]="'Técnicas ' + c.tecnicas + '%, socioemocionales ' + c.socioemocionales + '%, estratégicas ' + c.estrategicas + '%. Meta 70%.'">
+          @for (g of [0, 25, 50, 75, 100]; track g) {
+            <line x1="40" x2="290" [attr.y1]="180 - g * 1.6" [attr.y2]="180 - g * 1.6" class="guia" />
+            <text x="34" [attr.y]="183 - g * 1.6" class="eje" text-anchor="end">{{ g }}%</text>
+          }
+          <line x1="40" x2="290" [attr.y1]="180 - meta * 1.6" [attr.y2]="180 - meta * 1.6" class="meta" />
+          <text x="290" [attr.y]="174 - meta * 1.6" class="meta-txt" text-anchor="end">Meta {{ meta }}%</text>
+          @for (b of barras(); track b.d) {
+            <rect [attr.x]="b.x" [attr.y]="b.y" width="48" [attr.height]="b.alto" rx="4" [attr.fill]="b.color" />
+            <text [attr.x]="b.x + 24" [attr.y]="b.y - 6" text-anchor="middle" class="valor" [attr.fill]="b.color">{{ b.v }}%</text>
+            <text [attr.x]="b.x + 24" y="198" text-anchor="middle" class="etiqueta-eje">{{ corto[b.d] }}</text>
+          }
+        </svg>
+        <p class="mini suave">{{ store.resumen()?.capacidades?.explicacion }}</p>
+      </section>
+
+      <section class="tarjeta">
+        <h2>Reporte de diagnóstico</h2>
+        <div class="reporte">
+          <div class="caja verde">
+            <p class="titulo-caja"><pc-icono nombre="checkCirculo" [tam]="20" /> Fortalezas identificadas</p>
+            @for (f of fortalezas(); track f) { <p>{{ f }}</p> }
+          </div>
+          <div class="caja rosa">
+            <p class="titulo-caja"><pc-icono nombre="tendencia" [tam]="20" /> Oportunidades de desarrollo</p>
+            @for (o of oportunidades(); track o) { <p>{{ o }}</p> }
+          </div>
+        </div>
+        <div class="fila entre pie-reporte">
+          <p class="pequeno suave">Tu ruta de aprendizaje se actualizó con cápsulas y casos del Simulador IA.</p>
+          <a class="boton" routerLink="/ruta">Ver mi ruta recomendada <pc-icono nombre="derecha" [tam]="16" /></a>
+        </div>
+      </section>
+    </div>
+
+    @if (store.resumen()?.capacidades?.inicial; as ini) {
+      <section class="tarjeta">
+        <h2>Diagnóstico inicial vs. actual</h2>
+        @for (d of dimensiones; track d) {
+          <div class="comparacion">
+            <div class="fila entre"><span>{{ nombreDimension[d] }}</span><strong class="azul">{{ ini[d] }}% → {{ c[d] }}%</strong></div>
+            <div class="barra gris"><span [style.width.%]="ini[d]"></span></div>
+            <div class="barra" [style.--color]="colorBarra[d]"><span [style.width.%]="c[d]" [style.background]="colorBarra[d]"></span></div>
+          </div>
+        }
+      </section>
+    }
+  } @else if (!store.cargando()) {
+    <section class="tarjeta vacio">
+      <p>Aún no tienes diagnóstico. Toma 20 minutos y responde 12 casos prácticos.</p>
+      <button class="rojo" (click)="comenzar()" [disabled]="!preguntas().length">Comenzar diagnóstico</button>
+    </section>
+  }
+}

@@ -1,21 +1,24 @@
+name: practica-confianza
+
 services:
   db:
     image: postgres:16-alpine
     container_name: practica-confianza-db
     environment:
-      POSTGRES_USER: practica
-      POSTGRES_PASSWORD: practica_dev
-      POSTGRES_DB: practica_confianza
+      POSTGRES_USER: ${POSTGRES_USER:-practica}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-practica_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-practica_confianza}
     ports:
-      - "5432:5432"
+      - "${DB_PORT:-5432}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./db/init:/docker-entrypoint-initdb.d:ro
+      - ./db/seed:/seed:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U practica -d practica_confianza"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-practica} -d ${POSTGRES_DB:-practica_confianza}"]
       interval: 5s
       timeout: 5s
-      retries: 10
+      retries: 20
 
   backend:
     build:
@@ -26,8 +29,13 @@ services:
       PORT: 3000
       IA_PROVEEDOR: ${IA_PROVEEDOR:-demo}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
-      CLAUDE_MODEL: ${CLAUDE_MODEL:-claude-sonnet-4-20250514}
-      DATABASE_URL: postgresql://practica:practica_dev@db:5432/practica_confianza
+      CLAUDE_MODEL: ${CLAUDE_MODEL:-claude-opus-5-5}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      UMBRAL_CERTIFICACION: ${UMBRAL_CERTIFICACION:-10}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-practica}:${POSTGRES_PASSWORD:-practica_dev}@db:5432/${POSTGRES_DB:-practica_confianza}
+      CONTENT_DIR: /app/content
+      QUERIES_DIR: /app/db/queries
     ports:
       - "3000:3000"
     depends_on:

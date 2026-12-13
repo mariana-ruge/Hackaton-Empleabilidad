@@ -1,0 +1,13 @@
+{
+  "buena": [
+    "Buenos días, le habla Carlos de la línea de atención. Entiendo su molestia, tiene razón, ir dos veces es muy frustrante. ¿Qué documento le dijeron que faltaba?",
+    "Gracias. Le falta el certificado de residencia actualizado. Lo puede sacar en la alcaldía local, de forma presencial y sin internet. ¿Qué día puede ir?",
+    "Entonces vaya el lunes, el horario es de 7 a. m. a 4 p. m. Si quiere, puede ir con un familiar que le acompañe.",
+    "En resumen: pida el certificado de residencia en la alcaldía local el lunes y luego vuelva a la ventanilla con él. ¿Le quedó claro o le repito algo?"
+  ],
+  "mala": [
+    "Tiene que subsanar el requisito y allegar la documentación extemporánea.",
+    "Eso está en la página, búsquelo allá.",
+    "Usted debió leer bien los requisitos, papito."
+  ]
+}

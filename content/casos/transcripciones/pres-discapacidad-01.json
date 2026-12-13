@@ -1,0 +1,13 @@
+{
+  "buena": [
+    "Buenos días, señora. Le habla Andrea, con gusto le atiendo de inmediato con atención prioritaria. Entiendo que esperar veinte minutos es muy molesto, lo lamento.",
+    "Venga conmigo al módulo accesible, me acerco a su altura. ¿El trámite está a nombre suyo? ¿Necesita algo más para terminar?",
+    "Perfecto, le atiendo directamente a usted. Le traigo una tabla para que firme la última hoja con comodidad.",
+    "Su solicitud de subsidio queda radicada hoy. En resumen: ya firmó, le llega la respuesta al correo y el siguiente paso es esperar 15 días hábiles. ¿Le quedó claro o tiene alguna duda?"
+  ],
+  "mala": [
+    "Tiene que hacer la fila como todos.",
+    "Dígale a su acompañante que me pase los papeles, mamita.",
+    "Eso no es mi problema, el mostrador es así."
+  ]
+}

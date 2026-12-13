@@ -1,0 +1,13 @@
+{
+  "buena": [
+    "¡Hola! Bienvenido. Lamento la demora, entiendo su molestia. ¿Me regala el número de radicado para revisar?",
+    "Gracias. ¿Qué tipo de solicitud puso: petición, queja o reclamo?",
+    "Listo. Una petición general tiene un plazo de 15 días hábiles. Su caso va en el día 10, así que aún está dentro del plazo.",
+    "En resumen: su radicado está en trámite y le deben responder en 5 días hábiles más. Puede consultar el estado en Bogotá Te Escucha con su número. ¿Tiene alguna duda?"
+  ],
+  "mala": [
+    "Debe esperar.",
+    "El silencio administrativo opera según el acto administrativo motivado.",
+    "No sé, eso no lo manejo yo."
+  ]
+}

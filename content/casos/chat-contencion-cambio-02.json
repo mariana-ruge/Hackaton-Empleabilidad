@@ -1,0 +1,94 @@
+{
+  "id": "chat-contencion-cambio-02",
+  "titulo": "Cambio repentino de ánimo en chat por requisito inesperado",
+  "canal": "chat",
+  "motivo": "faltaban_documentos",
+  "enfoque_diferencial": false,
+  "perfil": "Emprendedora tranquila al inicio que se altera al enterarse de que falta un soporte legible",
+  "emocion_inicial": 4,
+  "mensaje_inicial": "Hola, quiero saber si ya quedó aprobado mi permiso temporal para la feria del fin de semana.",
+  "necesidad_real": "Completar el soporte legible antes del jueves a las 4 p.m.",
+  "hechos_ocultos": [
+    "Ya pagó el espacio de la feria y teme perder el dinero",
+    "Tiene el documento en foto borrosa"
+  ],
+  "solucion_correcta": [
+    "Verificar primero la solicitud y comunicar el faltante con tacto",
+    "Reaccionar con empatía cuando suba el ánimo al conocer el requisito",
+    "Dar instrucciones concretas para enviar el archivo legible antes del cierre",
+    "Confirmar que quedó claro el paso siguiente"
+  ],
+  "fuente": "Protocolo de Contención Emocional en Atención Ciudadana",
+  "fuente_wiki_id": "wiki-contencion-emocional",
+  "ejes": [
+    "contener",
+    "reaccionar",
+    "solucionar"
+  ],
+  "max_turnos": 8,
+  "dificultad": "media",
+  "pistas_demo": {
+    "cambio_animo": {
+      "en_turno": 2,
+      "sube": 3,
+      "dice": "¿Cómo así que falta algo? ¡Nadie me había dicho nada y la feria es este fin de semana!"
+    },
+    "hechos": [
+      {
+        "claves": [
+          "pagó",
+          "pago",
+          "feria",
+          "dinero",
+          "preocupa"
+        ],
+        "dice": "Es que ya pagué el espacio de la feria. ¡No puedo perder esa plata!"
+      },
+      {
+        "claves": [
+          "documento",
+          "foto",
+          "archivo",
+          "tiene",
+          "legible"
+        ],
+        "dice": "Tengo el documento, pero la foto me quedó borrosa."
+      }
+    ],
+    "solucion": [
+      [
+        "revis",
+        "verific",
+        "consult",
+        "radicado",
+        "número de",
+        "numero de"
+      ],
+      [
+        "entiendo",
+        "comprendo",
+        "preocupación",
+        "preocupacion",
+        "lamento",
+        "tranquila"
+      ],
+      [
+        "jueves",
+        "4 p",
+        "pdf",
+        "escane",
+        "foto clara",
+        "legible",
+        "adjunt"
+      ],
+      [
+        "quedó claro",
+        "quedo claro",
+        "alguna duda",
+        "entendió",
+        "entendio",
+        "resumen"
+      ]
+    ]
+  }
+}

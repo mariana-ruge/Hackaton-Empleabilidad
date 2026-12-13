@@ -1,0 +1,115 @@
+/* Utilidades y piezas reutilizables de SAVIA. */
+.contenedor { max-width: 1040px; margin: 0 auto; padding: var(--espacio); }
+
+.tarjeta {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: var(--espacio);
+  margin-bottom: var(--espacio);
+  box-shadow: var(--sombra);
+}
+.tarjeta-titulo {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+  padding-bottom: 0.85rem; margin-bottom: 1rem; border-bottom: 1px solid var(--color-borde);
+}
+.tarjeta-titulo h2 { margin: 0; }
+
+/* Cabecera de página con la franja tricolor de Bogotá */
+.cabecera-pagina {
+  position: relative;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  padding: 2rem 1.5rem 1.5rem;
+}
+.cabecera-pagina::before {
+  content: ''; position: absolute; inset: 0 0 auto 0; height: 6px;
+  background: linear-gradient(90deg, var(--color-rojo-vivo) 0 60%, var(--color-amarillo) 60% 80%, var(--color-azul) 80% 100%);
+}
+.cabecera-pagina h1 { margin-bottom: 0.35rem; }
+.cabecera-pagina p { margin: 0; color: var(--color-texto-suave); }
+
+.fila { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+.entre { justify-content: space-between; }
+.columna { display: flex; flex-direction: column; gap: 0.5rem; }
+.rejilla { display: grid; gap: var(--espacio); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.rejilla-2 { display: grid; gap: var(--espacio); grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); align-items: start; }
+.rejilla-3 { display: grid; gap: var(--espacio); grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+.rejilla-4 { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
+@media (max-width: 560px) { .rejilla-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; } .rejilla-4 .kpi .valor { font-size: 1.4rem; } }
+
+.suave { color: var(--color-texto-suave); }
+.pequeno { font-size: 0.875rem; }
+.mini { font-size: 0.78rem; }
+.mono { font-family: var(--fuente-mono); font-size: 0.8rem; color: var(--color-texto-suave); }
+.negrita { font-weight: 700; }
+.error { color: var(--color-rojo); font-weight: 600; }
+.exito { color: var(--color-verde); font-weight: 600; }
+.cifra { font-size: 1.9rem; font-weight: 500; color: var(--color-primario); line-height: 1.1; }
+.solo-lector {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); border: 0;
+}
+
+/* Chips */
+.etiqueta, .chip {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: var(--fondo-gris);
+  color: var(--color-primario);
+  font-size: 0.78rem; font-weight: 600; white-space: nowrap;
+}
+.chip.rojo { background: var(--fondo-rojo); color: var(--color-rojo); border: 1px solid var(--borde-rojo); }
+.chip.amarillo { background: var(--fondo-amarillo); color: var(--texto-amarillo); border: 1px solid var(--borde-amarillo); }
+.chip.verde { background: var(--fondo-verde); color: var(--color-verde); border: 1px solid var(--borde-verde); }
+.chip.azul { background: var(--fondo-azul); color: var(--color-azul); border: 1px solid var(--borde-azul); }
+.chip.blanco { background: #fff; }
+.chip.oscuro { background: var(--color-primario); color: #fff; }
+
+/* Barras de progreso */
+.barra { height: 8px; border-radius: 999px; background: #e3e7ed; overflow: hidden; }
+.barra > span { display: block; height: 100%; border-radius: inherit; background: var(--color-azul); transition: width 0.4s; }
+.barra.rojo > span { background: var(--color-rojo-vivo); }
+.barra.verde > span { background: var(--color-verde); }
+.barra.amarillo > span { background: var(--color-amarillo); }
+.barra.gris > span { background: #6b7a8d; }
+.barra.gruesa { height: 10px; }
+
+/* Indicadores (KPI) */
+.kpi {
+  background: #fff; border: 1px solid var(--color-borde); border-radius: var(--radio);
+  padding: 1.1rem 1.1rem 1rem; box-shadow: var(--sombra);
+}
+.kpi .rotulo { font-size: 0.82rem; color: var(--color-texto-suave); margin-bottom: 0.5rem; }
+.kpi .valor { font-size: 1.75rem; font-weight: 500; color: var(--color-primario); line-height: 1.1; }
+.kpi.rojo { background: var(--fondo-rojo); border-color: var(--borde-rojo); }
+.kpi.rojo .rotulo, .kpi.rojo .valor { color: var(--color-rojo); }
+.kpi.amarillo { background: var(--fondo-amarillo); border-color: var(--borde-amarillo); }
+.kpi.amarillo .rotulo, .kpi.amarillo .valor { color: var(--texto-amarillo); }
+.kpi.verde { background: var(--fondo-verde); border-color: var(--borde-verde); }
+.kpi.verde .rotulo, .kpi.verde .valor { color: var(--color-verde); }
+.valor.verde { color: var(--color-verde); }
+.valor.rojo { color: var(--color-rojo); }
+.valor.amarillo { color: var(--texto-amarillo); }
+
+/* Tablas dentro de tarjetas */
+.tabla-tarjeta { padding: 0; overflow: hidden; }
+.tabla-tarjeta .tarjeta-titulo { padding: 1.25rem 1.25rem 1rem; margin: 0; }
+.tabla-scroll { overflow-x: auto; }
+.tabla-scroll table { min-width: 560px; }
+tbody tr:last-child td { border-bottom: 0; }
+
+/* Opciones de pregunta (retos, diagnóstico, recordación) */
+.opcion {
+  display: block; width: 100%; text-align: left;
+  background: #fff; color: var(--color-texto); font-weight: 400;
+  border: 1px solid var(--color-borde); border-radius: var(--radio-sm);
+  padding: 0.85rem 1rem; min-height: 52px; margin-bottom: 0.6rem; line-height: 1.45;
+}
+.opcion:hover { background: var(--fondo-gris); }
+.opcion.elegida { border-color: var(--color-primario); background: var(--fondo-azul); }
+.opcion.correcta { border-color: var(--color-verde); background: var(--fondo-verde); }
+.opcion.incorrecta { border-color: var(--color-rojo); background: var(--fondo-rojo); }
+
+.vacio { text-align: center; padding: 2rem 1rem; color: var(--color-texto-suave); }

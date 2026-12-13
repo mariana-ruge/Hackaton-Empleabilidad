@@ -17,7 +17,7 @@
             "polyfills": ["zone.js"],
             "tsConfig": "tsconfig.json",
             "assets": [{ "glob": "**/*", "input": "public" }],
-            "styles": ["src/styles/tokens.css", "src/styles/base.css"]
+            "styles": ["src/styles/tokens.css", "src/styles/base.css", "src/styles/utilities.css"]
           }
         },
         "serve": {

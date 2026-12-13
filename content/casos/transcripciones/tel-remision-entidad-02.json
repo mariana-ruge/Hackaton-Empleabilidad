@@ -1,0 +1,13 @@
+{
+  "buena": [
+    "Buenas tardes, le habla Laura. Lamento mucho la espera, entiendo que tiene afán. ¿Hace cuánto le llegó el comparendo?",
+    "Gracias. Ese trámite lo atiende la Secretaría de Movilidad; no lo puedo hacer desde aquí, pero le doy todos los datos. ¿Conoce la página o la línea de Movilidad?",
+    "Le explico: tiene 5 días hábiles para impugnar. Puede hacerlo en la página web de Movilidad o en su línea de atención. ¿Tiene dónde anotar?",
+    "Le repito para que confirme: Secretaría de Movilidad, página web o línea de atención, y plazo de 5 días hábiles. ¿Quedó claro?"
+  ],
+  "mala": [
+    "Aquí no es.",
+    "Eso es competencia funcional de otra entidad, llame a otra línea.",
+    "No sé, busque en internet."
+  ]
+}

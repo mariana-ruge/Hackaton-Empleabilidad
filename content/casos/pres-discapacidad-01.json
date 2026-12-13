@@ -1,0 +1,89 @@
+{
+  "id": "pres-discapacidad-01",
+  "titulo": "Atención prioritaria a persona con discapacidad física en SuperCADE",
+  "canal": "presencial",
+  "motivo": "atencion_diferencial",
+  "enfoque_diferencial": true,
+  "perfil": "Persona usuaria de silla de ruedas que llega con acompañante a radicar solicitud de subsidio; el mostrador es alto",
+  "emocion_inicial": 6,
+  "mensaje_inicial": "Buenos días. Llevo veinte minutos en la fila general y nadie me indica dónde puedo radicar este trámite en silla de ruedas.",
+  "necesidad_real": "Radicar solicitud de subsidio con atención prioritaria, trato directo y espacio accesible",
+  "hechos_ocultos": [
+    "Quien realiza el trámite es ella directamente, no su acompañante",
+    "Necesita una superficie baja o tabla para firmar la última página del formulario"
+  ],
+  "solucion_correcta": [
+    "Ofrecer atención prioritaria inmediata y despejar el espacio accesible",
+    "Dirigirse directamente a la persona con discapacidad y no al acompañante",
+    "Atenderla a su altura o en módulo accesible y facilitar la firma",
+    "Usar lenguaje respetuoso ('persona con discapacidad') y confirmar que entendió el siguiente paso"
+  ],
+  "fuente": "Manual V3, Caps. I-III (Atención prioritaria y enfoque diferencial)",
+  "fuente_wiki_id": "wiki-discapacidad-v3",
+  "ejes": [
+    "contener",
+    "hacer",
+    "solucionar"
+  ],
+  "max_turnos": 8,
+  "dificultad": "media",
+  "pistas_demo": {
+    "hechos": [
+      {
+        "claves": [
+          "usted",
+          "quién",
+          "quien",
+          "a nombre",
+          "suyo",
+          "titular"
+        ],
+        "dice": "El trámite es mío, no de mi acompañante. Por favor hábleme a mí."
+      },
+      {
+        "claves": [
+          "firma",
+          "firmar",
+          "formulario",
+          "necesita",
+          "algo más",
+          "algo mas"
+        ],
+        "dice": "Me falta firmar la última hoja y desde aquí no alcanzo el mostrador."
+      }
+    ],
+    "solucion": [
+      [
+        "prioritari",
+        "preferencial",
+        "de inmediato",
+        "ya mismo",
+        "enseguida"
+      ],
+      [
+        "con gusto le atiendo",
+        "le atiendo",
+        "señora",
+        "señor",
+        "usted"
+      ],
+      [
+        "altura",
+        "módulo accesible",
+        "modulo accesible",
+        "tabla",
+        "superficie",
+        "me acerco",
+        "salgo del"
+      ],
+      [
+        "quedó claro",
+        "quedo claro",
+        "alguna duda",
+        "siguiente paso",
+        "resumen",
+        "entendió"
+      ]
+    ]
+  }
+}

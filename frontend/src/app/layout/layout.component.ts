@@ -1,0 +1,173 @@
+import { Component, computed, effect, HostListener, inject, OnInit, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { filter } from 'rxjs';
+import { ApiService } from '../core/api.service';
+import { AuthService, rutaInicio } from '../core/auth';
+import { CuidaStore, iniciales } from '../core/cuida.store';
+import { Capsula, Rol, UsuarioDemo, WikiDoc } from '../core/models';
+import { ConsejeroComponent } from '../shared/ui/consejero.component';
+import { IconoComponent } from '../shared/ui/icono.component';
+
+interface ItemMenu { ruta: string; texto: string; icono: string; ia?: boolean; exacto?: boolean }
+
+const MENU: Record<Rol, Array<{ seccion?: string; items: ItemMenu[] }>> = {
+  cuidador: [
+    {
+      items: [
+        { ruta: '/', texto: 'Inicio', icono: 'inicio', exacto: true },
+        { ruta: '/retos', texto: 'Retos y Simulador', icono: 'rayo', ia: true },
+        { ruta: '/simulador-voz', texto: 'Simulador por voz', icono: 'chat', ia: true },
+        { ruta: '/diagnostico', texto: 'Mi diagnóstico', icono: 'diana' },
+        { ruta: '/cursos', texto: 'Cursos e insignias', icono: 'birrete' },
+      ],
+    },
+    {
+      seccion: 'Tu progreso',
+      items: [
+        { ruta: '/ruta', texto: 'Mi ruta', icono: 'ruta' },
+        { ruta: '/progreso', texto: 'Mi progreso', icono: 'tendencia' },
+        { ruta: '/logros', texto: 'Mis logros', icono: 'medalla' },
+        { ruta: '/perfil', texto: 'Mi perfil', icono: 'usuario' },
+      ],
+    },
+    { seccion: 'Ayuda', items: [{ ruta: '/consultar', texto: 'Consultar protocolos', icono: 'libro' }] },
+  ],
+  lider_entidad: [
+    {
+      items: [
+        { ruta: '/gestion', texto: 'Dashboard', icono: 'tablero', exacto: true },
+        { ruta: '/gestion/servidores', texto: 'Servidores', icono: 'usuarios' },
+        { ruta: '/gestion/seguimiento', texto: 'Asignación de retos', icono: 'portapapeles' },
+        { ruta: '/admin', texto: 'Contenidos y carga', icono: 'documento' },
+        { ruta: '/consultar', texto: 'Consultar protocolos', icono: 'libro' },
+      ],
+    },
+  ],
+  direccion_calidad: [
+    {
+      items: [
+        { ruta: '/distrital', texto: 'Centro distrital', icono: 'grafica' },
+        { ruta: '/gestion', texto: 'Dashboard de entidad', icono: 'tablero', exacto: true },
+        { ruta: '/gestion/servidores', texto: 'Servidores', icono: 'usuarios' },
+        { ruta: '/gestion/seguimiento', texto: 'Asignación de retos', icono: 'portapapeles' },
+        { ruta: '/admin', texto: 'Contenidos y carga', icono: 'documento' },
+        { ruta: '/consultar', texto: 'Consultar protocolos', icono: 'libro' },
+      ],
+    },
+  ],
+};
+
+const NOMBRE_ROL: Record<Rol, string> = { cuidador: 'Servidor Público', lider_entidad: 'Admin. de Entidad', direccion_calidad: 'Admin. Distrital' };
+const MARCA: Record<Rol, string> = { cuidador: 'SAVIA', lider_entidad: 'SAVIA Gestión', direccion_calidad: 'SAVIA Inteligencia Distrital' };
+
+interface Resultado { titulo: string; tipo: string; ruta: string; params?: Record<string, string> }
+
+/** Marco de SAVIA: barra lateral por rol, barra superior, pie y navegación móvil (mockups de Figma). */
+@Component({
+  selector: 'pc-layout',
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, FormsModule, IconoComponent, ConsejeroComponent],
+  templateUrl: './layout.component.html',
+  styleUrl: './layout.component.css',
+})
+export class LayoutComponent implements OnInit {
+  readonly auth = inject(AuthService);
+  readonly store = inject(CuidaStore);
+  private readonly api = inject(ApiService);
+  private readonly router = inject(Router);
+
+  readonly rol = computed<Rol>(() => this.auth.usuario()?.rol ?? 'cuidador');
+  readonly menu = computed(() => MENU[this.rol()]);
+  readonly marca = computed(() => MARCA[this.rol()]);
+  readonly nombreRol = NOMBRE_ROL;
+  readonly iniciales = computed(() => iniciales(this.auth.usuario()?.alias));
+  readonly menuAbierto = signal(false);
+  readonly avisosAbierto = signal(false);
+  readonly usuarioAbierto = signal(false);
+  readonly demos = signal<UsuarioDemo[]>([]);
+
+  readonly busqueda = signal('');
+  readonly fuentesBusqueda = signal<{ wiki: WikiDoc[]; capsulas: Capsula[] } | null>(null);
+  readonly resultados = computed<Resultado[]>(() => {
+    const q = this.normalizar(this.busqueda());
+    const f = this.fuentesBusqueda();
+    if (q.length < 2 || !f) return [];
+    const coincide = (t: string) => this.normalizar(t).includes(q);
+    return [
+      ...f.capsulas.filter((c) => coincide(c.titulo + ' ' + c.puntos.join(' '))).map((c) => ({ titulo: c.titulo, tipo: c.tipo, ruta: '/retos', params: { capsula: c.id } })),
+      ...f.wiki.filter((d) => coincide(d.titulo + ' ' + d.etiquetas.join(' ') + ' ' + d.contenido)).map((d) => ({ titulo: d.titulo, tipo: 'Protocolo', ruta: '/consultar', params: { doc: d.id } })),
+    ].slice(0, 7);
+  });
+
+  /** Avisos del servidor: retos asignados por su líder que aún no cumple. */
+  readonly avisos = computed(() => this.store.resumen()?.asignaciones ?? []);
+
+  constructor() {
+    // El resumen del servidor alimenta la barra superior (racha, retos, avisos).
+    effect(() => {
+      const u = this.auth.usuario();
+      if (u?.rol === 'cuidador' && u.consentimiento && !this.store.resumen()) this.store.cargar();
+    });
+    this.router.events.pipe(filter((e) => e instanceof NavigationEnd)).subscribe(() => {
+      this.menuAbierto.set(false);
+      this.avisosAbierto.set(false);
+      this.usuarioAbierto.set(false);
+    });
+  }
+
+  ngOnInit() {
+    this.api.yo().subscribe({ next: (u) => this.auth.usuario.set(u), error: () => this.salir() });
+    this.api.usuariosDemo().subscribe({ next: (d) => this.demos.set(d) });
+  }
+
+  @HostListener('document:keydown.escape')
+  cerrarTodo() {
+    this.menuAbierto.set(false);
+    this.avisosAbierto.set(false);
+    this.usuarioAbierto.set(false);
+    this.busqueda.set('');
+  }
+
+  cargarBusqueda() {
+    if (this.fuentesBusqueda()) return;
+    this.api.wiki().subscribe((wiki) => {
+      const conCapsulas = (capsulas: Capsula[]) => this.fuentesBusqueda.set({ wiki, capsulas });
+      if (this.rol() === 'cuidador') this.api.capsulas().subscribe({ next: conCapsulas, error: () => conCapsulas([]) });
+      else conCapsulas([]);
+    });
+  }
+
+  ir(r: Resultado) {
+    this.busqueda.set('');
+    this.router.navigate([r.ruta], { queryParams: r.params });
+  }
+
+  rutaAviso(a: { tipo: string; refId: string }) {
+    return a.tipo === 'caso' ? { ruta: '/practicar', params: { caso: a.refId } } : { ruta: '/retos', params: { capsula: a.refId } };
+  }
+
+  /** Cambia de experiencia de rol (usuarios demo). */
+  cambiarRol(d: UsuarioDemo) {
+    if (d.rol === this.rol()) return;
+    this.store.limpiar();
+    this.auth.usuario.set(null);
+    this.auth.entrar(d.header);
+    this.api.yo().subscribe({
+      next: (u) => {
+        this.auth.usuario.set(u);
+        this.router.navigateByUrl(rutaInicio(u.rol));
+      },
+      error: () => this.salir(),
+    });
+  }
+
+  salir() {
+    this.store.limpiar();
+    this.auth.salir();
+    this.router.navigate(['/entrar']);
+  }
+
+  private normalizar(t: string) {
+    return t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+  }
+}

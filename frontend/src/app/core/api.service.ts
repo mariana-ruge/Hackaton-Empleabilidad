@@ -1,121 +1,109 @@
-import { Injectable, signal } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import {
+  Capsula,
+  CatalogoRetos,
+  PreguntaDiagnostico,
+  ResultadoReto,
+  ResumenCuida,
+  ResumenDistrital,
+  ResumenEntidad,
+  RetoHoy,
+  Seguimiento,
+  ServidorGestion,
+  CasoAdmin,
+  Consejo,
+  Pendientes,
+  PracticaIniciada,
+  RespuestaAsistente,
+  ResultadoPractica,
+  Tablero,
+  Trayectoria,
+  TurnoRespondido,
+  UsuarioDemo,
+  WikiDoc,
+  Yo,
+  CursoDetalle,
+  CursoResumen,
+  ResultadoCurso,
+} from './models';
 
-export type DemoUserId = 'demo-servidor' | 'demo-lider' | 'demo-direccion';
-
+/** Cliente del API. El proxy (proxy.conf.json / nginx) envía /api al backend. */
 @Injectable({ providedIn: 'root' })
 export class ApiService {
-  private readonly baseUrl = '/api';
-  readonly usuarioActivo = signal<DemoUserId>('demo-servidor');
+  private readonly http = inject(HttpClient);
+  private readonly base = '/api';
 
-  constructor(private readonly http: HttpClient) {}
+  usuariosDemo() { return this.http.get<UsuarioDemo[]>(`${this.base}/usuarios-demo`); }
+  yo() { return this.http.get<Yo>(`${this.base}/yo`); }
+  consentir() { return this.http.post<{ consentimiento: boolean }>(`${this.base}/yo/consentimiento`, {}); }
 
-  private headers(): HttpHeaders {
-    return new HttpHeaders({ 'x-demo-user': this.usuarioActivo() });
+  iniciarPractica(casoId?: string) { return this.http.post<PracticaIniciada>(`${this.base}/practicas`, casoId ? { casoId } : {}); }
+  enviarMensaje(id: string, texto: string) { return this.http.post<TurnoRespondido>(`${this.base}/practicas/${id}/mensajes`, { texto }); }
+  cerrarPractica(id: string) { return this.http.post<ResultadoPractica>(`${this.base}/practicas/${id}/cerrar`, {}); }
+  pulso(valor: number, momento: 'antes' | 'despues') { return this.http.post(`${this.base}/pulsos`, { valor, momento }); }
+
+  trayectoria(id: number) { return this.http.get<Trayectoria>(`${this.base}/cuidadores/${id}/trayectoria`); }
+  pendientes(id: number) { return this.http.get<Pendientes>(`${this.base}/cuidadores/${id}/pendientes`); }
+  responderRecordacion(pregunta_id: string, respuesta: string) {
+    return this.http.post<{ correcta: boolean; opcionCorrecta: string; fuente: string }>(`${this.base}/recordacion/responder`, { pregunta_id, respuesta });
   }
 
-  cambiarUsuarioDemo(id: DemoUserId): void {
-    this.usuarioActivo.set(id);
+  wiki() { return this.http.get<WikiDoc[]>(`${this.base}/wiki`); }
+  preguntar(pregunta: string) { return this.http.post<RespuestaAsistente>(`${this.base}/wiki/preguntar`, { pregunta }); }
+  consejo(caso: string) { return this.http.post<Consejo>(`${this.base}/wiki/consejo`, { caso }); }
+
+  tablero(periodo?: string, entidad?: number) {
+    const params: Record<string, string> = {};
+    if (periodo) params['periodo'] = periodo;
+    if (entidad) params['entidad'] = String(entidad);
+    return this.http.get<Tablero>(`${this.base}/tablero`, { params });
   }
 
-  obtenerPerfil(): Observable<any> {
-    return this.http.get(`${this.baseUrl}/yo`, { headers: this.headers() });
+  casos() { return this.http.get<CasoAdmin[]>(`${this.base}/casos`); }
+  probarCaso(id: string) { return this.http.post<{ aprueba: boolean; motivo: string; buena: { total: number }; mala: { total: number } }>(`${this.base}/casos/${id}/probar`, {}); }
+  importarCsv(tipo: 'asistencia' | 'pruebas', archivo: File) {
+    const datos = new FormData();
+    datos.append('archivo', archivo);
+    return this.http.post<{ filas: number; insertadas: number; certificadosNuevos: number; errores: Array<{ fila: number; mensaje: string }> }>(
+      `${this.base}/import/csv`, datos, { params: { tipo } });
   }
 
-  obtenerPendientes(cuidadorId: string): Observable<any> {
-    return this.http.get(`${this.baseUrl}/cuidadores/${cuidadorId}/pendientes`, {
-      headers: this.headers(),
-    });
+  // ---------- CUIDA · servidor ----------
+  resumen() { return this.http.get<ResumenCuida>(`${this.base}/cuida/resumen`); }
+  resumenServidor(id: number) { return this.http.get<ResumenCuida>(`${this.base}/cuida/servidores/${id}/resumen`); }
+  diagnostico() { return this.http.get<PreguntaDiagnostico[]>(`${this.base}/cuida/diagnostico`); }
+  responderDiagnostico(respuestas: Record<string, number>) {
+    return this.http.post<{ capacidades: Record<string, number>; global: number; nivel: string }>(`${this.base}/cuida/diagnostico`, { respuestas });
+  }
+  retoHoy() { return this.http.get<RetoHoy>(`${this.base}/cuida/retos/hoy`); }
+  responderReto(retoId: string, opcion: number) { return this.http.post<ResultadoReto>(`${this.base}/cuida/retos/responder`, { retoId, opcion }); }
+  capsulas() { return this.http.get<Capsula[]>(`${this.base}/cuida/capsulas`); }
+  completarCapsula(id: string) { return this.http.post<{ id: string; completada: boolean }>(`${this.base}/cuida/capsulas/${id}/completar`, {}); }
+
+  cursos() { return this.http.get<CursoResumen[]>(`${this.base}/cuida/cursos`); }
+  curso(id: string) { return this.http.get<CursoDetalle>(`${this.base}/cuida/cursos/${id}`); }
+  responderCurso(id: string, respuestas: Array<number | null>) {
+    return this.http.post<ResultadoCurso>(`${this.base}/cuida/cursos/${id}/responder`, { respuestas });
   }
 
-  obtenerTrayectoria(cuidadorId: string): Observable<any> {
-    return this.http.get(`${this.baseUrl}/cuidadores/${cuidadorId}/trayectoria`, {
-      headers: this.headers(),
-    });
+  // ---------- CUIDA · gestión ----------
+  gestionEntidad(entidad?: number | null, canal?: string | null) {
+    const params: Record<string, string> = {};
+    if (entidad) params['entidad'] = String(entidad);
+    if (canal) params['canal'] = canal;
+    return this.http.get<ResumenEntidad>(`${this.base}/gestion/entidad`, { params });
   }
-
-  listarCasos(): Observable<any[]> {
-    return this.http.get<any[]>(`${this.baseUrl}/casos`, { headers: this.headers() });
+  servidores(entidad?: number | null) {
+    return this.http.get<ServidorGestion[]>(`${this.base}/gestion/servidores`, { params: entidad ? { entidad: String(entidad) } : {} });
   }
-
-  configurarCiudadano(payload: {
-    poblacion: string;
-    situacion: string;
-    canal: 'presencial' | 'telefonico' | 'chat';
-    emocionInicial: number;
-    cicloVital: '18-28' | '29-59' | '60+';
-  }): Observable<any> {
-    return this.http.post(`${this.baseUrl}/casos/configurar`, payload, { headers: this.headers() });
+  catalogo() { return this.http.get<CatalogoRetos>(`${this.base}/gestion/catalogo`); }
+  asignar(cuidadorIds: number[], tipo: 'caso' | 'capsula', refId: string) {
+    return this.http.post<{ asignadas: number; omitidas: number; titulo: string }>(`${this.base}/gestion/asignaciones`, { cuidadorIds, tipo, refId });
   }
-
-  reentrenarIA(payload: {
-    texto: string;
-    perfil: 'referente' | 'ansioso' | 'inseguro';
-  }): Observable<any> {
-    return this.http.post(`${this.baseUrl}/ia/reentrenar`, payload, { headers: this.headers() });
+  seguimiento(entidad?: number | null) {
+    return this.http.get<Seguimiento>(`${this.base}/gestion/asignaciones`, { params: entidad ? { entidad: String(entidad) } : {} });
   }
-
-  iniciarPractica(casoId?: string): Observable<any> {
-    return this.http.post(
-      `${this.baseUrl}/practicas`,
-      casoId ? { casoId } : {},
-      { headers: this.headers() },
-    );
-  }
-
-  enviarMensaje(sesionId: string, mensaje: string, metricasVoz?: any): Observable<any> {
-    return this.http.post(
-      `${this.baseUrl}/practicas/${sesionId}/mensajes`,
-      metricasVoz ? { mensaje, metricasVoz } : { mensaje },
-      { headers: this.headers() },
-    );
-  }
-
-  cerrarPractica(sesionId: string): Observable<any> {
-    return this.http.post(
-      `${this.baseUrl}/practicas/${sesionId}/cerrar`,
-      {},
-      { headers: this.headers() },
-    );
-  }
-
-  responderRecordacion(cuidadorId: string, recordacionId: string, respuesta: string): Observable<any> {
-    return this.http.post(
-      `${this.baseUrl}/recordacion/responder`,
-      {
-        cuidador_id: cuidadorId,
-        recordacion_id: recordacionId,
-        respuesta_seleccionada: respuesta,
-      },
-      { headers: this.headers() },
-    );
-  }
-
-  registrarRetroalimentacionSesion(payload: {
-    cuidador_id: string;
-    valor: number;
-    momento: 'antes' | 'despues';
-    fortalezas: string[];
-    debilidades: string[];
-    comentario?: string;
-  }): Observable<any> {
-    return this.http.post(`${this.baseUrl}/pulsos`, payload, { headers: this.headers() });
-  }
-
-  preguntarWiki(pregunta: string): Observable<any> {
-    return this.http.post(
-      `${this.baseUrl}/wiki/preguntar`,
-      { pregunta },
-      { headers: this.headers() },
-    );
-  }
-
-  listarWiki(): Observable<any> {
-    return this.http.get(`${this.baseUrl}/wiki`, { headers: this.headers() });
-  }
-
-  obtenerTablero(): Observable<any> {
-    return this.http.get(`${this.baseUrl}/tablero`, { headers: this.headers() });
-  }
+  distrital() { return this.http.get<ResumenDistrital>(`${this.base}/gestion/distrital`); }
+  reporteCsv() { return this.http.get(`${this.base}/gestion/reporte.csv`, { responseType: 'blob' }); }
 }

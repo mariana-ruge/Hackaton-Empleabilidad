@@ -1,0 +1,171 @@
+@if (auth.usuario(); as u) {
+  @if (!u.consentimiento) {
+    <section class="tarjeta cabecera-pagina consentimiento">
+      <div>
+        <p class="saludo"><span class="punto"></span> Hola {{ u.alias }} · {{ u.entidad }}</p>
+        <h1>Antes de empezar</h1>
+        <p>Tus conversaciones de práctica se borran al terminar: solo guardamos tus puntajes.</p>
+        <p>Con ellos ves tu ruta, tus logros y tu progreso. Tu líder de entidad verá tu avance, tus capacidades y tus retos asignados (nunca tus conversaciones). La Dirección de Calidad ve datos agregados de grupos de 5 o más personas.</p>
+      </div>
+      <button class="rojo" (click)="consentir()">Acepto el tratamiento de mis datos</button>
+    </section>
+  } @else {
+    <div class="encabezado">
+      <div>
+        <p class="saludo"><span class="punto"></span> Hola {{ u.alias }} · {{ u.entidad }}</p>
+        <h1>{{ (store.resumen()?.ruta?.avance ?? 0) >= 100 ? '¡Completaste tu ruta!' : 'Tienes metas por completar' }}</h1>
+      </div>
+      @if (store.resumen(); as r) {
+        <a class="boton rojo" [routerLink]="etapaActual()?.accion?.ruta ?? '/ruta'">
+          <pc-icono nombre="play" [tam]="16" /> Continuar mi aprendizaje ({{ r.ruta.avance }}%)
+        </a>
+      }
+    </div>
+
+    @if (store.resumen(); as r) {
+      <div class="metas">
+        <!-- Etapa en curso -->
+        <article class="tarjeta meta">
+          <div class="banda rosa">
+            <div class="fila entre">
+              <span class="chip blanco rojo-txt">Etapa {{ etapaActual()?.numero ?? 5 }} · {{ etapaActual() ? 'En curso' : 'Completada' }}</span>
+              <pc-icono nombre="chat" [tam]="22" />
+            </div>
+            <p>{{ etapaActual()?.nombre === 'Práctica' ? 'Simulador IA · Escenarios ciudadanos' : 'Ruta de aprendizaje' }}</p>
+          </div>
+          <h2>{{ etapaActual() ? etapaActual()!.numero + '. ' + etapaActual()!.nombre : 'Ruta completada' }}</h2>
+          <p class="pequeno suave">{{ etapaActual()?.objetivo ?? 'Sigue practicando para mantener lo aprendido.' }}</p>
+          <div class="barra rojo"><span [style.width.%]="etapaActual()?.avance ?? 100"></span></div>
+          <div class="fila entre pie-meta"><span>{{ etapaActual()?.avance ?? 100 }}% de la etapa</span><span>{{ etapaActual()?.minutos ?? 0 }} min</span></div>
+        </article>
+
+        <!-- Reto del día -->
+        <a class="tarjeta meta enlace" routerLink="/retos">
+          <div class="banda amarilla">
+            <div class="fila entre">
+              <span class="chip blanco amarillo-txt">Reto del día</span>
+              <pc-icono nombre="rayo" [tam]="22" />
+            </div>
+            <p>Microaprendizaje · {{ reto()?.minutos ?? 3 }} min</p>
+          </div>
+          <h2>{{ reto()?.categoria ?? 'Reto del día' }}</h2>
+          <p class="pequeno suave">{{ r.retoHoyRespondido ? 'Ya respondiste el reto de hoy.' : 'Una pregunta corta para practicar hoy.' }}</p>
+          <div class="barra"><span [style.width.%]="r.retoHoyRespondido ? 100 : 40"></span></div>
+          <div class="fila entre pie-meta"><span>{{ r.logros.retosCompletados }} retos realizados</span><span>{{ r.retoHoyRespondido ? 'Completado' : (reto()?.minutos ?? 3) + ' min restantes' }}</span></div>
+        </a>
+
+        <!-- Nivel y certificación -->
+        <a class="tarjeta meta enlace" routerLink="/perfil">
+          <div class="banda verde">
+            <div class="fila entre">
+              <span class="chip blanco verde-txt">Nivel {{ r.capacidades.nivel ?? 'por definir' }}</span>
+              <pc-icono nombre="sello" [tam]="22" />
+            </div>
+            <p>{{ desarrolladas() }} habilidades fortalecidas</p>
+          </div>
+          <h2>Certificación Cuidador de la Confianza {{ anio }}</h2>
+          <p class="pequeno suave">Asiste a 3 sesiones del programa en el año.</p>
+          <div class="barra verde"><span [style.width.%]="r.progreso.certificadoAnio ? 100 : (r.progreso.sesionesAnio / 3) * 100"></span></div>
+          <div class="fila entre pie-meta"><span>{{ r.progreso.certificadoAnio ? 3 : r.progreso.sesionesAnio }} de 3 sesiones</span><span>{{ r.progreso.certificadoAnio ? 'Completado' : 'En curso' }}</span></div>
+        </a>
+      </div>
+
+      <div class="separador">
+        <button class="secundario" (click)="agenda.set(!agenda())" [attr.aria-expanded]="agenda()">
+          Ver habilidades por fortalecer y agenda <pc-icono nombre="abajo" [tam]="16" />
+        </button>
+      </div>
+      @if (agenda()) {
+        <section class="tarjeta rejilla-2 agenda">
+          <div>
+            <h2>Tus capacidades hoy</h2>
+            @for (d of dimensiones; track d) {
+              <div class="dim">
+                <div class="fila entre"><span>{{ nombreDimension[d] }}</span><strong>{{ r.capacidades.actual?.[d] ?? '—' }}%</strong></div>
+                <div [class]="'barra ' + colorDimension[d]"><span [style.width.%]="r.capacidades.actual?.[d] ?? 0"></span></div>
+              </div>
+            }
+            <p class="mini suave">{{ r.capacidades.explicacion }}</p>
+          </div>
+          <div>
+            <h2>Tu agenda</h2>
+            <p>{{ r.ruta.recomendacion }}</p>
+            @for (a of r.asignaciones; track a.id) {
+              <p class="pequeno"><span class="chip rojo">Asignado</span> {{ a.titulo }}</p>
+            }
+            <a class="boton secundario" routerLink="/ruta">Ver mi ruta completa</a>
+          </div>
+        </section>
+      }
+
+      <h2 class="titulo-seccion">Recomendado para ti</h2>
+      <div class="rejilla-2">
+        @for (a of r.asignaciones.slice(0, 1); track a.id) {
+          <a class="tarjeta recomendado" [routerLink]="a.tipo === 'caso' ? '/practicar' : '/retos'" [queryParams]="a.tipo === 'caso' ? { caso: a.refId } : { capsula: a.refId }">
+            <span class="icono-caja azul"><pc-icono nombre="portapapeles" [tam]="26" /></span>
+            <div>
+              <p class="mini azul-txt negrita">Asignado por tu líder · {{ a.tipo === 'caso' ? 'Simulador IA' : 'Cápsula' }}</p>
+              <h3>{{ a.titulo }}</h3>
+              <p class="pequeno suave">Reto pendiente</p>
+            </div>
+            <pc-icono nombre="derecha" />
+          </a>
+        }
+        @if (pendientes()?.casoDelDia; as c) {
+          <a class="tarjeta recomendado" routerLink="/practicar" [queryParams]="{ caso: c.caso.id }">
+            <span class="icono-caja azul"><pc-icono nombre="chat" [tam]="26" /></span>
+            <div>
+              <p class="mini azul-txt negrita">Simulador IA · Recomendado</p>
+              <h3>{{ c.caso.titulo }}</h3>
+              <p class="pequeno suave">3 min · {{ c.razon }}</p>
+            </div>
+            <pc-icono nombre="derecha" />
+          </a>
+        }
+        @if (capsulaSugerida(); as c) {
+          <a class="tarjeta recomendado" routerLink="/retos" [queryParams]="{ capsula: c.id }">
+            <span class="icono-caja rosa"><pc-icono nombre="libro" [tam]="26" /></span>
+            <div>
+              <p class="mini rojo-txt negrita">{{ c.tipo }} · {{ nombreDimension[c.dimension] }}</p>
+              <h3>{{ c.titulo }}</h3>
+              <p class="pequeno suave">{{ c.minutos }} min · Etapa de Aprendizaje</p>
+            </div>
+            <pc-icono nombre="derecha" />
+          </a>
+        }
+        @if (pendientes()?.recordacion) {
+          <a class="tarjeta recomendado" routerLink="/recordacion">
+            <span class="icono-caja amarilla"><pc-icono nombre="reloj" [tam]="26" /></span>
+            <div>
+              <p class="mini amarillo-txt negrita">Repaso de 90 días</p>
+              <h3>¿Recuerdas lo que viste en el programa?</h3>
+              <p class="pequeno suave">1 pregunta · 1 min</p>
+            </div>
+            <pc-icono nombre="derecha" />
+          </a>
+        }
+      </div>
+
+      <section class="tarjeta pulso">
+        <div>
+          <h2>¿Cómo te sientes hoy atendiendo?</h2>
+          <p class="pequeno suave">Pulso de experiencia (1 = muy mal, 5 = muy bien). Es anónimo en los reportes.</p>
+        </div>
+        @if (pulsoOk()) {
+          <p class="exito" role="status">¡Gracias por contarnos!</p>
+        } @else {
+          <div class="fila" role="group" aria-label="Pulso de 1 a 5">
+            @for (v of [1, 2, 3, 4, 5]; track v) {
+              <button class="secundario redondo" (click)="pulso(v)" [attr.aria-label]="'Pulso ' + v">{{ v }}</button>
+            }
+          </div>
+        }
+      </section>
+    } @else if (store.error()) {
+      <p class="error" role="alert">{{ store.error() }}</p>
+    } @else {
+      <p class="suave">Cargando tu progreso…</p>
+    }
+  }
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+}

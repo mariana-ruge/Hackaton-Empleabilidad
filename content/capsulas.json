@@ -1,0 +1,87 @@
+[
+  {
+    "id": "cap-3-segundos",
+    "tipo": "Cápsula",
+    "titulo": "Regla de los 3 segundos en el saludo",
+    "minutos": 4,
+    "dimension": "socioemocionales",
+    "puntos": [
+      "En los primeros 3 segundos el ciudadano decide si confía en ti.",
+      "Mira a la persona, sonríe y saluda antes de que hable.",
+      "Di tu nombre y pregunta: \"¿En qué le puedo ayudar?\".",
+      "Escucha sin interrumpir hasta entender la necesidad real."
+    ],
+    "fuente": "Manual de Servicio a la Ciudadanía V3, Cap. I"
+  },
+  {
+    "id": "cap-terminos-pqrs",
+    "tipo": "Pregunta rápida",
+    "titulo": "Términos de respuesta a PQRS",
+    "minutos": 2,
+    "dimension": "tecnicas",
+    "puntos": [
+      "Al radicar, entrega siempre el número de radicado.",
+      "Explica el plazo de respuesta que aplica al tipo de solicitud, según la ficha oficial de tu entidad.",
+      "Indica por qué canal recibirá la respuesta.",
+      "Si no conoces el plazo exacto, consúltalo en el wiki antes de responder."
+    ],
+    "fuente": "Wiki aprobado · Gestión de PQRS"
+  },
+  {
+    "id": "cap-lenguaje-claro",
+    "tipo": "Lectura corta",
+    "titulo": "Lenguaje claro en oficios de respuesta",
+    "minutos": 5,
+    "dimension": "tecnicas",
+    "puntos": [
+      "Frases de máximo 15 palabras.",
+      "La respuesta directa va primero; después, los pasos.",
+      "Cambia la jerga: \"radicado\" → \"número de su solicitud\".",
+      "Cierra con un resumen de máximo tres pasos."
+    ],
+    "fuente": "Guía de Lenguaje Claro"
+  },
+  {
+    "id": "cap-derivacion",
+    "tipo": "Caso práctico",
+    "titulo": "Derivación efectiva entre ventanillas",
+    "minutos": 6,
+    "dimension": "estrategicas",
+    "puntos": [
+      "Antes de remitir, confirma que de verdad no puedes resolverlo.",
+      "Explica a dónde va, por qué y qué debe llevar.",
+      "Si es posible, avisa a la otra ventanilla para que lo reciban.",
+      "Practica este caso en el Simulador IA."
+    ],
+    "fuente": "Protocolo ante documentos faltantes y remisión a otra entidad",
+    "casoId": "tel-remision-entidad-02"
+  },
+  {
+    "id": "cap-contencion",
+    "tipo": "Cápsula",
+    "titulo": "Nombrar la emoción antes de explicar",
+    "minutos": 4,
+    "dimension": "socioemocionales",
+    "puntos": [
+      "Una persona alterada no escucha explicaciones.",
+      "Primero nombra lo que ves: \"Entiendo que esto le molesta\".",
+      "Evita \"cálmese\": suele subir la tensión.",
+      "Cuando baje el tono, pasa al siguiente paso concreto."
+    ],
+    "fuente": "Taller de contención emocional"
+  },
+  {
+    "id": "cap-serenidad",
+    "tipo": "Cápsula",
+    "titulo": "Serenidad ante cambios de ánimo",
+    "minutos": 4,
+    "dimension": "estrategicas",
+    "puntos": [
+      "Si el ciudadano cambia de tono, haz una pausa breve.",
+      "Valida de nuevo y vuelve al paso concreto.",
+      "Si aparece un dato nuevo, agradécelo y ajusta.",
+      "Si hay riesgo, pide apoyo de inmediato."
+    ],
+    "fuente": "Rúbrica oficial · eje Reaccionar"
+  }
+]
