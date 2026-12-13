@@ -7,7 +7,7 @@ export class WikiController {
   private readonly logger = new Logger(WikiController.name);
 
   constructor(
-    private readonly store: DatosSinteticosStore,
+    @Inject(DatosSinteticosStore) private readonly store: DatosSinteticosStore,
     @Inject(TOKENS.PII_FILTER) private readonly piiFilter: PiiFilterPort,
     @Inject(TOKENS.PROVEEDOR_IA) private readonly proveedorIA: ProveedorIAPort,
     @Inject(TOKENS.PROVEEDOR_RESPALDO) private readonly respaldo: ProveedorIAPort,

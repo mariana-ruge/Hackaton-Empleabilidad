@@ -1,10 +1,10 @@
-import { Controller, ForbiddenException, Get, Headers, Query } from '@nestjs/common';
+import { Controller, ForbiddenException, Get, Headers, Inject, Query } from '@nestjs/common';
 import { Eje } from '../shared/domain/types';
 import { DatosSinteticosStore } from '../shared/infrastructure/datos-sinteticos.store';
 
 @Controller('tablero')
 export class TableroController {
-  constructor(private readonly store: DatosSinteticosStore) {}
+  constructor(@Inject(DatosSinteticosStore) private readonly store: DatosSinteticosStore) {}
 
   @Get()
   obtenerTablero(@Headers('x-demo-user') demoUser?: string, @Query('entidad') entidad?: string) {
@@ -72,6 +72,13 @@ export class TableroController {
         ).toFixed(1),
       );
 
+      const modulosOficiales: Record<Eje, string> = {
+        hacer: 'Protocolos del Servicio a la Ciudadanía (Virtual Sincrónica)',
+        contener: 'Explorando mis Emociones en el Servicio (Taller vivencial / Presencial selectiva)',
+        solucionar: 'Rutas de Servicio a la Ciudadanía y Expertos del Servicio (Mixta)',
+        reaccionar: 'Conoce y conecta con la ciudadanía (Virtual Sincrónica activa)',
+      };
+
       return {
         entidadId: ent.id,
         nombre: ent.nombre,
@@ -93,7 +100,7 @@ export class TableroController {
           notaMetodologica:
             'Correlación descriptiva con la encuesta oficial del Modelo 2.0 (sin afirmar causalidad directa).',
         },
-        recomendacionProximaSesion: `Priorizar taller práctico en el eje "${ejeMasDebil}" (promedio ${promediosEje[ejeMasDebil]}/4) con casos reales de ${ent.nombre}.`,
+        recomendacionProximaSesion: `Priorizar taller "${modulosOficiales[ejeMasDebil]}" para fortalecer el eje "${ejeMasDebil}" (promedio ${promediosEje[ejeMasDebil]}/4) en ${ent.nombre}.`,
       };
     });
 

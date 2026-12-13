@@ -1,10 +1,10 @@
-import { BadRequestException, Body, Controller, NotFoundException, Post } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Inject, NotFoundException, Post } from '@nestjs/common';
 import { PulsoInputSchema, RecordacionInputSchema } from '../shared/domain/types';
 import { DatosSinteticosStore } from '../shared/infrastructure/datos-sinteticos.store';
 
 @Controller()
 export class RecordacionController {
-  constructor(private readonly store: DatosSinteticosStore) {}
+  constructor(@Inject(DatosSinteticosStore) private readonly store: DatosSinteticosStore) {}
 
   @Post('pulsos')
   registrarPulso(@Body() body: unknown) {
@@ -24,10 +24,20 @@ export class RecordacionController {
       cuidadorId: registro.cuidadorId,
       tipo: 'pulso',
       fecha: registro.fecha,
-      titulo: `Pulso de experiencia (${registro.momento}): ${registro.valor}/5`,
-      datos: { valor: registro.valor, momento: registro.momento },
+      titulo: `Autoevaluación de sesión (${registro.valor}/5)${parsed.data.fortalezas?.length ? ' · Fortalezas: ' + parsed.data.fortalezas.join(', ') : ''}`,
+      datos: {
+        valor: registro.valor,
+        momento: registro.momento,
+        fortalezas: parsed.data.fortalezas ?? [],
+        debilidades: parsed.data.debilidades ?? [],
+        comentario: parsed.data.comentario ?? '',
+      },
     });
-    return registro;
+    return {
+      ...registro,
+      fortalezas: parsed.data.fortalezas ?? [],
+      debilidades: parsed.data.debilidades ?? [],
+    };
   }
 
   @Post('recordacion/responder')

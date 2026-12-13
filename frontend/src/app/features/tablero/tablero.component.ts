@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, effect, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ApiService } from '../../core/api.service';
 
@@ -9,8 +9,8 @@ import { ApiService } from '../../core/api.service';
   template: `
     <section>
       <div class="card" *ngIf="error()">
-        <p style="color:var(--color-danger);">{{ error() }}</p>
-        <p style="font-size:0.85rem;">Cambia el usuario demo arriba a "Dirección" o "Líder" para ver el tablero.</p>
+        <p style="color:var(--color-danger); font-weight:600;">{{ error() }}</p>
+        <p style="font-size:0.85rem;">Cambia el rol demo arriba a "Líder (Movilidad)" o "Dirección de Calidad" para ver los indicadores.</p>
       </div>
       <div *ngIf="tablero() as t">
         <div class="card" *ngFor="let ent of t.entidades">
@@ -28,7 +28,7 @@ import { ApiService } from '../../core/api.service';
               <strong>Satisfacción simulada:</strong> {{ ent.seguimientoCalidad.satisfaccionSimuladaCiudadanoPct }}%
               (Ref. encuesta oficial: {{ ent.seguimientoCalidad.referenciaSatisfaccionCiudadanaOficialPct }}%)
             </p>
-            <p style="background:#FEF3C7; padding:0.5rem; border-radius:8px;">
+            <p style="background:#FEF3C7; padding:0.6rem; border-radius:8px;">
               <strong>Recomendación siguiente sesión:</strong> {{ ent.recomendacionProximaSesion }}
             </p>
           </ng-container>
@@ -37,14 +37,18 @@ import { ApiService } from '../../core/api.service';
     </section>
   `,
 })
-export class TableroComponent implements OnInit {
+export class TableroComponent {
   tablero = signal<any>(null);
   error = signal<string>('');
-  constructor(private readonly api: ApiService) {}
-  ngOnInit(): void {
-    this.api.obtenerTablero().subscribe({
-      next: (t) => this.tablero.set(t),
-      error: (err) => this.error.set(err?.error?.message ?? 'Sin permisos para ver el tablero.'),
+  constructor(private readonly api: ApiService) {
+    effect(() => {
+      this.api.usuarioActivo(); // suscripción reactiva al cambio de rol
+      this.error.set('');
+      this.tablero.set(null);
+      this.api.obtenerTablero().subscribe({
+        next: (t) => this.tablero.set(t),
+        error: (err) => this.error.set(err?.error?.message ?? 'Sin permisos para ver el tablero.'),
+      });
     });
   }
 }

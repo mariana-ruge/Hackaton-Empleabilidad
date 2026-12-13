@@ -1,10 +1,10 @@
-import { Controller, Get, NotFoundException, Param } from '@nestjs/common';
+import { Controller, Get, Inject, NotFoundException, Param } from '@nestjs/common';
 import { seleccionarCasoDelDia } from '../practica/domain/selector-caso.service';
 import { DatosSinteticosStore } from '../shared/infrastructure/datos-sinteticos.store';
 
 @Controller('cuidadores')
 export class TrayectoriaController {
-  constructor(private readonly store: DatosSinteticosStore) {}
+  constructor(@Inject(DatosSinteticosStore) private readonly store: DatosSinteticosStore) {}
 
   @Get(':id/trayectoria')
   obtenerTrayectoria(@Param('id') cuidadorId: string) {

@@ -1,17 +1,21 @@
-import { Inject, Injectable, Logger, NotFoundException } from '@nestjs/common';
+import { Inject, Injectable, Logger, NotFoundException, Optional } from '@nestjs/common';
 import { DatosSinteticosStore } from '../../shared/infrastructure/datos-sinteticos.store';
 import { analizarLenguajeClaro } from '../domain/lenguaje-claro.service';
 import { ProveedorIAPort, SesionRepositoryPort, TOKENS } from '../domain/ports';
+import { RedAdaptativaProfunda } from '../infrastructure/llm/red-adaptativa.mlp';
+import { ModeloHabilidadesAcompanamiento } from '../infrastructure/llm/habilidades-acompanamiento.mlp';
 
 @Injectable()
 export class CerrarPracticaUseCase {
   private readonly logger = new Logger(CerrarPracticaUseCase.name);
 
   constructor(
-    private readonly store: DatosSinteticosStore,
+    @Inject(DatosSinteticosStore) private readonly store: DatosSinteticosStore,
     @Inject(TOKENS.SESION_REPO) private readonly sesionRepo: SesionRepositoryPort,
     @Inject(TOKENS.PROVEEDOR_IA) private readonly proveedorIA: ProveedorIAPort,
     @Inject(TOKENS.PROVEEDOR_RESPALDO) private readonly respaldo: ProveedorIAPort,
+    @Optional() @Inject(TOKENS.RED_ADAPTATIVA) private readonly redAdaptativa?: RedAdaptativaProfunda,
+    @Optional() @Inject(TOKENS.MODELO_HABILIDADES) private readonly modeloHabilidades?: ModeloHabilidadesAcompanamiento,
   ) {}
 
   async ejecutar(sesionId: string) {
@@ -42,6 +46,33 @@ export class CerrarPracticaUseCase {
       );
     }
 
+    const turnosVoz = sesion.turnos
+      .filter((t) => t.rol === 'servidor' && t.tonoVoz)
+      .map((t) => t.tonoVoz!);
+
+    const resumenVoz =
+      turnosVoz.length > 0
+        ? {
+            turnosConVoz: turnosVoz.length,
+            puntajeProsodiaPromedio: Number(
+              (turnosVoz.reduce((s, v) => s + v.puntajeProsodia, 0) / turnosVoz.length).toFixed(1),
+            ),
+            tonoUltimoTurno: turnosVoz[turnosVoz.length - 1].etiqueta,
+            recomendacionVoz: turnosVoz[turnosVoz.length - 1].recomendacionVoz,
+          }
+        : null;
+
+    // Si predominó un tono tenso o elevado en voz, aplica tope en el eje Contener
+    if (turnosVoz.some((v) => v.tonoDetectado === 'tenso_elevado')) {
+      evaluacion = {
+        ...evaluacion,
+        puntajes: {
+          ...evaluacion.puntajes,
+          contener: Math.min(evaluacion.puntajes.contener, 2),
+        },
+      };
+    }
+
     const practicaGuardada = this.store.registrarResultadoPractica(
       sesion.cuidadorId,
       caso,
@@ -49,12 +80,26 @@ export class CerrarPracticaUseCase {
       evaluacion,
     );
 
+    // Aprendizaje en línea ligero (4 floats por servidor, sin guardar conversación)
+    const adaptadorActualizado = this.redAdaptativa?.actualizarAdaptadorPersonal(
+      sesion.cuidadorId,
+      evaluacion.puntajes,
+    );
+
+    const habilidadesDesarrolladas = this.modeloHabilidades?.evaluarConversacion(
+      mensajesServidor,
+      resumenVoz?.puntajeProsodiaPromedio,
+    ) ?? null;
+
     // Ley 1581: borrar la conversación inmediatamente al cerrar
     const borrada = this.sesionRepo.eliminar(sesionId);
 
     return {
       practicaId: practicaGuardada.id,
       conversacionBorrada: borrada,
+      adaptadorPersonalActualizado: Boolean(adaptadorActualizado),
+      resumenVoz,
+      habilidadesDesarrolladas,
       evaluacion,
     };
   }
