@@ -24,8 +24,8 @@
 
     @if (store.resumen(); as r) {
       <div class="metas">
-        <!-- Etapa en curso -->
-        <article class="tarjeta meta">
+        <!-- Etapa en curso: lleva a la acción de esa etapa -->
+        <a class="tarjeta meta enlace" [routerLink]="etapaActual()?.accion?.ruta ?? '/ruta'" [attr.aria-label]="(etapaActual()?.accion?.texto ?? 'Ver mi ruta')">
           <div class="banda rosa">
             <div class="fila entre">
               <span class="chip blanco rojo-txt">Etapa {{ etapaActual()?.numero ?? 5 }} · {{ etapaActual() ? 'En curso' : 'Completada' }}</span>
@@ -36,8 +36,8 @@
           <h2>{{ etapaActual() ? etapaActual()!.numero + '. ' + etapaActual()!.nombre : 'Ruta completada' }}</h2>
           <p class="pequeno suave">{{ etapaActual()?.objetivo ?? 'Sigue practicando para mantener lo aprendido.' }}</p>
           <div class="barra rojo"><span [style.width.%]="etapaActual()?.avance ?? 100"></span></div>
-          <div class="fila entre pie-meta"><span>{{ etapaActual()?.avance ?? 100 }}% de la etapa</span>@if (etapaActual()?.minutos != null) {<span>{{ etapaActual()!.minutos }} min</span>}</div>
-        </article>
+          <div class="fila entre pie-meta"><span>{{ etapaActual()?.avance ?? 100 }}% de la etapa</span><span class="negrita rojo-txt">{{ etapaActual()?.accion?.texto ?? 'Ver mi ruta' }} →</span></div>
+        </a>
 
         <!-- Reto del día -->
         <a class="tarjeta meta enlace" routerLink="/retos">
@@ -55,7 +55,7 @@
         </a>
 
         <!-- Nivel y certificación -->
-        <a class="tarjeta meta enlace" routerLink="/perfil">
+        <a class="tarjeta meta enlace" routerLink="/ruta">
           <div class="banda verde">
             <div class="fila entre">
               <span class="chip blanco verde-txt">Nivel {{ r.capacidades.nivel ?? 'por definir' }}</span>
