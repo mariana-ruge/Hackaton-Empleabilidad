@@ -49,7 +49,15 @@ export class ApiService {
     return this.http.post<{ correcta: boolean; opcionCorrecta: string; fuente: string }>(`${this.base}/recordacion/responder`, { pregunta_id, respuesta });
   }
 
-  wiki() { return this.http.get<WikiDoc[]>(`${this.base}/wiki`); }
+  wiki(incluirBorradores = false) {
+    return this.http.get<WikiDoc[]>(`${this.base}/wiki`, incluirBorradores ? { params: { todos: '1' } } : {});
+  }
+  crearWiki(doc: { id: string; titulo: string; contenido: string; fuente: string; etiquetas: string[] }) {
+    return this.http.post<{ id: string; estado: string }>(`${this.base}/wiki`, doc);
+  }
+  aprobarWiki(id: string) {
+    return this.http.post<{ id: string; estado: string }>(`${this.base}/wiki/${id}/aprobar`, {});
+  }
   preguntar(pregunta: string) { return this.http.post<RespuestaAsistente>(`${this.base}/wiki/preguntar`, { pregunta }); }
   consejo(caso: string) { return this.http.post<Consejo>(`${this.base}/wiki/consejo`, { caso }); }
 
