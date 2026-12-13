@@ -55,14 +55,15 @@
       <div class="buscador" role="search">
         <pc-icono nombre="buscar" [tam]="18" />
         <label class="solo-lector" for="buscar">Buscar</label>
-        <input id="buscar" type="search" autocomplete="off" [ngModel]="busqueda()" (ngModelChange)="busqueda.set($event)" (focus)="cargarBusqueda()"
+        <input id="buscar" type="search" autocomplete="off" [ngModel]="busqueda()" (ngModelChange)="busqueda.set($event)" (focus)="cargarBusqueda()" (keydown.enter)="preguntarIA()"
           [placeholder]="rol() === 'cuidador' ? 'Buscar protocolos, cápsulas, PQRS…' : 'Buscar protocolos…'" />
         @if (busqueda().trim().length >= 2) {
           <ul class="resultados" role="listbox" aria-label="Resultados">
+            <li><button role="option" class="opcion-ia" (click)="preguntarIA()"><span class="chip azul">IA</span> Preguntar a la IA: «{{ busqueda().trim() }}»</button></li>
             @for (r of resultados(); track r.titulo) {
               <li><button role="option" (click)="ir(r)"><span class="chip">{{ r.tipo }}</span> {{ r.titulo }}</button></li>
             } @empty {
-              <li class="sin">Sin resultados. Prueba el asistente en <a routerLink="/consultar">Consultar</a>.</li>
+              <li class="sin">No hay protocolos ni cápsulas con ese texto. Pulsa Enter para preguntarle a la IA.</li>
             }
           </ul>
         }

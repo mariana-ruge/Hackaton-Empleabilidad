@@ -27,25 +27,25 @@ const ASPECTO: Record<string, { icono: string; fondo: string; trazo: string; bar
           <p>Tu constancia y compromiso fortalecen la confianza ciudadana en cada atención.</p>
         </div>
         <div class="rejilla-4 resumen">
-          <button type="button" class="kpi kpi-enlace" (click)="irA('seccion-formacion')">
+          <a class="kpi kpi-enlace" href="#seccion-formacion" (click)="$event.preventDefault(); irA('seccion-formacion')">
             <p class="rotulo">Cursos aprobados</p>
             <p class="valor">{{ formacion() }} <span class="de">de {{ cursos().length }}</span></p>
             <div class="barra"><span [style.width.%]="cursos().length ? (formacion() / cursos().length) * 100 : 0"></span></div>
             <p class="siguiente">{{ proximoCurso() ? 'Sigue: ' + proximoCurso()!.nombre : 'Todos aprobados' }}</p>
-          </button>
-          <button type="button" class="kpi azul kpi-enlace" (click)="irA('seccion-practica')">
+          </a>
+          <a class="kpi azul kpi-enlace" href="#seccion-practica" (click)="$event.preventDefault(); irA('seccion-practica')">
             <p class="rotulo">Insignias ganadas</p>
             <p class="valor">{{ practicaObtenidas() }} <span class="de">de {{ practicaTotal() }}</span></p>
             <div class="barra"><span [style.width.%]="practicaTotal() ? (practicaObtenidas() / practicaTotal()) * 100 : 0"></span></div>
             <p class="siguiente">{{ masCercana() ? 'Más cerca: ' + masCercana()!.nombre + ' (' + masCercana()!.avance + '/' + masCercana()!.meta + ')' : 'Todos obtenidos' }}</p>
-          </button>
+          </a>
           <a class="kpi verde kpi-enlace" routerLink="/ruta">
             <p class="rotulo">Certificación {{ anio }}</p>
             @if (r.progreso.certificadoAnio) {
               <p class="valor">Obtenida</p>
               <p class="siguiente">Cuidador de la Confianza {{ anio }}</p>
             } @else {
-              <p class="valor">{{ sesiones(r.progreso.sesionesAnio) }} <span class="de">de 3 sesiones de formación</span></p>
+              <p class="valor">{{ sesiones(r.progreso.sesionesAnio) }} <span class="de">de 3 sesiones</span></p>
               <div class="barra"><span [style.width.%]="(sesiones(r.progreso.sesionesAnio) / 3) * 100"></span></div>
               <p class="siguiente">{{ 3 - sesiones(r.progreso.sesionesAnio) === 1 ? 'Te falta 1 sesión' : 'Te faltan ' + (3 - sesiones(r.progreso.sesionesAnio)) + ' sesiones' }} · Ver mi ruta</p>
             }
@@ -53,6 +53,7 @@ const ASPECTO: Record<string, { icono: string; fondo: string; trazo: string; bar
           <a class="kpi amarillo kpi-enlace" routerLink="/retos">
             <p class="rotulo">Racha de aprendizaje</p>
             <p class="valor">{{ r.logros.rachaSemanas }} <span class="de">{{ r.logros.rachaSemanas === 1 ? 'semana' : 'semanas' }}</span></p>
+            <div class="barra"><span [style.width.%]="r.retoHoyRespondido ? 100 : 0"></span></div>
             <p class="siguiente">{{ r.logros.retosCompletados }} retos respondidos · {{ r.retoHoyRespondido ? 'Reto de hoy hecho ✓' : 'Haz el reto de hoy' }}</p>
           </a>
         </div>
@@ -121,10 +122,17 @@ const ASPECTO: Record<string, { icono: string; fondo: string; trazo: string; bar
   `,
   styles: `
     .columna-cab { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
-    .resumen { margin-top: 1.25rem; }
+    /* Las 4 tarjetas miden siempre lo mismo: 4, 2 o 1 columnas según el ancho disponible (nunca 3 + 1) y filas de igual alto. */
+    :host { display: block; container-type: inline-size; }
+    .resumen { margin-top: 1.25rem; display: grid; gap: 1rem; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr; }
+    @container (max-width: 900px) { .resumen { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @container (max-width: 420px) { .resumen { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; } }
+    .resumen .kpi .rotulo { margin: 0 0 0.35rem; }
+    .resumen .kpi .valor { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .resumen .kpi .siguiente { margin-top: auto !important; padding-top: 0.6rem; }
     .resumen .kpi { box-shadow: none; padding: 1.25rem; }
     .resumen .valor { font-size: 2rem; }
-    .resumen .kpi { display: flex; flex-direction: column; text-align: left; margin: 0; font: inherit; cursor: pointer; text-decoration: none; transition: transform 0.15s, border-color 0.15s; min-height: 0; }
+    .resumen .kpi { display: flex; flex-direction: column; text-align: left; align-items: stretch; justify-content: flex-start; height: 100%; box-sizing: border-box; margin: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: none; transition: transform 0.15s, border-color 0.15s; min-height: 0; }
     .resumen .kpi:hover { transform: translateY(-2px); }
     .resumen .kpi:focus-visible { outline: 3px solid var(--color-azul); outline-offset: 2px; }
     .resumen .kpi .de { font-size: 1rem; font-weight: 500; opacity: 0.8; }

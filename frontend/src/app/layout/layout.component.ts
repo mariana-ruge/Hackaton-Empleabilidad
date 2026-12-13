@@ -1,3 +1,4 @@
+import { puntaje } from '../core/busqueda';
 import { Component, computed, effect, HostListener, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
@@ -97,14 +98,14 @@ export class LayoutComponent implements OnInit {
   readonly busqueda = signal('');
   readonly fuentesBusqueda = signal<{ wiki: WikiDoc[]; capsulas: Capsula[] } | null>(null);
   readonly resultados = computed<Resultado[]>(() => {
-    const q = this.normalizar(this.busqueda());
+    const q = this.busqueda();
     const f = this.fuentesBusqueda();
-    if (q.length < 2 || !f) return [];
-    const coincide = (t: string) => this.normalizar(t).includes(q);
+    if (q.trim().length < 2 || !f) return [];
+    // Por palabras clave: "qué hago si llega una persona en silla de ruedas" encuentra el protocolo de discapacidad.
     return [
-      ...f.capsulas.filter((c) => coincide(c.titulo + ' ' + c.puntos.join(' '))).map((c) => ({ titulo: c.titulo, tipo: c.tipo, ruta: '/retos', params: { capsula: c.id } })),
-      ...f.wiki.filter((d) => coincide(d.titulo + ' ' + d.etiquetas.join(' ') + ' ' + d.contenido)).map((d) => ({ titulo: d.titulo, tipo: 'Protocolo', ruta: '/consultar', params: { doc: d.id } })),
-    ].slice(0, 7);
+      ...f.capsulas.map((c) => ({ p: puntaje(q, c.titulo, c.puntos.join(' ')), r: { titulo: c.titulo, tipo: c.tipo, ruta: '/retos', params: { capsula: c.id } } })),
+      ...f.wiki.map((d) => ({ p: puntaje(q, d.titulo + ' ' + d.etiquetas.join(' '), d.contenido), r: { titulo: d.titulo, tipo: 'Protocolo', ruta: '/consultar', params: { doc: d.id } } })),
+    ].filter((x) => x.p > 0).sort((a, b) => b.p - a.p).slice(0, 6).map((x) => x.r);
   });
 
   /** Avisos del servidor: retos asignados por su líder que aún no cumple. */
@@ -149,6 +150,15 @@ export class LayoutComponent implements OnInit {
       if (this.rol() === 'cuidador') this.api.capsulas().subscribe({ next: conCapsulas, error: () => conCapsulas([]) });
       else conCapsulas([]);
     });
+  }
+
+  /** Enter en el buscador: la IA responde en Consultar protocolos con los documentos aprobados. */
+  preguntarIA() {
+    const q = this.busqueda().trim();
+    if (q.length < 3) return;
+    this.busqueda.set('');
+    (document.activeElement as HTMLElement | null)?.blur();
+    this.router.navigate(['/consultar'], { queryParams: { q } });
   }
 
   ir(r: Resultado) {

@@ -4,12 +4,13 @@ import { ApiService } from '../../core/api.service';
 import { AuthService, mensajeError } from '../../core/auth';
 import { CuidaStore } from '../../core/cuida.store';
 import { Capsula, COLOR_DIMENSION, DIMENSIONES, NOMBRE_DIMENSION, Pendientes, RetoHoy } from '../../core/models';
+import { ProgramaRealComponent } from '../../shared/ui/programa-real.component';
 import { IconoComponent } from '../../shared/ui/icono.component';
 
 /** 1. Inicio — Servidor Público (mockup). */
 @Component({
   selector: 'pc-inicio',
-  imports: [RouterLink, IconoComponent],
+  imports: [RouterLink, IconoComponent, ProgramaRealComponent],
   templateUrl: './inicio.component.html',
   styleUrl: './inicio.component.css',
 })
