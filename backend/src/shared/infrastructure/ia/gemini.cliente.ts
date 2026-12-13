@@ -27,7 +27,7 @@ export class GeminiCliente implements ClienteIA {
   constructor(
     readonly modelo: string,
     private readonly apiKey: string,
-    private readonly timeoutMs = 20000,
+    private readonly timeoutMs = process.env.VERCEL ? 9000 : 20000,
   ) {
     this.nombre = `gemini:${modelo}`;
   }

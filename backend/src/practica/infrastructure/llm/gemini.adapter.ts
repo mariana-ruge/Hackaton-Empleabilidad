@@ -52,14 +52,16 @@ export class GeminiAdapter implements ProveedorIAPort {
     schema: z.ZodType<T>,
     temperature: number,
   ): Promise<T> {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${this.model}:generateContent?key=${encodeURIComponent(this.apiKey)}`;
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(this.model)}:generateContent`;
+    const timeoutMs = process.env.VERCEL ? 9500 : 18000;
     let ultimoError: unknown;
 
     for (let intento = 0; intento < 2; intento++) {
       try {
         const res = await fetch(url, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': this.apiKey },
+          signal: AbortSignal.timeout(timeoutMs),
           body: JSON.stringify({
             systemInstruction: { parts: [{ text: systemPrompt }] },
             contents: [{ role: 'user', parts: [{ text: userPrompt }] }],

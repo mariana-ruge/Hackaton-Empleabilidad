@@ -47,7 +47,9 @@ async function bootstrap() {
         if (assetPath.startsWith(frontendDir) && fs.existsSync(assetPath)) {
           res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
           res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
-          fs.createReadStream(assetPath).pipe(res);
+          const stream = fs.createReadStream(assetPath);
+          stream.on('error', () => res.destroy());
+          stream.pipe(res);
           return;
         }
       }
@@ -55,14 +57,15 @@ async function bootstrap() {
     });
     expressApp.use(express.static(frontendDir, { index: false }));
     expressApp.use((req: Request & { esApi?: boolean }, res: Response, next: NextFunction) => {
-      if (
-        !req.esApi &&
-        req.method === 'GET' &&
-        !req.path.startsWith('/salud') &&
-        (req.headers.accept ?? '').includes('text/html')
-      ) {
-        res.sendFile(path.join(frontendDir, 'index.html'));
-        return;
+      if (!req.esApi && (req.method === 'GET' || req.method === 'HEAD')) {
+        if (/\.(?:png|jpe?g|webp|svg|ico|css|m?js|map|woff2?)$/i.test(req.path)) {
+          res.status(404).end();
+          return;
+        }
+        if (!req.path.startsWith('/salud') && (req.headers.accept ?? '').includes('text/html')) {
+          res.sendFile(path.join(frontendDir, 'index.html'));
+          return;
+        }
       }
       next();
     });

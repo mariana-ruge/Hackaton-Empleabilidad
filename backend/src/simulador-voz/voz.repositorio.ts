@@ -82,11 +82,30 @@ export class VozRepositorio implements OnApplicationBootstrap {
     await this.asegurar().catch((err) => this.log.error(`No se pudieron preparar los casos de voz: ${(err as Error).message}`));
   }
 
-  /** Crea la tabla y carga los casos de content/casos/casos.json sin pisar los que ya están en la base. */
+  /** Crea la tabla y carga los casos de content/casos/casos.json sin bloquear con DDL en cada cold start. */
   private asegurar() {
     this.listo ??= (async () => {
-      await this.pool.query(DDL);
       const casos: FichaCaso[] = JSON.parse(fs.readFileSync(resolverRutaContent('casos', 'casos.json'), 'utf8'));
+      try {
+        const estado = await this.pool.query<{ tabla: boolean; col: boolean }>(
+          `SELECT
+             to_regclass('public.caso_voz') IS NOT NULL AS tabla,
+             EXISTS (
+               SELECT 1 FROM information_schema.columns
+               WHERE table_schema = 'public' AND table_name = 'practica' AND column_name = 'detalle'
+             ) AS col`,
+        );
+        if (estado.rows[0]?.tabla && estado.rows[0]?.col) {
+          const conteo = await this.pool.query<{ n: number }>(`SELECT count(*)::int AS n FROM caso_voz`);
+          if ((conteo.rows[0]?.n ?? 0) >= casos.length) {
+            return;
+          }
+        }
+      } catch {
+        // Si aún no existen las tablas, continúa con el DDL e inserción inicial.
+      }
+
+      await this.pool.query(DDL);
       for (const [i, ficha] of casos.entries()) {
         await this.pool.query(
           `INSERT INTO caso_voz (id, ficha, estado, orden) VALUES ($1, $2, $3, $4) ON CONFLICT (id) DO NOTHING`,

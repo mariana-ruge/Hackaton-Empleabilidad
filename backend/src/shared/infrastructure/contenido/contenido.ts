@@ -267,27 +267,61 @@ export class Contenido {
 
   /**
    * Guarda el contenido de los archivos en contenido_item y luego lo lee de la base, que queda como
-   * fuente de lo que usa la app. Un ítem nuevo se inserta; uno existente solo se reemplaza si cambió
-   * en el archivo (hash_archivo), así los cambios hechos directamente en la base no se pierden al reiniciar.
+   * fuente de lo que usa la app. Si la huella global de archivos (_meta/manifest) no cambió, omite
+   * DDL y escrituras para evitar bloqueos y decenas de roundtrips en cada cold start de Vercel.
    */
-  async sincronizarConBase(pool: Pool) {
-    await pool.query(DDL_CONTENIDO);
-    const leer = (archivo: string) => JSON.parse(fs.readFileSync(path.join(this.dir, archivo), 'utf8')) as Array<{ id: string }>;
+  async sincronizarConBase(pool: Pool, huellaExtra = '') {
+    const leerTexto = (archivo: string) => fs.readFileSync(path.join(this.dir, archivo), 'utf8');
+    const hashGlobal = createHash('sha256');
+    hashGlobal.update(huellaExtra);
     for (const [tipo, t] of Object.entries(TIPOS)) {
-      const items = z.array(t.esquema).parse(leer(t.archivo)) as Array<{ id: string }>;
-      for (const [orden, item] of items.entries()) {
-        const json = JSON.stringify(item);
-        const hash = createHash('sha256').update(`${orden}|${json}`).digest('hex');
-        await pool.query(
-          `INSERT INTO contenido_item (tipo, id, orden, datos, hash_archivo) VALUES ($1, $2, $3, $4, $5)
-           ON CONFLICT (tipo, id) DO UPDATE SET orden = EXCLUDED.orden, datos = EXCLUDED.datos,
-             hash_archivo = EXCLUDED.hash_archivo, actualizado_el = now()
-           WHERE contenido_item.hash_archivo IS DISTINCT FROM EXCLUDED.hash_archivo`,
-          [tipo, item.id, orden, json, hash],
-        );
-      }
+      hashGlobal.update(`${tipo}:${leerTexto(t.archivo)}\n`);
     }
-    const { rows } = await pool.query('SELECT tipo, datos FROM contenido_item ORDER BY tipo, orden, id');
+    const firmaActual = hashGlobal.digest('hex');
+
+    let yaSincronizado = false;
+    try {
+      const check = await pool.query<{ existe: boolean }>(
+        `SELECT to_regclass('public.contenido_item') IS NOT NULL AS existe`,
+      );
+      if (check.rows[0]?.existe) {
+        const meta = await pool.query<{ hash_archivo: string | null }>(
+          `SELECT hash_archivo FROM contenido_item WHERE tipo = '_meta' AND id = 'manifest_v1'`,
+        );
+        yaSincronizado = meta.rows[0]?.hash_archivo === firmaActual;
+      }
+    } catch {
+      yaSincronizado = false;
+    }
+
+    if (!yaSincronizado) {
+      await pool.query(DDL_CONTENIDO);
+      const leer = (archivo: string) => JSON.parse(leerTexto(archivo)) as Array<{ id: string }>;
+      for (const [tipo, t] of Object.entries(TIPOS)) {
+        const items = z.array(t.esquema).parse(leer(t.archivo)) as Array<{ id: string }>;
+        for (const [orden, item] of items.entries()) {
+          const json = JSON.stringify(item);
+          const hash = createHash('sha256').update(`${orden}|${json}`).digest('hex');
+          await pool.query(
+            `INSERT INTO contenido_item (tipo, id, orden, datos, hash_archivo) VALUES ($1, $2, $3, $4, $5)
+             ON CONFLICT (tipo, id) DO UPDATE SET orden = EXCLUDED.orden, datos = EXCLUDED.datos,
+               hash_archivo = EXCLUDED.hash_archivo, actualizado_el = now()
+             WHERE contenido_item.hash_archivo IS DISTINCT FROM EXCLUDED.hash_archivo`,
+            [tipo, item.id, orden, json, hash],
+          );
+        }
+      }
+      await pool.query(
+        `INSERT INTO contenido_item (tipo, id, orden, datos, hash_archivo)
+         VALUES ('_meta', 'manifest_v1', 0, '{}'::jsonb, $1)
+         ON CONFLICT (tipo, id) DO UPDATE SET hash_archivo = EXCLUDED.hash_archivo, actualizado_el = now()`,
+        [firmaActual],
+      );
+    }
+
+    const { rows } = await pool.query(
+      `SELECT tipo, datos FROM contenido_item WHERE tipo <> '_meta' ORDER BY tipo, orden, id`,
+    );
     const de = <T>(tipo: TipoContenido) => z.array(TIPOS[tipo].esquema).parse(rows.filter((r) => r.tipo === tipo).map((r) => r.datos)) as T[];
     this.retos = de<Reto>('reto');
     this.capsulas = de<Capsula>('capsula');
@@ -297,7 +331,7 @@ export class Contenido {
     this.situacionesVoz = de<SituacionVoz>('situacion_voz');
     this.directorio = de<Institucion>('institucion');
     this.origen = 'base';
-    return rows.length;
+    return { total: rows.length, omitioEscrituras: yaSincronizado };
   }
 
   transcripcion(casoId: string): TranscripcionPrueba | null {
