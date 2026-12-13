@@ -14,6 +14,7 @@ const BLOQUEO = 734_201;
  *  2. Si no hay servidores, carga la semilla sintética (db/seed/seed.sql y db/init/03_cuida_semilla.sql).
  *  3. Si falta la población del programa, la carga (db/init/04_programa_real.sql: 57 entidades y
  *     5.773 servidores calibrados con el tablero de Power BI). También actualiza bases ya sembradas.
+ *  4. Siempre: usuarios del ingreso simulado (db/init/05_usuarios_demo.sql, columna cuidador.usuario_demo).
  * Corre en onModuleInit: termina antes de cualquier onApplicationBootstrap (p. ej., la sincronización de
  * contenido, que necesita las tablas).
  * Desactivar con PREPARAR_BASE=0 (por ejemplo, en una base de producción real).
@@ -43,6 +44,9 @@ export class PrepararBase implements OnModuleInit {
         ? (await c.query('SELECT count(*)::int AS n FROM programa_entidad')).rows[0].n > 0
         : false;
       if (!programa) await this.correr(c, 'init/04_programa_real.sql', 'Población del programa cargada (57 entidades, 5.773 servidores)');
+
+      // Ajustes idempotentes que se aplican en cada arranque (también a bases ya creadas).
+      await this.correr(c, 'init/05_usuarios_demo.sql', 'Usuarios demo verificados');
     } catch (err) {
       await c?.query('ROLLBACK').catch(() => undefined);
       this.log.error(`No se pudo preparar la base: ${(err as Error).message}`);

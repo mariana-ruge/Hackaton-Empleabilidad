@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import * as fs from 'fs';
-import { resolverRutaContent } from '../../../shared/infrastructure/datos-sinteticos.store';
+import { resolverRutaContent } from '../../../shared/infrastructure/contenido/ruta-content';
 import { detectarTratoHostil } from '../../domain/lenguaje-claro.service';
 
 export interface HabilidadesAcompanamiento {

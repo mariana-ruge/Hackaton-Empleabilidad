@@ -183,7 +183,7 @@ export function rutaAprendizaje(e: {
       numero: 3, nombre: 'Certificación', minutos: null,
       objetivo: 'Descargar tu certificación institucional e insignias de Cuidador de la Confianza.',
       actividades: 'Descarga tu certificado e insignias al completar las 3 sesiones de 90 min (4,5 h).',
-      avance: e.certificado ? 100 : r((e.sesionesAnio / 3) * 100), accion: { texto: 'Ver mi perfil', ruta: '/perfil' },
+      avance: e.certificado ? 100 : r((e.sesionesAnio / 3) * 100), accion: { texto: 'Ver cursos e insignias', ruta: '/cursos' },
     },
     {
       numero: 4, nombre: 'Práctica', minutos: 30,

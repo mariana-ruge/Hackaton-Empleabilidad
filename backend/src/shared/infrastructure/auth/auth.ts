@@ -15,14 +15,10 @@ import { Rol, Usuario } from '../../domain/tipos';
 import { PG_POOL } from '../database/database.module';
 
 /**
- * Login simulado del hackatón: el header `x-demo-user` dice quién es el usuario.
+ * Login simulado del hackatón: el header `x-demo-user` dice quién es el usuario. Se busca en la base
+ * (cuidador.usuario_demo, p. ej. 'demo-servidor') o por id numérico.
  * En producción este guard valida el token OIDC de Microsoft Entra ID (docs/identidad.md).
  */
-export const USUARIOS_DEMO: Record<string, number> = {
-  'demo-servidor': 1,
-  'demo-lider': 201,
-  'demo-direccion': 202,
-};
 
 const ES_PUBLICO = 'es_publico';
 const ROLES = 'roles';
@@ -47,12 +43,12 @@ export class AuthGuard implements CanActivate {
 
     const req = ctx.switchToHttp().getRequest<Request & { usuario?: Usuario }>();
     const cabecera = String(req.headers['x-demo-user'] ?? '').trim();
-    const id = USUARIOS_DEMO[cabecera] ?? (/^\d+$/.test(cabecera) ? Number(cabecera) : NaN);
-    if (!Number.isInteger(id)) throw new UnauthorizedException('Falta el header x-demo-user.');
+    if (!cabecera) throw new UnauthorizedException('Falta el header x-demo-user.');
+    const id = /^\d+$/.test(cabecera) ? Number(cabecera) : null;
 
     const { rows } = await this.pool.query(
-      'SELECT id, alias, rol, entidad_id, canal, consentimiento FROM cuidador WHERE id = $1',
-      [id],
+      'SELECT id, alias, rol, entidad_id, canal, consentimiento FROM cuidador WHERE usuario_demo = $1 OR id = $2 LIMIT 1',
+      [cabecera, id],
     );
     if (!rows[0]) throw new UnauthorizedException('Usuario demo no encontrado.');
     const r = rows[0];

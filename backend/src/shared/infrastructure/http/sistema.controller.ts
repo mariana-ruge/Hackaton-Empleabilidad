@@ -1,7 +1,7 @@
 import { Controller, Get, Inject, Post } from '@nestjs/common';
 import { Pool } from 'pg';
 import { Usuario } from '../../domain/tipos';
-import { Publico, UsuarioActual, USUARIOS_DEMO } from '../auth/auth';
+import { Publico, UsuarioActual } from '../auth/auth';
 import { config } from '../config';
 import { PG_POOL } from '../database/database.module';
 
@@ -41,12 +41,10 @@ export class SistemaController {
   @Get('usuarios-demo')
   async usuariosDemo() {
     const { rows } = await this.pool.query(
-      `SELECT c.id, c.alias, c.rol, c.cargo, c.canal, e.nombre AS entidad
-       FROM cuidador c JOIN entidad e ON e.id = c.entidad_id WHERE c.id = ANY($1) ORDER BY c.id`,
-      [Object.values(USUARIOS_DEMO)],
+      `SELECT c.id, c.alias, c.rol, c.cargo, c.canal, e.nombre AS entidad, c.usuario_demo AS header
+       FROM cuidador c JOIN entidad e ON e.id = c.entidad_id WHERE c.usuario_demo IS NOT NULL ORDER BY c.id`,
     );
-    const clave = Object.fromEntries(Object.entries(USUARIOS_DEMO).map(([k, v]) => [v, k]));
-    return rows.map((r) => ({ ...r, header: clave[r.id] }));
+    return rows;
   }
 
   /** Perfil del usuario. También registra el acceso del día (Indicador 4: uso activo). */

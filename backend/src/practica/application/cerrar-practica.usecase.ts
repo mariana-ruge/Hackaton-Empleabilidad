@@ -1,5 +1,5 @@
 import { Inject, Injectable, Logger, NotFoundException, Optional } from '@nestjs/common';
-import { DatosSinteticosStore } from '../../shared/infrastructure/datos-sinteticos.store';
+import { VozRepositorio } from '../../simulador-voz/voz.repositorio';
 import { analizarLenguajeClaro, detectarTratoHostil } from '../domain/lenguaje-claro.service';
 import { ProveedorIAPort, SesionRepositoryPort, TOKENS } from '../domain/ports';
 import { RedAdaptativaProfunda } from '../infrastructure/llm/red-adaptativa.mlp';
@@ -10,7 +10,7 @@ export class CerrarPracticaUseCase {
   private readonly logger = new Logger(CerrarPracticaUseCase.name);
 
   constructor(
-    @Inject(DatosSinteticosStore) private readonly store: DatosSinteticosStore,
+    @Inject(VozRepositorio) private readonly repo: VozRepositorio,
     @Inject(TOKENS.SESION_REPO) private readonly sesionRepo: SesionRepositoryPort,
     @Inject(TOKENS.PROVEEDOR_IA) private readonly proveedorIA: ProveedorIAPort,
     @Inject(TOKENS.PROVEEDOR_RESPALDO) private readonly respaldo: ProveedorIAPort,
@@ -24,7 +24,8 @@ export class CerrarPracticaUseCase {
       throw new NotFoundException('La sesión no existe o ya fue cerrada y borrada.');
     }
 
-    const caso = this.store.casos.find((c) => c.id === sesion.casoId)!;
+    const caso = await this.repo.caso(sesion.casoId);
+    if (!caso) throw new NotFoundException('El caso de la sesión ya no existe.');
     const mensajesServidor = sesion.turnos.filter((t) => t.rol === 'servidor').map((t) => t.mensaje);
     const metricasCodigo = analizarLenguajeClaro(mensajesServidor);
 
@@ -33,7 +34,7 @@ export class CerrarPracticaUseCase {
       evaluacion = await this.proveedorIA.evaluar(
         caso,
         sesion.turnos,
-        this.store.rubricaTexto,
+        this.repo.rubricaTexto,
         metricasCodigo,
       );
     } catch (err) {
@@ -41,7 +42,7 @@ export class CerrarPracticaUseCase {
       evaluacion = await this.respaldo.evaluar(
         caso,
         sesion.turnos,
-        this.store.rubricaTexto,
+        this.repo.rubricaTexto,
         metricasCodigo,
       );
     }
@@ -118,11 +119,12 @@ export class CerrarPracticaUseCase {
       };
     }
 
-    const practicaGuardada = this.store.registrarResultadoPractica(
-      sesion.cuidadorId,
+    const practicaGuardada = await this.repo.guardarPractica(
+      Number(sesion.cuidadorId),
       caso,
       sesion.emocionActual,
       evaluacion,
+      this.proveedorIA.nombre,
     );
 
     // Aprendizaje en línea ligero (4 floats por servidor, sin guardar conversación)

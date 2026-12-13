@@ -13,7 +13,7 @@ import {
   Turno,
   WikiDoc,
 } from '../../../shared/domain/types';
-import { resolverRutaContent } from '../../../shared/infrastructure/datos-sinteticos.store';
+import { resolverRutaContent } from '../../../shared/infrastructure/contenido/ruta-content';
 import { aplicarTopesLenguajeClaro } from '../../domain/lenguaje-claro.service';
 import { ProveedorIAPort } from '../../domain/ports';
 

@@ -1,0 +1,52 @@
+[
+  {
+    "id": "faltaban_documentos",
+    "motivo": "faltaban_documentos",
+    "apertura": "Ya vine antes y nadie me explica con claridad qué documento exacto me falta para terminar mi trámite.",
+    "solucion": [
+      "Indicar con seguridad el documento faltante",
+      "Explicar dónde obtenerlo en lenguaje claro",
+      "Confirmar comprensión antes de cerrar"
+    ]
+  },
+  {
+    "id": "remision_otra_entidad",
+    "motivo": "remision_otra_entidad",
+    "apertura": "Llevo mucho tiempo esperando y me dicen que esto no corresponde aquí, pero nadie me dice exactamente a dónde ir.",
+    "solucion": [
+      "Evitar respuestas secas",
+      "Entregar entidad exacta, canal, horarios y plazos legales",
+      "Confirmar que anotó los datos"
+    ]
+  },
+  {
+    "id": "persona_alterada",
+    "motivo": "informacion_incompleta",
+    "apertura": "¡Estoy cansado de que nadie me solucione ni me entienda! Voy a grabar toda esta atención con mi celular.",
+    "solucion": [
+      "Escuchar sin interrumpir con tono bajo y pausado",
+      "No impedir la grabación (Art. 21 Ley 1801)",
+      "Dar solución clara con seguridad y control emocional"
+    ]
+  },
+  {
+    "id": "crisis_emocional",
+    "motivo": "atencion_diferencial",
+    "apertura": "Disculpe... me siento muy agobiado, casi no puedo hablar de la ansiedad y necesito ayuda con este trámite urgente.",
+    "solucion": [
+      "Ofrecer espacio privado y voz serena",
+      "Aplicar respiración consciente 4-4-6 sin invadir espacio",
+      "Acompañar paso a paso sin prisa"
+    ]
+  },
+  {
+    "id": "caida_sistema",
+    "motivo": "informacion_incompleta",
+    "apertura": "¿Otra vez se cayó el sistema? Solo tengo 20 minutos de permiso en el trabajo y necesito respuesta hoy.",
+    "solucion": [
+      "Informar falla temporal con honestidad sin culpar a la entidad",
+      "Ofrecer esperar, reprogramar o respuesta por correo/WhatsApp",
+      "Notificar al líder del punto"
+    ]
+  }
+]

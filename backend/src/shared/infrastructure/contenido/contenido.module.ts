@@ -41,7 +41,10 @@ export class SincronizarContenido implements OnApplicationBootstrap {
           [d.id, d.titulo, d.contenido, d.fuente, d.etiquetas, d.estado, d.revisado_el ?? null],
         );
       }
-      this.log.log(`Sincronizados ${casos.length} casos y ${wiki.length} entradas del wiki desde ${this.contenido.dir}`);
+      const items = await this.contenido.sincronizarConBase(this.pool);
+      this.log.log(
+        `Sincronizados ${casos.length} casos, ${wiki.length} entradas del wiki y ${items} ítems de contenido (retos, cápsulas, cursos, diagnóstico, recordación, plantillas de voz, directorio) desde ${this.contenido.dir}; la app los lee de la base.`,
+      );
     } catch (err) {
       this.log.error(`No se pudo sincronizar el contenido: ${(err as Error).message}`);
     }

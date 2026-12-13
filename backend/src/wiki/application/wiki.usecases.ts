@@ -1,7 +1,7 @@
 import { FiltroPiiPort } from '../../practica/domain/ports/out';
 import { NoEncontrado, SinPermiso } from '../../shared/domain/errores';
 import { Usuario } from '../../shared/domain/tipos';
-import { ConsejeroPort, extraerEnlacesInstituciones, validarConsejo } from '../domain/consejo';
+import { ConsejeroPort, extraerEnlacesInstituciones, InstitucionDirectorio, validarConsejo } from '../domain/consejo';
 import { AsistentePort, SIN_COBERTURA, validarRespuesta, WikiDoc, WikiRepositorio } from '../domain/wiki';
 
 export class ConsultarWiki {
@@ -50,6 +50,8 @@ export class PedirConsejo {
     private readonly repo: WikiRepositorio,
     private readonly consejero: ConsejeroPort,
     private readonly filtroPii: FiltroPiiPort,
+    /** Directorio de instituciones: se consulta en cada llamada porque se carga de la base al arrancar. */
+    private readonly directorio: () => InstitucionDirectorio[] = () => [],
   ) {}
 
   async ejecutar(usuario: Usuario, caso: string) {
@@ -60,7 +62,7 @@ export class PedirConsejo {
     const textoCompleto = [limpio, consejo.resumen, consejo.hacer, consejo.contener, consejo.solucionar, consejo.reaccionar].join(' ');
     return {
       ...consejo,
-      enlaces: extraerEnlacesInstituciones(textoCompleto),
+      enlaces: extraerEnlacesInstituciones(textoCompleto, this.directorio()),
       fuentes: consejo.fuentes.map((id) => {
         const d = docs.find((x) => x.id === id)!;
         return { doc_id: d.id, titulo: d.titulo, fuente: d.fuente };
