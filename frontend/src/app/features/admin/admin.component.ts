@@ -10,22 +10,24 @@ import { CasoAdmin } from '../../core/models';
     <h1>Administrar</h1>
     @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
 
-    <section class="tarjeta">
-      <h2>Casos</h2>
-      <table>
-        <thead><tr><th>Caso</th><th>Canal</th><th>Estado</th><th></th></tr></thead>
-        <tbody>
-          @for (c of casos(); track c.id) {
-            <tr>
-              <td>{{ c.titulo }}</td><td>{{ c.canal }}</td><td>{{ c.estado }}</td>
-              <td><button class="secundario" (click)="probar(c.id)" [disabled]="!c.tienePrueba">Probar</button></td>
-            </tr>
-            @if (pruebas()[c.id]; as p) {
-              <tr><td colspan="4" [class]="p.aprueba ? 'exito' : 'error'">Buena {{ p.buena.total }} vs mala {{ p.mala.total }} — {{ p.motivo }}</td></tr>
+    <section class="tarjeta tabla-tarjeta">
+      <div class="tarjeta-titulo"><h2>Casos</h2></div>
+      <div class="tabla-scroll">
+        <table>
+          <thead><tr><th>Caso</th><th>Canal</th><th>Estado</th><th></th></tr></thead>
+          <tbody>
+            @for (c of casos(); track c.id) {
+              <tr>
+                <td>{{ c.titulo }}</td><td>{{ c.canal }}</td><td>{{ c.estado }}</td>
+                <td><button class="secundario" (click)="probar(c.id)" [disabled]="!c.tienePrueba">Probar</button></td>
+              </tr>
+              @if (pruebas()[c.id]; as p) {
+                <tr><td colspan="4" [class]="p.aprueba ? 'exito' : 'error'">Buena {{ p.buena.total }} vs mala {{ p.mala.total }} — {{ p.motivo }}</td></tr>
+              }
             }
-          }
-        </tbody>
-      </table>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     @if (auth.tieneRol('direccion_calidad')) {
@@ -36,7 +38,7 @@ import { CasoAdmin } from '../../core/models';
           <label class="fila">Tipo
             <select #tipo style="width: auto"><option value="asistencia">Asistencia</option><option value="pruebas">Pruebas</option></select>
           </label>
-          <input #archivo type="file" accept=".csv,text/csv" style="width: auto" />
+          <input #archivo type="file" accept=".csv,text/csv" style="flex: 1 1 200px; min-width: 0; max-width: 100%;" />
           <button (click)="subir(tipo.value, archivo.files)">Cargar</button>
         </div>
         @if (carga(); as r) {

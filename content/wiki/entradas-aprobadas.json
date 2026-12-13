@@ -174,6 +174,7 @@
       "emergencia",
       "embriaguez",
       "borracho",
+      "borracha",
       "alcohol",
       "desmayo",
       "123"
@@ -231,5 +232,46 @@
     ],
     "estado": "aprobado",
     "revisado_el": "2026-12-01"
+  },
+  {
+    "id": "wiki-consulta-eps-adres",
+    "titulo": "Consulta de afiliación a EPS en ADRES (BDUA) y orientación en salud",
+    "contenido": "Cuando un ciudadano pregunte por su EPS o desconozca su afiliación actual en salud: 1) Oriéntalo a consultar gratis en el portal oficial de la ADRES (Base de Datos Única de Afiliados — BDUA) en www.adres.gov.co/consulte-su-eps usando únicamente su tipo y número de documento de identidad. 2) La consulta en ADRES muestra de inmediato la EPS asignada, el régimen (contributivo, subsidiado o especial), el estado de afiliación (activo, suspendido o retirado) y permite descargar el certificado en PDF. 3) Si el ciudadano está en el punto presencial y no tiene acceso a internet, ayúdale a verificar o indícale el módulo de orientación en salud. 4) Si aparece sin afiliación activa —especialmente población priorizada o víctimas del conflicto armado (Ley 1448 de 2011)—, oriéntalo a gestionar su afiliación al Régimen Subsidiado ante la Secretaría Distrital de Salud o el punto SuperCADE, sin indagar sobre hechos victimizantes.",
+    "fuente": "ADRES — Base de Datos Única de Afiliados (BDUA) y Guía de Orientación en Salud de Bogotá",
+    "etiquetas": [
+      "eps",
+      "adres",
+      "bdua",
+      "salud",
+      "afiliacion",
+      "regimen subsidiado",
+      "regimen contributivo",
+      "certificado eps",
+      "victima",
+      "conflicto",
+      "seguro medico"
+    ],
+    "estado": "aprobado",
+    "revisado_el": "2026-12-12"
+  },
+  {
+    "id": "wiki-turno-prioritario-supercade",
+    "titulo": "Asignación de turno prioritario, fila preferente y orientación en SuperCADE / Red CADE",
+    "contenido": "Cuando una persona con derecho a atención preferente (gestantes, lactantes, primera infancia, personas mayores, personas con discapacidad, víctimas del conflicto) lleve espera en la fila general o no sepa dónde radicar: 1) NO la devuelvas a hacer fila en recepción: acompáñala directamente al orientador de sala o solicita tú mismo la asignación de turno preferencial (categoría Preferencial en el digiturno) para el módulo de la entidad correspondiente. 2) Mientras pasa al módulo, ofrécele silla de descanso, espacio accesible para silla de ruedas o sala de lactancia según el caso. 3) Verifica en voz clara si trae su documento de identidad y el soporte clave del trámite para que no pierda el turno; si le falta algún requisito, entrégale la lista completa por escrito con el canal virtual (Bogotá Te Escucha / portal de la entidad) y la Línea 195 para agendar o consultar sin volver a hacer fila.",
+    "fuente": "Manual de Servicio a la Ciudadanía V3, Cap. III y Protocolo de Operación Red CADE / SuperCADE",
+    "etiquetas": [
+      "turno prioritario",
+      "fila preferente",
+      "fila general",
+      "digiturno",
+      "recepcion",
+      "supercade",
+      "cade",
+      "linea 195",
+      "atencion preferencial",
+      "espera"
+    ],
+    "estado": "aprobado",
+    "revisado_el": "2026-12-13"
   }
 ]

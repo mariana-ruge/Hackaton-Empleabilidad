@@ -103,15 +103,17 @@ import { descargarReporte } from './reporte';
     .texto { flex: 1; min-width: 260px; }
     .filtros { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
     .filtros select { width: auto; border-radius: 999px; background: var(--color-fondo); }
-    .kpis { display: grid; gap: 0.85rem; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); margin-bottom: var(--espacio); }
-    .kpis .kpi { background: #fff; border-color: var(--color-borde); }
+    .kpis { display: grid; gap: 0.75rem; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-bottom: var(--espacio); }
+    @media (max-width: 1120px) { .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .kpis .kpi { background: var(--color-superficie); border-color: var(--color-borde); }
     .kpis .kpi .rotulo { color: var(--color-texto-suave); }
     .kpi.azul .valor { color: var(--color-azul); }
     .kpi.critico { background: var(--fondo-rojo); border-color: var(--borde-rojo); }
     .kpi.critico .rotulo, .kpi.critico .valor { color: var(--color-rojo); }
     .canal { margin-top: 1.1rem; }
     .canal .fila { margin-bottom: 0.45rem; }
-    .brecha { display: flex; justify-content: space-between; align-items: center; padding: 0.95rem 1rem; margin-bottom: 0.7rem; border: 1px solid var(--color-borde); border-radius: 12px; background: #fafbfc; }
+    .brecha { display: flex; justify-content: space-between; align-items: center; padding: 0.95rem 1rem; margin-bottom: 0.7rem; border: 1px solid var(--color-borde); border-radius: 12px; background: var(--color-superficie-alt); }
     .brecha.prioridad { background: var(--fondo-rojo); border-color: var(--borde-rojo); color: var(--color-rojo); }
     .completo { width: 100%; margin-top: 0.5rem; }
     .rojo-txt { color: var(--color-rojo); }

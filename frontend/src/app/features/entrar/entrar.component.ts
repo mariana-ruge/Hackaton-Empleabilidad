@@ -37,7 +37,7 @@ const ROLES = {
   `,
   styles: `
     .entrar { max-width: 980px; margin: 0 auto; padding: 3.5rem 1.25rem; position: relative; }
-    .entrar::before { content: ''; position: fixed; inset: 0 0 auto 0; height: 5px; background: linear-gradient(90deg, var(--color-amarillo) 0 50%, var(--color-azul) 50% 75%, var(--color-rojo-vivo) 75% 100%); }
+    .entrar::before { content: ''; position: fixed; inset: 0 0 auto 0; height: 5px; background: var(--bandera-bogota); }
     .logo-completo { display: block; width: min(100%, 520px); height: auto; margin: 0 0 1.75rem -0.5rem; }
     h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); max-width: 680px; }
     .roles { display: grid; gap: var(--espacio); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); margin: 1.75rem 0; }

@@ -5,11 +5,11 @@ import { Component, Input } from '@angular/core';
   standalone: true,
   template: `
     <div role="status" aria-live="polite" style="margin: 0.5rem 0;">
-      <div style="display:flex; justify-content:space-between; font-size:0.875rem; font-weight:600;">
+      <div style="display:flex; justify-content:space-between; font-size:0.875rem; font-weight:600; color:var(--color-texto);">
         <span>Ánimo ciudadano: {{ etiqueta }}</span>
         <span>Frustración {{ emocion }}/10</span>
       </div>
-      <div style="height:10px; background:#E2E8F0; border-radius:999px; overflow:hidden; margin-top:4px;">
+      <div style="height:10px; background:var(--color-barra-fondo); border-radius:999px; overflow:hidden; margin-top:4px;">
         <div
           [style.width.%]="emocion * 10"
           [style.background]="color"

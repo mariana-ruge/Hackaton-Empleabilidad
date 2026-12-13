@@ -45,6 +45,18 @@ import { Consejo } from '../../core/models';
         <p class="frase"><strong>Puedes decir:</strong> “{{ c.frase_sugerida }}”</p>
         <p><strong>Evita:</strong></p>
         <ul>@for (e of c.evitar; track e) { <li>{{ e }}</li> }</ul>
+        @if (c.enlaces?.length) {
+          <div class="enlaces-oficiales">
+            <p class="negrita pequeno">Enlaces oficiales recomendados:</p>
+            <div class="lista-enlaces">
+              @for (en of c.enlaces; track en.url) {
+                <a class="chip azul enlace-inst" [href]="en.url" target="_blank" rel="noopener noreferrer">
+                  🔗 {{ en.entidad }} ↗
+                </a>
+              }
+            </div>
+          </div>
+        }
         @if (c.fuentes.length) {
           <p class="pequeno suave">Fuente: @for (f of c.fuentes; track f.doc_id) { {{ f.titulo }} ({{ f.fuente }}) }</p>
         }
@@ -60,15 +72,17 @@ import { Consejo } from '../../core/models';
   styles: `
     .flotante {
       position: fixed; right: 1rem; bottom: 1rem; z-index: 10;
-      border-radius: 999px; padding: 0.75rem 1.1rem;
-      background: var(--color-rojo); border-color: var(--color-rojo); color: #fff;
-      box-shadow: 0 4px 14px rgb(0 0 0 / 0.2); font-weight: 700;
+      border-radius: 999px; padding: 0.7rem 1.05rem;
+      background: var(--color-rojo-vivo); border-color: var(--color-rojo-vivo); color: #fff;
+      box-shadow: 0 4px 14px rgb(0 0 0 / 0.25); font-weight: 700;
+      max-width: calc(100vw - 1.5rem);
     }
     @media (max-width: 1023px) {
-      .flotante { bottom: calc(72px + env(safe-area-inset-bottom)); right: 0.75rem; padding: 0.6rem 0.9rem; font-size: 0.9rem; }
+      .flotante { bottom: calc(70px + env(safe-area-inset-bottom)); right: 0.75rem; padding: 0.55rem 0.85rem; font-size: 0.85rem; }
     }
     dialog {
-      width: min(640px, calc(100vw - 2rem)); max-height: 85vh;
+      width: min(640px, calc(100vw - 1.5rem)); max-height: 85vh;
+      background: var(--color-superficie); color: var(--color-texto);
       border: 1px solid var(--color-borde); border-radius: var(--radio); padding: var(--espacio);
     }
     dialog::backdrop { background: rgb(15 23 42 / 0.45); }
@@ -79,6 +93,11 @@ import { Consejo } from '../../core/models';
     dt { font-weight: 700; margin-top: 0.6rem; }
     dd { margin: 0.15rem 0 0; }
     .frase { background: var(--color-fondo); border-left: 4px solid var(--color-acento); padding: 0.6rem; }
+    .enlaces-oficiales { margin: 0.75rem 0; padding: 0.7rem 0.85rem; border-radius: 10px; background: var(--color-superficie-alt); border: 1px solid var(--color-borde); }
+    .enlaces-oficiales p { margin: 0 0 0.45rem; }
+    .lista-enlaces { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .enlace-inst { text-decoration: none; white-space: normal; }
+    .enlace-inst:hover { text-decoration: underline; }
   `,
 })
 export class ConsejeroComponent {

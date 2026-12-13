@@ -5,13 +5,15 @@ import { ClienteIA, conRespaldo } from '../../shared/infrastructure/ia/claude.cl
 import { Consejo, ConsejeroPort, SIN_FUENTE_TRAMITE } from '../domain/consejo';
 import { WikiDoc } from '../domain/wiki';
 
-type Senal = 'riesgo' | 'enojo' | 'angustia' | 'vueltas' | 'documentos' | 'remision' | 'espera' | 'preferencial';
+type Senal = 'riesgo' | 'enojo' | 'angustia' | 'vueltas' | 'eps' | 'victima' | 'documentos' | 'remision' | 'espera' | 'preferencial';
 
 const SENALES: Record<Senal, RegExp> = {
   riesgo: /amenaz|golpe|agred|agresi|arma|violen|empuj/,
-  enojo: /grit|furios|brav|molest|enoj|insult|groser|ofend|alterad|rabia/,
+  enojo: /grit|furios|brav|molest|enoj|insult|groser|ofend|alterad|rabia|burl/,
   angustia: /llor|angusti|desesper|triste|nervios|asustad|crisis/,
   vueltas: /otra vez|segunda vez|tercera vez|dos veces|tres veces|varias veces|volvi|devuelt|vueltas|de nuevo/,
+  eps: /\beps\b|adres|bdua|afiliacion|regimen subsidiado|regimen contributivo|seguro medico/,
+  victima: /victima|conflicto armado|desplazad/,
   documentos: /document|papel|requisit|falt|certificad|formulario|soporte/,
   remision: /otra entidad|no es aqui|no es aca|remit|competencia|no nos corresponde/,
   espera: /demor|espera|tarde|cita|turno|fila|horas/,
@@ -27,9 +29,11 @@ export class ConsejeroDemo implements ConsejeroPort {
     const hay = (s: Senal) => SENALES[s].test(t);
     const doc = docs[0];
 
-    const hacer = hay('preferencial')
-      ? 'Dale atención preferencial. Háblale directo a la persona, no a su acompañante. Pregunta qué apoyo necesita.'
-      : 'Saluda por el nombre y preséntate. Pregunta qué necesita resolver hoy. Verifica los datos clave antes de responder.';
+    const hacer = hay('victima')
+      ? 'Atiéndele con prioridad y privacidad. No preguntes por hechos victimizantes ni pidas relatos innecesarios.'
+      : hay('preferencial')
+        ? 'Dale atención preferencial. Háblale directo a la persona, no a su acompañante. Pregunta qué apoyo necesita.'
+        : 'Saluda por el nombre y preséntate. Pregunta qué necesita resolver hoy. Verifica los datos clave antes de responder.';
 
     const contener = hay('vueltas')
       ? 'Reconoce las vueltas que ha dado: no es su culpa. Discúlpate por la experiencia, sin culpar a compañeros.'
@@ -39,13 +43,15 @@ export class ConsejeroDemo implements ConsejeroPort {
           ? 'Baja el tono y el ritmo. Valida la emoción antes de explicar. No le digas "cálmese".'
           : 'Escucha sin interrumpir. Muestra que entiendes por qué el caso es importante para la persona.';
 
-    const pasosTramite = hay('remision')
-      ? 'No digas solo "no es aquí". Indica a qué entidad ir, dirección, canal y qué llevar.'
-      : hay('documentos')
-        ? 'Entrega la lista completa de requisitos de una vez, por escrito si puedes. Así no vuelve a perder el viaje.'
-        : hay('espera')
-          ? 'Explica el tiempo real de espera y el siguiente paso concreto. No prometas lo que no depende de ti.'
-          : 'Explica los pasos en orden, con frases cortas. Al final pide que te repita qué va a hacer.';
+    const pasosTramite = hay('eps')
+      ? 'Oriéntalo a consultar gratis su EPS en el portal oficial de la ADRES (www.adres.gov.co/consulte-su-eps) con su tipo y número de documento; allí ve su EPS, régimen, estado y descarga el certificado. Si no aparece activo, oriéntalo a afiliación en Régimen Subsidiado (Secretaría de Salud / SuperCADE).'
+      : hay('remision')
+        ? 'No digas solo "no es aquí". Indica a qué entidad ir, dirección, canal y qué llevar.'
+        : hay('documentos')
+          ? 'Entrega la lista completa de requisitos de una vez, por escrito si puedes. Así no vuelve a perder el viaje.'
+          : hay('espera')
+            ? 'Explica el tiempo real de espera y el siguiente paso concreto. No prometas lo que no depende de ti.'
+            : 'Explica los pasos en orden, con frases cortas. Al final pide que te repita qué va a hacer.';
     const solucionar = doc
       ? `${pasosTramite} Revisa "${doc.titulo}" en el wiki para dar el dato exacto.`
       : `${pasosTramite} ${SIN_FUENTE_TRAMITE}`;
@@ -84,6 +90,8 @@ const ETIQUETA: Record<Senal, string> = {
   enojo: 'ciudadano molesto',
   angustia: 'angustia',
   vueltas: 'varias vueltas',
+  eps: 'consulta de EPS en ADRES',
+  victima: 'atención a víctima del conflicto',
   documentos: 'documentos o requisitos',
   remision: 'remisión a otra entidad',
   espera: 'tiempos de espera',

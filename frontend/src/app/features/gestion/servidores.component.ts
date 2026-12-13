@@ -147,7 +147,7 @@ import { IconoComponent } from '../../shared/ui/icono.component';
     .buscar input { padding-left: 2.5rem; border-radius: 999px; }
     .check { width: 44px; }
     .check input { width: 18px; height: 18px; accent-color: var(--color-rojo); }
-    tr.marcada td { background: #fffafa; }
+    tr.marcada td { background: var(--fondo-rojo); }
     .persona { display: flex; align-items: center; gap: 0.65rem; }
     .persona strong { color: var(--color-primario); }
     .avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--fondo-azul); color: var(--color-primario); display: grid; place-items: center; font-size: 0.78rem; font-weight: 700; flex-shrink: 0; }

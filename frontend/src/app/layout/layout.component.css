@@ -1,56 +1,57 @@
 .saltar { position: absolute; left: -999px; top: 0; background: var(--color-superficie); color: var(--color-texto); padding: 0.5rem 1rem; z-index: 50; }
 .saltar:focus { left: 0.5rem; top: 0.5rem; }
 
-.marco { min-height: 100vh; }
+.marco { min-height: 100vh; max-width: 100%; overflow-x: clip; }
 
 /* ---------- Barra lateral ---------- */
 .lateral {
   position: fixed; inset: 0 auto 0 0; width: var(--ancho-lateral); z-index: 40;
   background: var(--color-superficie); border-right: 1px solid var(--color-borde);
-  display: flex; flex-direction: column; overflow-y: auto;
+  display: flex; flex-direction: column; overflow-y: auto; scrollbar-width: thin;
 }
 .marca {
-  position: relative; display: flex; align-items: center; gap: 0.75rem;
-  padding: 1.15rem 1.25rem 1rem; border-bottom: 1px solid var(--color-borde);
+  position: sticky; top: 0; z-index: 2; background: var(--color-superficie);
+  display: flex; align-items: center; gap: 0.65rem; flex-shrink: 0;
+  padding: 0.95rem 1rem 0.85rem; border-bottom: 1px solid var(--color-borde);
 }
 .marca::before {
-  content: ''; position: absolute; inset: 0 0 auto 0; height: 4px;
-  background: linear-gradient(90deg, var(--color-amarillo) 0 50%, var(--color-azul) 50% 75%, var(--color-rojo-vivo) 75% 100%);
+  content: ''; position: absolute; inset: 0 0 auto 0; height: 5px;
+  background: var(--bandera-bogota);
 }
-.marca strong { display: block; color: var(--color-primario); font-size: 1.15rem; font-weight: 600; line-height: 1.15; }
-.marca span { font-size: 0.75rem; color: var(--color-texto-suave); }
+.marca strong { display: block; color: var(--color-primario); font-size: 1.1rem; font-weight: 600; line-height: 1.15; }
+.marca span { font-size: 0.72rem; color: var(--color-texto-suave); }
 .logo { flex-shrink: 0; object-fit: contain; }
-.cerrar-menu { display: none; margin-left: auto; background: transparent; color: var(--color-primario); min-height: 40px; padding: 0 0.5rem; }
+.cerrar-menu { display: none; margin-left: auto; background: transparent; color: var(--color-primario); min-height: 36px; padding: 0 0.5rem; }
 
-.navegacion { padding: 1rem 0.85rem; display: flex; flex-direction: column; gap: 0.2rem; }
+.navegacion { padding: 0.7rem 0.65rem; display: flex; flex-direction: column; gap: 0.15rem; flex-shrink: 0; }
 .navegacion a {
-  display: flex; align-items: center; gap: 0.75rem; padding: 0.7rem 0.85rem;
-  border-radius: 12px; border: 1px solid transparent;
+  display: flex; align-items: center; gap: 0.65rem; padding: 0.55rem 0.75rem;
+  border-radius: 10px; border: 1px solid transparent; font-size: 0.92rem;
   color: var(--color-primario); text-decoration: none; font-weight: 500;
 }
 .navegacion a:hover { background: var(--fondo-gris); }
 .navegacion a.activo { background: var(--fondo-rojo); border-color: var(--borde-rojo); color: var(--color-rojo); font-weight: 700; }
-.ia { margin-left: auto; background: var(--color-amarillo); color: #0b2440; font-size: 0.7rem; font-weight: 700; padding: 0.1rem 0.5rem; border-radius: 999px; }
-.seccion { margin: 1.1rem 0.85rem 0.4rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-texto-suave); }
+.ia { margin-left: auto; background: var(--color-amarillo); color: #0b2440; font-size: 0.68rem; font-weight: 700; padding: 0.08rem 0.45rem; border-radius: 999px; }
+.seccion { margin: 0.75rem 0.7rem 0.3rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-texto-suave); }
 
-.pie-lateral { margin-top: auto; padding: 0.85rem; border-top: 1px solid var(--color-borde); }
-.pie-lateral .seccion { margin-top: 0.4rem; }
-.promo { background: var(--color-boton-primario); color: #fff; border-radius: 16px; padding: 1rem; margin-bottom: 0.75rem; }
-.promo p { font-size: 0.85rem; margin: 0.75rem 0; color: #e6edf5; }
-.promo .boton.blanco { background: #fff; color: #0b2440; width: 100%; }
+.pie-lateral { margin-top: auto; padding: 0.7rem; border-top: 1px solid var(--color-borde); }
+.pie-lateral .seccion { margin-top: 0.25rem; }
+.promo { background: var(--fondo-promo); border: 1px solid var(--borde-promo); color: #fff; border-radius: 14px; padding: 0.8rem; margin-bottom: 0.6rem; }
+.promo p { font-size: 0.8rem; line-height: 1.35; margin: 0.5rem 0 0.65rem; color: #dbe7f5; }
+.promo .boton.blanco { background: var(--boton-promo-fondo); color: var(--boton-promo-texto); width: 100%; min-height: 36px; font-size: 0.85rem; }
 .rol {
   width: 100%; justify-content: space-between; background: transparent; color: var(--color-texto);
-  font-weight: 500; border-radius: 10px; min-height: 40px; padding: 0 0.75rem;
+  font-weight: 500; font-size: 0.88rem; border-radius: 9px; min-height: 34px; padding: 0 0.65rem;
 }
 .rol:hover { background: var(--fondo-gris); }
 .rol.actual { background: var(--fondo-azul); color: var(--color-primario); font-weight: 700; }
 
 /* ---------- Principal ---------- */
-.principal { margin-left: var(--ancho-lateral); min-height: 100vh; display: flex; flex-direction: column; }
+.principal { margin-left: var(--ancho-lateral); min-height: 100vh; display: flex; flex-direction: column; min-width: 0; max-width: 100%; }
 .superior {
   position: sticky; top: 0; z-index: 30; background: var(--color-cabecera-fondo); backdrop-filter: blur(6px);
   border-bottom: 1px solid var(--color-borde);
-  display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 2rem; min-height: 64px;
+  display: flex; align-items: center; gap: 0.65rem; padding: 0.5rem 1.5rem; min-height: 58px;
 }
 .hamburguesa, .marca-movil { display: none; }
 .hamburguesa { background: transparent; color: var(--color-primario); padding: 0 0.5rem; }
@@ -58,9 +59,9 @@
 .entidad { padding: 0.45rem 0.85rem; border: 1px solid var(--color-borde); }
 .punto { width: 8px; height: 8px; border-radius: 50%; background: var(--color-rojo-vivo); }
 
-.buscador { position: relative; flex: 1; max-width: 520px; display: flex; align-items: center; color: var(--color-texto-suave); }
-.buscador pc-icono { position: absolute; left: 0.9rem; }
-.buscador input { border-radius: 999px; padding-left: 2.6rem; background: var(--color-fondo); }
+.buscador { position: relative; flex: 1 1 260px; min-width: 220px; max-width: 480px; display: flex; align-items: center; color: var(--color-texto-suave); }
+.buscador pc-icono { position: absolute; left: 0.85rem; pointer-events: none; }
+.buscador input { border-radius: 999px; padding-left: 2.5rem; padding-right: 1rem; background: var(--color-fondo); min-height: 38px; font-size: 0.9rem; }
 .resultados {
   position: absolute; top: calc(100% + 6px); left: 0; right: 0; list-style: none; margin: 0; padding: 0.4rem;
   background: var(--color-superficie); border: 1px solid var(--color-borde); border-radius: 14px; box-shadow: var(--sombra-panel);
@@ -69,7 +70,7 @@
 .resultados button:hover { background: var(--fondo-gris); }
 .resultados .sin { padding: 0.6rem; font-size: 0.875rem; }
 
-.acciones { margin-left: auto; display: flex; align-items: center; gap: 0.6rem; }
+.acciones { margin-left: auto; display: flex; align-items: center; gap: 0.4rem; flex-shrink: 0; }
 .indicador { padding: 0.4rem 0.8rem; border: 1px solid var(--color-borde); }
 .racha-btn { min-height: 36px; font-weight: 700; border-color: var(--borde-amarillo); }
 .racha-btn:hover { background: var(--fondo-amarillo); filter: brightness(0.96); }
@@ -103,7 +104,7 @@
 }
 .desplegable { position: relative; }
 .panel {
-  position: absolute; right: 0; top: calc(100% + 8px); width: 300px; z-index: 35;
+  position: absolute; right: 0; top: calc(100% + 8px); width: 300px; max-width: calc(100vw - 1.5rem); z-index: 35;
   background: var(--color-superficie); border: 1px solid var(--color-borde); border-radius: 14px; padding: 0.85rem;
   box-shadow: var(--sombra-panel);
 }
@@ -124,7 +125,7 @@
 .quien strong { color: var(--color-primario); font-size: 0.9rem; }
 .quien span { font-size: 0.78rem; color: var(--color-texto-suave); }
 
-.contenido { flex: 1; width: 100%; max-width: 1060px; margin: 0 auto; padding: 2rem 2rem 6rem; outline: none; }
+.contenido { flex: 1; width: 100%; max-width: 1220px; margin: 0 auto; padding: 1.25rem 1.5rem 5rem; outline: none; }
 .pie {
   display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
   padding: 1.1rem 2rem; border-top: 1px solid var(--color-borde); background: var(--color-superficie);
@@ -135,8 +136,11 @@
 .velo { display: none; }
 
 /* ---------- Tablet / móvil ---------- */
+@media (max-width: 1280px) {
+  .entidad { display: none; }
+}
 @media (max-width: 1100px) {
-  .quien, .entidad { display: none; }
+  .quien { display: none; }
 }
 @media (max-width: 1023px) {
   .lateral { transform: translateX(-100%); transition: transform 0.2s; box-shadow: 0 0 40px rgb(0 0 0 / 0.2); width: min(88vw, 300px); }
@@ -146,7 +150,7 @@
   .principal { margin-left: 0; }
   .hamburguesa, .marca-movil { display: inline-flex; }
   .superior { padding: 0.5rem 1rem; gap: 0.4rem; }
-  .contenido { padding: 1.25rem 1rem 7rem; }
+  .contenido { padding: 1rem 0.75rem 6rem; max-width: 100%; }
   .pie { padding: 1rem; margin-bottom: 64px; }
   .inferior {
     display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; inset: auto 0 0 0; z-index: 30;

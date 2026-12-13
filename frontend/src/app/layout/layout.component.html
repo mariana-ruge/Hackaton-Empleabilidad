@@ -26,13 +26,11 @@
     </nav>
 
     <div class="pie-lateral">
-      @if (rol() === 'cuidador') {
-        <div class="promo">
-          <div class="fila entre"><span class="chip amarillo">Simulador IA</span><pc-icono nombre="destellos" [tam]="18" /></div>
-          <p>Practica casos reales de atención ciudadana con retroalimentación inteligente.</p>
-          <a class="boton blanco" routerLink="/practicar">Ir al simulador <pc-icono nombre="derecha" [tam]="16" /></a>
-        </div>
-      }
+      <div class="promo">
+        <div class="fila entre"><span class="chip amarillo">{{ rol() === 'cuidador' ? 'Simulador IA' : 'Asistente IA' }}</span><pc-icono nombre="destellos" [tam]="18" /></div>
+        <p>{{ rol() === 'cuidador' ? 'Practica casos reales de atención ciudadana con retroalimentación inteligente.' : 'Consulta protocolos y prueba casos reales de atención ciudadana con IA.' }}</p>
+        <a class="boton blanco" [routerLink]="rol() === 'cuidador' ? '/practicar' : '/consultar'">{{ rol() === 'cuidador' ? 'Ir al simulador' : 'Abrir asistente IA' }} <pc-icono nombre="derecha" [tam]="16" /></a>
+      </div>
       <p class="seccion">Experiencia de rol</p>
       @for (d of demos(); track d.id) {
         <button class="rol" [class.actual]="d.rol === rol()" (click)="cambiarRol(d)" [attr.aria-current]="d.rol === rol() ? 'true' : null">
@@ -58,7 +56,7 @@
         <pc-icono nombre="buscar" [tam]="18" />
         <label class="solo-lector" for="buscar">Buscar</label>
         <input id="buscar" type="search" autocomplete="off" [ngModel]="busqueda()" (ngModelChange)="busqueda.set($event)" (focus)="cargarBusqueda()"
-          [placeholder]="rol() === 'cuidador' ? '¿Qué quieres aprender hoy? Ej. manejo de conflictos, PQRS…' : 'Buscar protocolos…'" />
+          [placeholder]="rol() === 'cuidador' ? 'Buscar protocolos, cápsulas, PQRS…' : 'Buscar protocolos…'" />
         @if (busqueda().trim().length >= 2) {
           <ul class="resultados" role="listbox" aria-label="Resultados">
             @for (r of resultados(); track r.titulo) {
