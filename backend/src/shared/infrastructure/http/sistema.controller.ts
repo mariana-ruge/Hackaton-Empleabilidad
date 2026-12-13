@@ -21,7 +21,7 @@ export class SistemaController {
     return {
       estado: 'ok',
       proveedorIA: config.ia.proveedor,
-      modeloIA: config.ia.proveedor === 'claude' ? config.ia.modelo : null,
+      modeloIA: config.ia.proveedor === 'claude' ? config.ia.modelo : config.ia.proveedor === 'gemini' ? config.ia.geminiModelo : null,
       baseDeDatos,
     };
   }

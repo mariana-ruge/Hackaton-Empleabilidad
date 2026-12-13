@@ -16,7 +16,7 @@ const MENU: Record<Rol, Array<{ seccion?: string; items: ItemMenu[] }>> = {
     {
       items: [
         { ruta: '/', texto: 'Inicio', icono: 'inicio', exacto: true },
-        { ruta: '/retos', texto: 'Retos y Simulador', icono: 'rayo', ia: true },
+        { ruta: '/retos', texto: 'Retos', icono: 'rayo' },
         { ruta: '/simulador-voz', texto: 'Simulador por voz', icono: 'chat', ia: true },
         { ruta: '/diagnostico', texto: 'Mi diagnóstico', icono: 'diana' },
         { ruta: '/cursos', texto: 'Cursos e insignias', icono: 'birrete' },

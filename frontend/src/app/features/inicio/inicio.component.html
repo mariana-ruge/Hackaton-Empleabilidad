@@ -99,7 +99,7 @@
       }
 
       <h2 class="titulo-seccion">Recomendado para ti</h2>
-      <div class="rejilla-2">
+      <div class="rejilla-2 recomendados">
         @for (a of r.asignaciones.slice(0, 1); track a.id) {
           <a class="tarjeta recomendado" [routerLink]="a.tipo === 'caso' ? '/practicar' : '/retos'" [queryParams]="a.tipo === 'caso' ? { caso: a.refId } : { capsula: a.refId }">
             <span class="icono-caja azul"><pc-icono nombre="portapapeles" [tam]="26" /></span>

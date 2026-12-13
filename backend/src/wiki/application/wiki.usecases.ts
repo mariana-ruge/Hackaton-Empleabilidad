@@ -54,7 +54,7 @@ export class PedirConsejo {
 
   async ejecutar(usuario: Usuario, caso: string) {
     const { texto: limpio, hallazgos } = this.filtroPii.filtrar(caso);
-    const docs = await this.repo.buscarAprobados(limpio, 3);
+    const docs = await this.repo.buscarAprobados(limpio, 6);
     const consejo = validarConsejo(await this.consejero.aconsejar(limpio, docs), docs);
     await this.repo.registrarConsejo(usuario.id, consejo.fuentes);
     return {
