@@ -49,3 +49,7 @@
   .encabezado .boton { width: 100%; }
   .icono-caja { width: 52px; height: 52px; }
 }
+
+/* Recomendado para ti: misma altura por fila; si quedan impares, la última ocupa la fila completa. */
+.recomendados { align-items: stretch; }
+.recomendados > .recomendado:last-child:nth-child(odd) { grid-column: 1 / -1; }

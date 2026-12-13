@@ -22,7 +22,6 @@ export class RetosComponent implements OnInit {
   private readonly router = inject(Router);
   private readonly visor = viewChild<ElementRef<HTMLDialogElement>>('visor');
 
-  readonly pestana = signal<'reto' | 'simulador'>('reto');
   readonly reto = signal<RetoHoy | null>(null);
   readonly elegida = signal<number | null>(null);
   readonly resultado = signal<ResultadoReto | null>(null);
@@ -53,7 +52,6 @@ export class RetosComponent implements OnInit {
         if (cap) setTimeout(() => this.abrir(cap));
       },
     });
-    if (this.ruta.snapshot.queryParamMap.get('vista') === 'simulador') this.pestana.set('simulador');
   }
 
   responder(opcion: number) {

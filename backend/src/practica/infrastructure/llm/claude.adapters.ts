@@ -51,7 +51,7 @@ export class CiudadanoClaude implements CiudadanoIAPort {
     private readonly prompt: string,
     private readonly respaldo: CiudadanoIAPort,
   ) {
-    this.nombre = `ia:${claude.modelo}`;
+    this.nombre = claude.nombre;
   }
 
   responder(conv: Conversacion): Promise<RespuestaCiudadano> {
@@ -88,7 +88,7 @@ export class EvaluadorClaude implements EvaluadorIAPort {
     private readonly rubrica: string,
     private readonly respaldo: EvaluadorIAPort,
   ) {
-    this.nombre = `ia:${claude.modelo}`;
+    this.nombre = claude.nombre;
   }
 
   evaluar(ficha: FichaCaso, turnos: Turno[]): Promise<EvaluacionIA> {

@@ -6,15 +6,11 @@ export type Esfuerzo = 'low' | 'medium' | 'high';
 
 export class RespuestaIAInvalida extends Error {}
 
+/** Lo que necesitan los adaptadores: Claude o Gemini, misma forma. */
 export interface ClienteIA {
   readonly modelo: string;
-  generar<S extends z.ZodType>(
-    sistema: string,
-    usuario: string,
-    esquema: S,
-    esfuerzo: Esfuerzo,
-    maxTokens?: number,
-  ): Promise<z.infer<S>>;
+  readonly nombre: string;
+  generar<S extends z.ZodType>(sistema: string, usuario: string, esquema: S, esfuerzo: Esfuerzo, maxTokens?: number): Promise<z.infer<S>>;
 }
 
 /**
@@ -25,6 +21,7 @@ export interface ClienteIA {
  */
 export class ClaudeCliente implements ClienteIA {
   private readonly client: Anthropic;
+  readonly nombre: string;
 
   constructor(
     readonly modelo: string,
@@ -32,6 +29,7 @@ export class ClaudeCliente implements ClienteIA {
   ) {
     // Sin apiKey, el SDK toma ANTHROPIC_API_KEY o el perfil de `ant auth login`.
     this.client = apiKey ? new Anthropic({ apiKey }) : new Anthropic();
+    this.nombre = `claude:${modelo}`;
   }
 
   async generar<S extends z.ZodType>(
