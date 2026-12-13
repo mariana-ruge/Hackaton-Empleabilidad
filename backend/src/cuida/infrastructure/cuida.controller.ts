@@ -4,6 +4,7 @@ import { Usuario } from '../../shared/domain/tipos';
 import { Roles, UsuarioActual } from '../../shared/infrastructure/auth/auth';
 import { validar } from '../../shared/infrastructure/http/validar';
 import { CentroDistrital, GestionEntidad } from '../application/gestion.usecases';
+import { MallaAprendizaje } from '../application/malla.usecases';
 import { Capsulas, Cursos, Diagnostico, ResumenServidor, RetosDiarios } from '../application/servidor.usecases';
 
 const DiagnosticoSchema = z.object({ respuestas: z.record(z.string(), z.number().int().min(0).max(10)) });
@@ -14,9 +15,10 @@ const AsignacionSchema = z.object({
   refId: z.string().min(1),
 });
 const CursoRespuestaSchema = z.object({ respuestas: z.array(z.number().int().min(0).max(10).nullable()).min(1).max(30) });
+const InscripcionSesionSchema = z.object({ cancelar: z.boolean().optional() }).optional();
 const entero = (v?: string) => (v && /^\d+$/.test(v) ? Number(v) : null);
 
-/** CUIDA · experiencia del servidor público: resumen, diagnóstico, retos diarios y cápsulas. */
+/** CUIDA · experiencia del servidor público: resumen, diagnóstico, retos diarios, cápsulas, cursos y malla curricular. */
 @Controller()
 export class CuidaController {
   constructor(
@@ -25,6 +27,7 @@ export class CuidaController {
     @Inject(RetosDiarios) private readonly retos: RetosDiarios,
     @Inject(Capsulas) private readonly capsulas: Capsulas,
     @Inject(Cursos) private readonly cursos: Cursos,
+    @Inject(MallaAprendizaje) private readonly malla: MallaAprendizaje,
     @Inject(CentroDistrital) private readonly distrital: CentroDistrital,
   ) {}
 
@@ -90,6 +93,33 @@ export class CuidaController {
   @Post('cuida/cursos/:id/responder')
   responderCurso(@UsuarioActual() u: Usuario, @Param('id') id: string, @Body() body: unknown) {
     return this.cursos.responder(u, id, validar(CursoRespuestaSchema, body).respuestas);
+  }
+
+  /** Etapa 2 · Ruta de aprendizaje por modalidad y dimensión + Malla Curricular completa. */
+  @Get('cuida/malla')
+  verMalla(@UsuarioActual() u: Usuario) {
+    return this.malla.obtener(u);
+  }
+
+  @Get('cuida/malla/modulos/:id')
+  verModuloMalla(@UsuarioActual() u: Usuario, @Param('id') id: string) {
+    return this.malla.detalleModulo(u, id);
+  }
+
+  @Post('cuida/malla/sesiones/:id/inscribir')
+  inscribirSesion(@UsuarioActual() u: Usuario, @Param('id') id: string, @Body() body?: unknown) {
+    const parsed = InscripcionSesionSchema.safeParse(body);
+    return this.malla.inscribirSesion(u, id, parsed.success ? !!parsed.data?.cancelar : false);
+  }
+
+  @Post('cuida/malla/modulos/:id/microlecciones/:unidadId')
+  completarMicroleccion(@UsuarioActual() u: Usuario, @Param('id') id: string, @Param('unidadId') unidadId: string) {
+    return this.malla.completarMicroleccion(u, id, unidadId);
+  }
+
+  @Post('cuida/malla/modulos/:id/evaluar')
+  evaluarModuloMalla(@UsuarioActual() u: Usuario, @Param('id') id: string, @Body() body: unknown) {
+    return this.malla.evaluarModulo(u, id, validar(CursoRespuestaSchema, body).respuestas);
   }
 }
 

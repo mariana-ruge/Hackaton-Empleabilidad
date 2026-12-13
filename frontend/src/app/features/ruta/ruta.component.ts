@@ -13,7 +13,10 @@ import { IconoComponent } from '../../shared/ui/icono.component';
         <h1>Tu ruta para convertirte en un Cuidador de la Confianza</h1>
         <p>Ruta personalizada en 5 etapas · 3 sesiones de 90 min (4,5 horas de formación para certificarte){{ store.resumen() ? ' en ' + store.resumen()!.perfil.entidad : '' }}.</p>
       </div>
-      <a class="boton rojo" routerLink="/practicar"><pc-icono nombre="chat" [tam]="18" /> Ir a práctica en Simulador IA</a>
+      <div class="fila">
+        <a class="boton secundario" routerLink="/ruta/aprendizaje"><pc-icono nombre="birrete" [tam]="18" /> Modalidades y malla curricular</a>
+        <a class="boton rojo" routerLink="/practicar"><pc-icono nombre="chat" [tam]="18" /> Ir a práctica en Simulador IA</a>
+      </div>
     </section>
 
     @if (store.resumen(); as r) {
@@ -41,7 +44,7 @@ import { IconoComponent } from '../../shared/ui/icono.component';
               <div class="barra gruesa" [class.verde]="e.avance >= 100" [class.rojo]="e.avance < 100"><span [style.width.%]="e.avance"></span></div>
               @if (e.estado === 'En curso') {
                 <a class="boton rojo completo" [routerLink]="e.accion.ruta">{{ e.accion.texto }} <pc-icono nombre="derecha" [tam]="16" /></a>
-              } @else if (e.estado === 'Pendiente') {
+              } @else if (e.estado === 'Pendiente' || e.numero === 2) {
                 <a class="boton secundario completo" [routerLink]="e.accion.ruta">{{ e.accion.texto }}</a>
               }
             </div>

@@ -1,0 +1,942 @@
+{
+  "titulo": "Malla Curricular – Cuidadores de la Confianza",
+  "proposito": "Articular sesiones sincrónicas en vivo y módulos asincrónicos a tu ritmo en las tres dimensiones clave del servicio a la ciudadanía de Bogotá, con microlecciones, experiencias prácticas, evidencias e insignias basadas en dominio.",
+  "notaAlcance": "Los contenidos técnicos provienen del Manual de Servicio a la Ciudadanía del Distrito Capital V3 (noviembre 2025) y referentes oficiales (OMS, MinSalud, Decreto Distrital 607 de 2025 / SUGA). Los ejercicios, tiempos y mecánicas gamificadas constituyen diseño instruccional sujeto a validación institucional de cada entidad.",
+  "dimensiones": [
+    {
+      "id": "tecnicas",
+      "titulo": "Habilidades Técnicas",
+      "subtitulo": "Normativa, PQRSD y trámites",
+      "icono": "usuarios",
+      "color": "azul",
+      "enfoqueEvaluacion": "Se evalúa comprensión y aplicación de lineamientos, lenguaje claro y procedimientos del Manual V3, sin forzar rúbricas de comportamientos observables."
+    },
+    {
+      "id": "socioemocionales",
+      "titulo": "Habilidades Socioemocionales",
+      "subtitulo": "Empatía, escucha e inclusión",
+      "icono": "corazon",
+      "color": "rojo",
+      "enfoqueEvaluacion": "Se practica con escenarios simulados bajo criterios de respeto, seguridad, escucha sin presionar y conexión con rutas de apoyo. No sustituye atención clínica ni usa rankings públicos."
+    },
+    {
+      "id": "estrategicas",
+      "titulo": "Habilidades Estratégicas",
+      "subtitulo": "Priorización y mejora continua",
+      "icono": "nodos",
+      "color": "verde",
+      "enfoqueEvaluacion": "Se trabaja con coordinación en escenarios complejos, liderazgo orientado a la ciudadanía y transferencia de innovación aplicable a la entidad."
+    }
+  ],
+  "sesionesSincronicas": [
+    {
+      "id": "sinc-tec-clinica-pqrs",
+      "dimension": "tecnicas",
+      "titulo": "Clínica de trámites, Manual V3 y normativa PQRSD",
+      "minutos": 45,
+      "horario": "Jue 18 Dic · 09:00 a.m.",
+      "espacio": "Sala Teams SAVIA",
+      "modalidadDetalle": "Práctica con casos reales",
+      "accionTexto": "Inscribirme a sesión",
+      "destacada": true,
+      "moduloRelacionadoId": "mod-1-protocolos-servicio",
+      "objetivo": "Resolver dudas frecuentes sobre localización de protocolos en el Manual V3, términos de Ley 1755 y traslado por competencia."
+    },
+    {
+      "id": "sinc-tec-lab-lenguaje",
+      "dimension": "tecnicas",
+      "titulo": "Laboratorio: Edita la respuesta en lenguaje claro",
+      "minutos": 30,
+      "horario": "Mar 23 Dic · 02:00 p.m.",
+      "espacio": "Práctica guiada",
+      "modalidadDetalle": "Taller de reescritura antes/después",
+      "accionTexto": "Agendar cupo",
+      "destacada": false,
+      "moduloRelacionadoId": "mod-2-peticiones-lenguaje-claro",
+      "objetivo": "Reescribir oficios con tecnicismos en respuestas claras con mensaje principal al inicio, cuerpo ordenado y cierre verificable."
+    },
+    {
+      "id": "sinc-soc-taller-pap",
+      "dimension": "socioemocionales",
+      "titulo": "Taller: Escucha activa, desescalamiento y PAP",
+      "minutos": 60,
+      "horario": "Vie 19 Dic · 10:00 a.m.",
+      "espacio": "Roleplay grupal",
+      "modalidadDetalle": "Simulación facilitada Mirar · Escuchar · Conectar",
+      "accionTexto": "Inscribirme a taller",
+      "destacada": true,
+      "moduloRelacionadoId": "mod-3-primeros-auxilios-psicologicos",
+      "objetivo": "Practicar primeros auxilios psicológicos (Mirar, Escuchar, Conectar) y desescalamiento respetuoso respetando los límites del rol."
+    },
+    {
+      "id": "sinc-soc-circulo-ventanilla",
+      "dimension": "socioemocionales",
+      "titulo": "Círculo de experiencias y autocuidado en ventanilla",
+      "minutos": 40,
+      "horario": "Mié 24 Dic · 08:30 a.m.",
+      "espacio": "Conversatorio",
+      "modalidadDetalle": "Espacio cuidado entre pares",
+      "accionTexto": "Agendar cupo",
+      "destacada": false,
+      "moduloRelacionadoId": "mod-3-primeros-auxilios-psicologicos",
+      "objetivo": "Compartir estrategias de regulación emocional, atención diferencial e identificación oportuna de rutas distritales de apoyo."
+    },
+    {
+      "id": "sinc-est-mesa-horas-pico",
+      "dimension": "estrategicas",
+      "titulo": "Mesa: Priorización en horas pico y eventos masivos",
+      "minutos": 45,
+      "horario": "Lun 22 Dic · 03:00 p.m.",
+      "espacio": "Mentoría distrital",
+      "modalidadDetalle": "Ejercicio de mesa SUGA / PMU",
+      "accionTexto": "Inscribirme a mentoría",
+      "destacada": true,
+      "moduloRelacionadoId": "mod-4-espacios-multitudinarios",
+      "objetivo": "Aplicar criterios de orientación, remisión y escalamiento coordinado en puntos de alta afluencia y espacios multitudinarios."
+    },
+    {
+      "id": "sinc-est-lab-liderazgo",
+      "dimension": "estrategicas",
+      "titulo": "Laboratorio de mejora continua y voces expertas",
+      "minutos": 40,
+      "horario": "Jue 26 Dic · 11:00 a.m.",
+      "espacio": "Sesión aplicada",
+      "modalidadDetalle": "Plan de mejora y ficha de transferencia",
+      "accionTexto": "Agendar cupo",
+      "destacada": false,
+      "moduloRelacionadoId": "mod-5-liderazgo-servicio",
+      "objetivo": "Diseñar experimentos cortos para remover barreras recurrentes de servicio y socializar aprendizajes transferibles entre equipos."
+    }
+  ],
+  "modulos": [
+    {
+      "id": "mod-1-protocolos-servicio",
+      "numero": 1,
+      "dimension": "tecnicas",
+      "titulo": "Módulo 1: Protocolos de Servicio a la Ciudadanía",
+      "tituloCorto": "Cápsula 1: Protocolos Manual V3 y derechos",
+      "formato": "6 microlecciones y reto",
+      "minutos": 45,
+      "insignia": "Navegante del Manual",
+      "proposito": "Comprender y localizar los lineamientos del Manual de Servicio a la Ciudadanía V3 que orientan la prestación del servicio digno, accesible e incluyente en Bogotá.",
+      "microexperiencia": {
+        "titulo": "Reto de consulta: Localiza el protocolo aplicable",
+        "descripcion": "Ante un caso breve en ventanilla o canal virtual, identifica qué apartado del Manual V3 aplica (derechos, ajustes razonables, enfoque diferencial o lenguaje claro) y explica por qué respalda tu orientación.",
+        "evidencia": "Respuesta a preguntas de conocimiento y resolución de caso citando el apartado pertinente del Manual V3."
+      },
+      "evaluacionSugerida": "Cuestionario de recuperación + caso de aplicación con retroalimentación explicativa (sin rúbrica de comportamientos observables).",
+      "gamificacion": "Mapa de progreso por unidades; insignia «Navegante del Manual» al completar las microlecciones y aprobar el reto de consulta.",
+      "duracionOrientativa": "6 microlecciones de 5–8 min + reto integrador de 10 min.",
+      "fuente": "Manual de Servicio a la Ciudadanía del Distrito Capital V3, capítulo I (noviembre 2025) y Cap. III Protocolos de Atención Diferencial.",
+      "validacionRequerida": "Confirmar con la entidad la incorporación de capítulos complementarios del Manual V3 y protocolos internos específicos.",
+      "microlecciones": [
+        {
+          "id": "m1-u1",
+          "titulo": "1. Principios y derechos de la ciudadanía",
+          "minutos": 6,
+          "objetivo": "Reconocer los principios rectores del servicio distrital y los derechos de toda persona al interactuar con la Administración.",
+          "contenido": [
+            "Toda persona tiene derecho a recibir atención digna, oportuna, veraz y sin discriminación en cualquier canal presencial, telefónico o virtual del Distrito.",
+            "La dignidad humana, la buena fe, la transparencia y la igualdad material orientan cada interacción: ningún requisito no previsto en la norma puede exigirse en ventanilla.",
+            "Si el trámite corresponde a otra entidad, el deber institucional es orientar con precisión, informar la entidad competente y gestionar el traslado cuando aplique."
+          ],
+          "actividad": "Identificar qué derecho ciudadano se vulnera cuando se exige un documento adicional no contemplado en la ficha oficial del trámite.",
+          "evidencia": "Selección justificada del principio y derecho aplicable."
+        },
+        {
+          "id": "m1-u2",
+          "titulo": "2. Competencias y deberes del servidor público",
+          "minutos": 6,
+          "objetivo": "Alinear la actuación diaria en punto de atención con las competencias de orientación verificada, corresponsabilidad y trato respetuoso.",
+          "contenido": [
+            "La seguridad técnica del servidor tranquiliza a la ciudadanía: antes de dar una respuesta dudosa, consulta la guía oficial de trámites o el repositorio aprobado.",
+            "Mostrar control emocional, escuchar sin interrumpir y confirmar qué entendió la persona previene reprocesos y escalamientos innecesarios.",
+            "El servidor actúa dentro de su competencia funcional: informa tiempos reales, registra la gestión y entrega número de seguimiento o radicado."
+          ],
+          "actividad": "Comparar una orientación improvisada frente a una orientación verificada en la ficha oficial.",
+          "evidencia": "Checklist de actuación segura completado."
+        },
+        {
+          "id": "m1-u3",
+          "titulo": "3. Accesibilidad y ajustes razonables",
+          "minutos": 7,
+          "objetivo": "Aplicar ajustes razonables físicos, comunicativos y digitales para eliminar barreras de acceso al servicio.",
+          "contenido": [
+            "La accesibilidad no es un favor: es una condición obligatoria para que personas con discapacidad, personas mayores, gestantes o con movilidad reducida ejerzan sus derechos.",
+            "Ajustes comunicativos clave: dirigirse directamente a la persona (no solo a su acompañante), vocalizar sin gritar, usar apoyos escritos sencillos y activar interpretación LSC (Centro de Relevo) cuando se requiera.",
+            "En puntos presenciales como SuperCADE o CADE, prioriza la asignación inmediata de turno preferencial y verifica que el espacio físico esté despejado."
+          ],
+          "actividad": "Elegir el ajuste razonable adecuado para una persona sorda usuaria de Lengua de Señas Colombiana en módulo presencial.",
+          "evidencia": "Decisión de ajuste razonable y canal de apoyo."
+        },
+        {
+          "id": "m1-u4",
+          "titulo": "4. Lenguaje claro e incluyente en la orientación",
+          "minutos": 6,
+          "objetivo": "Traducir siglas y tecnicismos administrativos en indicaciones comprensibles en la primera lectura o escucha.",
+          "contenido": [
+            "Sustituye jerga interna por expresiones cotidianas: en vez de «radicar PQRSD para traslado por competencia», explica «vamos a registrar su solicitud y enviarla a la entidad encargada».",
+            "El lenguaje incluyente nombra a todas las personas con respeto por su identidad de género, nombre identitario y diversidad cultural, evitando apelativos paternalistas («abuelito», «mamita», «mi amor»).",
+            "Cierra siempre con máximo 3 pasos concretos y verifica: «¿Me confirma si este siguiente paso quedó claro?»."
+          ],
+          "actividad": "Detectar apelativos inadecuados y siglas sin explicar en un guion de ventanilla.",
+          "evidencia": "Guion corregido con lenguaje claro e incluyente."
+        },
+        {
+          "id": "m1-u5",
+          "titulo": "5. Enfoques diferencial, de género e interseccionalidad",
+          "minutos": 7,
+          "objetivo": "Reconocer cómo se cruzan distintas condiciones de vulnerabilidad o identidad para adaptar la atención sin estereotipos.",
+          "contenido": [
+            "La interseccionalidad permite comprender que una misma persona puede requerir varias garantías simultáneas (por ejemplo, mujer mayor víctima del conflicto o joven migrante con discapacidad).",
+            "Pregunta con respeto solo lo estrictamente necesario para activar la ruta o prioridad; nunca cuestiones la identidad, orientación sexual ni pertenencia étnica de la persona.",
+            "Cuando el caso involucre entidades externas (como consulta de EPS en ADRES o rutas de Integración Social), entrega el enlace o punto oficial verificado."
+          ],
+          "actividad": "Analizar un caso interseccional e identificar las garantías prioritarias de atención.",
+          "evidencia": "Ruta diferencial identificada con sustento en el Manual V3."
+        },
+        {
+          "id": "m1-u6",
+          "titulo": "6. Innovación abierta y mejora desde la ciudadanía",
+          "minutos": 6,
+          "objetivo": "Valorar las quejas, sugerencias y preguntas frecuentes de la ciudadanía como insumo directo para mejorar los servicios del Distrito.",
+          "contenido": [
+            "La innovación abierta en el servicio público parte de escuchar activamente los puntos de dolor que las personas expresan en filas, llamadas y chats.",
+            "Documentar dudas repetitivas permite actualizar el wiki institucional, simplificar formularios y evitar que cientos de personas hagan desplazamientos innecesarios.",
+            "Cada servidor de atención es un sensor estratégico de calidad: reportar barreras recurrentes ayuda a transformar los trámites de Bogotá."
+          ],
+          "actividad": "Convertir una queja recurrente de fila presencial en una oportunidad concreta de mejora informativa.",
+          "evidencia": "Hallazgo documentado para el equipo de calidad."
+        }
+      ],
+      "preguntas": [
+        {
+          "pregunta": "Una persona con discapacidad visual acude acompañada de un familiar a realizar un trámite personal. Según el Manual V3, ¿a quién debes dirigirte durante la atención?",
+          "opciones": [
+            "Únicamente al acompañante para agilizar el registro",
+            "Directamente a la persona titular del trámite, identificándote por tu nombre y explicando cada paso con claridad",
+            "Pedirle que regrese otro día con autorización autenticada"
+          ],
+          "correcta": 1,
+          "explicacion": "El principio de autonomía y dignidad del Manual V3 exige dirigirse siempre a la persona usuaria, ofreciendo los ajustes comunicativos necesarios sin anular su voz."
+        },
+        {
+          "pregunta": "Un ciudadano pregunta por un requisito que no recuerdas con exactitud. ¿Cuál es la actuación técnica correcta?",
+          "opciones": [
+            "Darle los requisitos aproximados que recuerdas para no demorarlo",
+            "Consultar de inmediato la ficha oficial del trámite o el protocolo aprobado y entregarle la lista exacta y verificada",
+            "Decirle que busque por su cuenta en internet antes de hacer la fila"
+          ],
+          "correcta": 1,
+          "explicacion": "La seguridad basada en fuentes oficiales evita reprocesos y viajes perdidos; nunca se improvisa información normativa o de requisitos."
+        },
+        {
+          "pregunta": "¿Cuál de las siguientes expresiones cumple con las pautas de lenguaje claro y trato digno del Manual V3?",
+          "opciones": [
+            "«Abuelito, radique el oficio para darle traslado por competencia»",
+            "«Señor Gómez, vamos a registrar hoy su solicitud y a enviarla a la entidad encargada; este es su número de seguimiento»",
+            "«Mamita, eso le toca validarlo en el aplicativo misional»"
+          ],
+          "correcta": 1,
+          "explicacion": "Se evita el uso de apelativos paternalistas («abuelito», «mamita») y se traduce la jerga administrativa a pasos claros con trato respetuoso."
+        },
+        {
+          "pregunta": "¿Qué implica aplicar el enfoque interseccional en el servicio a la ciudadanía?",
+          "opciones": [
+            "Atender exactamente igual a todas las personas sin realizar ningún ajuste",
+            "Reconocer que en una persona pueden confluir varias condiciones (edad, discapacidad, género, pertenencia étnica) y articular los ajustes pertinentes sin estigmatizar",
+            "Exigir soportes médicos adicionales para permitir el uso de silla preferencial"
+          ],
+          "correcta": 1,
+          "explicacion": "La interseccionalidad articula garantías y ajustes razonables según las barreras reales que enfrenta la persona, sin imponer cargas ni estereotipos."
+        },
+        {
+          "pregunta": "Cuando una persona usuaria reporta repetidamente que un formulario web es confuso, ¿cómo se conecta esto con la innovación abierta del Manual V3?",
+          "opciones": [
+            "No tiene relación; atención al ciudadano solo recibe reclamos",
+            "Permite documentar una barrera real de experiencia ciudadana y escalarla para simplificar el servicio",
+            "Se le indica que el formulario no se puede cambiar"
+          ],
+          "correcta": 1,
+          "explicacion": "La escucha ciudadana en los canales de atención es fuente primaria de innovación pública y mejora continua de trámites."
+        }
+      ]
+    },
+    {
+      "id": "mod-2-peticiones-lenguaje-claro",
+      "numero": 2,
+      "dimension": "tecnicas",
+      "titulo": "Módulo 2: Gestión de Peticiones Ciudadanas",
+      "tituloCorto": "Cápsula 2: Ley 1755 y redacción técnica clara",
+      "formato": "5 microlecciones · Taller escrito",
+      "minutos": 40,
+      "insignia": "Editor claro",
+      "proposito": "Aplicar pautas de lenguaje claro y normativa del derecho de petición (Ley 1755 de 2015) para estructurar respuestas comprensibles, completas y oportunas.",
+      "microexperiencia": {
+        "titulo": "Reto «Edita la respuesta» (Antes y Después)",
+        "descripcion": "Revisa un borrador de respuesta institucional cargado de incisos legales y ambigüedades, identifica el mensaje principal, reorganízalo en introducción-cuerpo-cierre y verifica la lista de chequeo.",
+        "evidencia": "Respuesta antes/después estructurada y lista de verificación de lenguaje claro completada."
+      },
+      "evaluacionSugerida": "Evaluación de criterios de estructura, mensaje principal al inicio, explicación de términos y términos legales de PQRSD.",
+      "gamificacion": "Insignia «Editor claro» (hitos: Mensaje principal, Estructura clara, Lenguaje sencillo); puntos por mejoras correctas, nunca por rapidez.",
+      "duracionOrientativa": "5 microlecciones de 5–8 min + taller aplicado de 15 min.",
+      "fuente": "Manual V3, cap. I, sección 2.2 (pp. 16–18) · Ley 1755 de 2015 (Derecho de Petición).",
+      "validacionRequerida": "Complementar con el procedimiento interno de PQRSD, tiempos internos de firma y plantillas oficiales de cada entidad.",
+      "microlecciones": [
+        {
+          "id": "m2-u1",
+          "titulo": "1. Comprender qué necesita saber realmente la persona",
+          "minutos": 6,
+          "objetivo": "Identificar todas las preguntas explícitas e implícitas de una petición ciudadana y su modalidad legal.",
+          "contenido": [
+            "Antes de redactar, subraya cada inquietud del ciudadano: una respuesta que omite una de las preguntas es una respuesta incompleta y vulnera el derecho de petición.",
+            "Recuerda los términos generales de la Ley 1755 de 2015: 15 días hábiles para peticiones de interés general o particular, 10 días hábiles para solicitud de documentos/información y 30 días hábiles para consultas.",
+            "Si excepcionalmente no es posible responder en el plazo legal, debe informarse al peticionario antes del vencimiento explicando los motivos y la nueva fecha cierta (sin exceder el doble del término inicial)."
+          ],
+          "actividad": "Clasificar tres solicitudes ciudadanas según su modalidad y término legal en días hábiles.",
+          "evidencia": "Matriz de términos legales verificada."
+        },
+        {
+          "id": "m2-u2",
+          "titulo": "2. Identificar y ubicar primero el mensaje principal",
+          "minutos": 6,
+          "objetivo": "Colocar la respuesta directa en el primer párrafo, antes de los antecedentes normativos.",
+          "contenido": [
+            "La ciudadanía abre una respuesta buscando saber de inmediato: ¿sí o no?, ¿qué debo hacer?, ¿cuándo y dónde? Esa respuesta va en las primeras tres líneas.",
+            "Evita comenzar con dos páginas de decretos y considerandos que obligan a la persona a adivinar la conclusión al final del oficio.",
+            "Las normas que respaldan la decisión se citan de forma breve en el desarrollo, explicando cómo aplican al caso concreto."
+          ],
+          "actividad": "Extraer la oración principal de un oficio extenso de tres párrafos jurídicos.",
+          "evidencia": "Primer párrafo reescrito con respuesta directa."
+        },
+        {
+          "id": "m2-u3",
+          "titulo": "3. Ordenar introducción, cuerpo y cierre accionable",
+          "minutos": 6,
+          "objetivo": "Estructurar la comunicación con secuencia lógica y pasos numerados.",
+          "contenido": [
+            "Introducción: saludo respetuoso por el nombre, referencia al número de radicado y respuesta principal directa.",
+            "Cuerpo: explicación breve de las razones o requisitos pendientes, organizada en viñetas o pasos numerados (1, 2, 3) con fechas, horarios y enlaces exactos.",
+            "Cierre: canales oficiales de atención por si requiere apoyo adicional y recursos o plazos aplicables cuando procedan."
+          ],
+          "actividad": "Reordenar bloques desorganizados de una respuesta a queja ciudadana.",
+          "evidencia": "Estructura introducción-cuerpo-cierre validada."
+        },
+        {
+          "id": "m2-u4",
+          "titulo": "4. Simplificar frases y explicar términos técnicos",
+          "minutos": 6,
+          "objetivo": "Redactar oraciones cortas en voz activa y traducir conceptos jurídicos inevitables.",
+          "contenido": [
+            "Prefiere frases de 15 a 20 palabras con sujeto y verbo claros en voz activa («Revisamos su solicitud y aprobamos el subsidio») en lugar de voz pasiva impersonal («Habiéndose efectuado la verificación pertinente…»).",
+            "Si debes incluir un término jurídico o técnico (como «firmeza del acto» o «traslado por competencia»), explícalo entre paréntesis con palabras sencillas.",
+            "Elimina arcaísmos y fórmulas vacías como «Por medio de la presente me permito acusar recibo»."
+          ],
+          "actividad": "Transformar tres oraciones en voz pasiva burocrática a voz activa clara.",
+          "evidencia": "Reescritura en lenguaje sencillo."
+        },
+        {
+          "id": "m2-u5",
+          "titulo": "5. Revisar tono, inclusión y lista de chequeo final",
+          "minutos": 6,
+          "objetivo": "Verificar empatía, ausencia de juicios y exactitud de enlaces antes de enviar la respuesta.",
+          "contenido": [
+            "Lee la respuesta en voz alta poniéndote en el lugar de la persona: ¿suena respetuosa y empática o suena defensiva y fría?",
+            "Verifica la lista final: 1) ¿Respondí todo lo preguntado?, 2) ¿El mensaje clave está al inicio?, 3) ¿Los pasos y enlaces son exactos?, 4) ¿No hay siglas sin explicar?",
+            "Una respuesta clara reduce reingresos de PQRSD y fortalece la confianza ciudadana en Bogotá."
+          ],
+          "actividad": "Aplicar la lista de verificación de 4 puntos a una respuesta antes de su envío.",
+          "evidencia": "Lista de verificación aprobada."
+        }
+      ],
+      "preguntas": [
+        {
+          "pregunta": "Según las pautas de lenguaje claro del Manual V3, ¿qué debe aparecer en el primer párrafo de la respuesta a una petición ciudadana?",
+          "opciones": [
+            "El listado histórico de todas las leyes y decretos de creación de la entidad",
+            "La respuesta directa y clara a lo solicitado por la persona, junto con la referencia a su radicado",
+            "La transcripción completa de la petición original palabra por palabra"
+          ],
+          "correcta": 1,
+          "explicacion": "Ubicar el mensaje principal al inicio permite que la persona comprenda de inmediato el resultado o paso a seguir sin perderse en preámbulos jurídicos."
+        },
+        {
+          "pregunta": "De acuerdo con la Ley 1755 de 2015, ¿cuál es el término general para resolver una petición de documentos o información pública?",
+          "opciones": [
+            "10 días hábiles",
+            "30 días calendario",
+            "45 días hábiles"
+          ],
+          "correcta": 0,
+          "explicacion": "Las peticiones de documentos e información tienen un término legal de 10 días hábiles (15 días hábiles la petición general y 30 días hábiles las consultas)."
+        },
+        {
+          "pregunta": "¿Cuál es la mejor reescritura en lenguaje claro de: «Habiéndose constatado la extemporaneidad del requerimiento incoado, deviene improcedente acceder»?",
+          "opciones": [
+            "«Su petición no fue aceptada porque el plazo para presentarla venció el 10 de noviembre. Si desea presentar una nueva solicitud en la próxima convocatoria, puede hacerlo desde el 15 de enero en bogota.gov.co»",
+            "«Deviene improcedente por extemporaneidad conforme al articulado vigente»",
+            "«Rechazado por llegar tarde, revise la norma»"
+          ],
+          "correcta": 0,
+          "explicacion": "Usa voz activa, explica con respeto y claridad la razón concreta (fecha de vencimiento) e informa una alternativa útil."
+        },
+        {
+          "pregunta": "Si una petición ciudadana pertenece a otra entidad del Distrito, ¿qué exige la norma y el protocolo de servicio?",
+          "opciones": [
+            "Rechazarla de plano e indicarle al ciudadano que busque a quién le toca",
+            "Realizar el traslado a la entidad competente dentro del término legal e informarle claramente a la persona a qué entidad fue enviada y con qué número",
+            "Guardarla sin trámite porque no es competencia propia"
+          ],
+          "correcta": 1,
+          "explicacion": "La falta de competencia obliga a trasladar la petición a la autoridad competente e informar de manera clara y trazable al ciudadano."
+        },
+        {
+          "pregunta": "En la gamificación y evaluación de este módulo técnico, ¿por qué se otorgan puntos e insignias?",
+          "opciones": [
+            "Por responder en menos de 10 segundos sin leer el borrador",
+            "Por identificar ambigüedades, estructurar con claridad y aplicar correctamente las pautas de lenguaje claro",
+            "Solo por hacer clic en abrir el documento"
+          ],
+          "correcta": 1,
+          "explicacion": "El sistema reconoce la calidad y justificación de las mejoras en comprensión ciudadana, nunca la rapidez mecánica."
+        }
+      ]
+    },
+    {
+      "id": "mod-3-primeros-auxilios-psicologicos",
+      "numero": 3,
+      "dimension": "socioemocionales",
+      "titulo": "Módulo 3: Exploración del Ser – Primeros Auxilios Psicológicos",
+      "tituloCorto": "Cápsula 1: Mirar, Escuchar y Conectar (PAP)",
+      "formato": "4 microlecciones OMS y escenario",
+      "minutos": 45,
+      "insignia": "Acompañamiento respetuoso",
+      "proposito": "Preparar al servidor para ofrecer una primera respuesta humana, segura y práctica ante una persona afectada por una situación difícil, dentro de su rol institucional y sin sustituir atención clínica profesional.",
+      "microexperiencia": {
+        "titulo": "Escenario ramificado: Mirar · Escuchar · Conectar",
+        "descripcion": "Ante una persona que llega en llanto o crisis emocional al punto de atención, verifica condiciones de seguridad, practica escucha respetuosa sin presionar el relato y selecciona la ruta oficial de apoyo distrital.",
+        "evidencia": "Resolución justificada del escenario simulado, selección de ruta de apoyo y reflexión sobre límites y autocuidado del rol."
+      },
+      "evaluacionSugerida": "Rúbrica de simulación: seguridad, respeto y dignidad, escucha sin presionar, identificación de necesidades prácticas y conexión con apoyo validado.",
+      "gamificacion": "Insignia «Acompañamiento respetuoso» por completar el escenario y justificar decisiones. Salvaguarda ética: no se usan rankings públicos en habilidades emocionales.",
+      "duracionOrientativa": "4 microlecciones de 6–8 min + simulación facilitada de 20–30 min.",
+      "fuente": "Principios OMS «Mirar, Escuchar, Conectar» (Psychological First Aid: Guide for Field Workers) adaptados al rol de servicio ciudadano.",
+      "validacionRequerida": "Requiere revisión por profesional competente de Secretaría Distrital de Salud, articulación con rutas de emergencia (Línea 123 / Línea 106 / Línea Púrpura) y alcance permitido al servidor.",
+      "microlecciones": [
+        {
+          "id": "m3-u1",
+          "titulo": "1. Comprender el alcance: qué son y qué no son los PAP",
+          "minutos": 7,
+          "objetivo": "Distinguir el apoyo humano inicial dentro del rol de atención frente a la terapia, el diagnóstico o la intervención clínica.",
+          "contenido": [
+            "Los Primeros Auxilios Psicológicos (PAP) son una respuesta humana, solidaria y práctica para acompañar a una persona que atraviesa angustia o malestar reciente.",
+            "Qué NO son: no son psicoterapia, no buscan diagnosticar trastornos, no son un interrogatorio sobre el evento traumático ni obligan a la persona a contar detalles dolorosos.",
+            "Conocer los límites de tu rol protege tanto a la persona ciudadana como tu propio bienestar emocional: acompañas el primer momento y conectas con profesionales o rutas especializadas cuando se requiere."
+          ],
+          "actividad": "Clasificar acciones en ventanilla: apoyo inicial apropiado / fuera del rol / requiere activación de ruta especializada.",
+          "evidencia": "Clasificación justificada de alcance del rol."
+        },
+        {
+          "id": "m3-u2",
+          "titulo": "2. Mirar: seguridad, necesidades urgentes y señales de malestar",
+          "minutos": 7,
+          "objetivo": "Verificar condiciones de seguridad del entorno, necesidades básicas inmediatas y señales de crisis intensa antes de intervenir.",
+          "contenido": [
+            "Antes de acercarte, observa durante unos segundos: ¿hay algún riesgo físico inmediato en la sala?, ¿la persona requiere atención médica urgente o privacidad fuera del flujo de la fila?",
+            "Identifica necesidades prácticas urgentes (ofrecer una silla en un espacio tranquilo, un vaso de agua si está disponible, o contactar a emergencias 123 ante riesgo vital).",
+            "Reconoce señales de malestar intenso (desorientación severa, hiperventilación, llanto inconsolable o riesgo de daño) que indican activar de inmediato el apoyo institucional del punto."
+          ],
+          "actividad": "Evaluar una escena en sala de espera e identificar prioridades de seguridad y necesidades urgentes.",
+          "evidencia": "Decisión de seguridad y priorización inicial."
+        },
+        {
+          "id": "m3-u3",
+          "titulo": "3. Escuchar: acercamiento respetuoso sin presionar",
+          "minutos": 8,
+          "objetivo": "Practicar contacto humano calmado, validación digna y preguntas abiertas sobre necesidades actuales sin invadir ni juzgar.",
+          "contenido": [
+            "Acércate con tono sereno, preséntate por tu nombre y rol, y pregunta si desea tomar asiento: tu calma y seguridad emocional ayudan a regular el entorno.",
+            "Pregunta por lo que necesita ahora («¿Hay algo puntual en lo que podamos apoyarle en este momento?») sin presionar para que relate historias personales que no desea contar.",
+            "Evita frases que invalidan o minimizan como «cálmese», «eso no es para tanto», «tiene que ser fuerte» o promesas que tu entidad no puede cumplir."
+          ],
+          "actividad": "Seleccionar respuestas respetuosas en un diálogo simulado y descartar preguntas invasivas o juiciosas.",
+          "evidencia": "Selección de intervenciones de escucha respetuosa."
+        },
+        {
+          "id": "m3-u4",
+          "titulo": "4. Conectar y autocuidado: rutas de apoyo y límites del rol",
+          "minutos": 8,
+          "objetivo": "Conectar a la persona con información verificada, redes de apoyo y servicios distritales, aplicando pautas breves de autocuidado del servidor.",
+          "contenido": [
+            "Ayuda a la persona a priorizar un siguiente paso concreto y conéctala con rutas oficiales validadas (orientador psicosocial, Línea 123 en urgencias, Línea Púrpura 018000112137 para mujeres, Línea 106 o punto de Integración Social).",
+            "Entrega la información escrita o verificada para que la persona no tenga que memorizar datos mientras está angustiada.",
+            "Autocuidado del servidor: después de atender una situación emocionalmente exigente, realiza una pausa consciente de respiración, apóyate en tu líder de punto y respeta los límites de tu función."
+          ],
+          "actividad": "Relacionar tres situaciones ciudadanas con la ruta oficial de apoyo distrital pertinente.",
+          "evidencia": "Ruta de conexión validada y pauta de autocuidado."
+        }
+      ],
+      "preguntas": [
+        {
+          "pregunta": "¿Cuál de las siguientes afirmaciones describe correctamente el alcance de los Primeros Auxilios Psicológicos (PAP) en el servicio a la ciudadanía?",
+          "opciones": [
+            "Consisten en realizar un diagnóstico clínico rápido y dar terapia psicológica en el módulo",
+            "Son un acompañamiento humano, respetuoso y práctico dentro de los límites del rol, orientado a brindar calma, escuchar sin presionar y conectar con rutas de apoyo",
+            "Obligan a pedirle a la persona que cuente con detalle todo el episodio doloroso para poder atenderla"
+          ],
+          "correcta": 1,
+          "explicacion": "Los PAP brindan apoyo humano inicial y conexión práctica con servicios, sin invadir la intimidad ni sustituir la atención clínica profesional."
+        },
+        {
+          "pregunta": "En el principio «Mirar» de la guía OMS de PAP, ¿qué debes verificar primero al notar a una persona en crisis intensa en sala?",
+          "opciones": [
+            "La seguridad del entorno, posibles riesgos urgentes y necesidades básicas inmediatas (como ofrecer asiento o privacidad)",
+            "Si trae todos los recibos públicos impresos antes de saludarla",
+            "Pedirle en voz alta desde el mostrador que deje de llorar para continuar la fila"
+          ],
+          "correcta": 0,
+          "explicacion": "«Mirar» implica evaluar primero seguridad, riesgos urgentes y condiciones básicas de dignidad y resguardo antes de iniciar preguntas."
+        },
+        {
+          "pregunta": "Una ciudadana llora en ventanilla tras una pérdida familiar reciente mientras consulta un trámite. ¿Qué respuesta aplica el principio «Escuchar»?",
+          "opciones": [
+            "«No llore más, cálmese que todos pasamos por eso y hay mucha fila»",
+            "«Lamento mucho el momento difícil que está pasando. Si le parece bien, tome asiento un momento; cuando esté lista revisamos juntos el paso más sencillo para su trámite»",
+            "«Cuénteme exactamente cómo ocurrió todo para saber si le doy prioridad»"
+          ],
+          "correcta": 1,
+          "explicacion": "Valida con respeto, ofrece pausa digna sin presionar el relato íntimo y orienta hacia un apoyo práctico manejable."
+        },
+        {
+          "pregunta": "¿Por qué es clave entregar por escrito el canal o ruta de apoyo en la fase «Conectar»?",
+          "opciones": [
+            "Porque bajo estrés intenso la memoria de trabajo disminuye, y contar con el dato escrito evita que la persona pierda la ruta de ayuda",
+            "Solo por cumplir un requisito de papelería interna",
+            "Para que la persona no vuelva a preguntar nada en el módulo"
+          ],
+          "correcta": 0,
+          "explicacion": "El malestar emocional dificulta retener números o direcciones; anotar el paso claro y verificado facilita que la conexión sea efectiva."
+        },
+        {
+          "pregunta": "¿Qué salvaguarda ética establece la malla curricular para el módulo de Primeros Auxilios Psicológicos?",
+          "opciones": [
+            "Publicar un ranking semanal de quién atiende crisis más rápido en menos segundos",
+            "No usar rankings públicos de habilidades emocionales ni premiar rapidez en decisiones de seguridad o apoyo humano",
+            "Competir entre entidades contando incidentes emocionales reales"
+          ],
+          "correcta": 1,
+          "explicacion": "La dignidad ciudadana y el cuidado psicosocial exigen evaluar criterio y respeto contextual, nunca velocidad ni rankings públicos."
+        }
+      ]
+    },
+    {
+      "id": "mod-4-espacios-multitudinarios",
+      "numero": 4,
+      "dimension": "estrategicas",
+      "titulo": "Módulo 4: Voces Expertas – Manejo de espacios multitudinarios",
+      "tituloCorto": "Cápsula 1: Orientación y coordinación en alta afluencia",
+      "formato": "3 microlecciones y simulación SUGA",
+      "minutos": 35,
+      "insignia": "Orientación coordinada",
+      "proposito": "Reconocer el rol del servidor de atención en escenarios de afluencia masiva y aplicar la orientación, información y escalamiento previstos en el plan del evento y protocolos distritales.",
+      "microexperiencia": {
+        "titulo": "Reto «Conecta la respuesta» en punto masivo",
+        "descripcion": "En una simulación de feria de servicios o evento con alta afluencia, orienta con mensajes autorizados, identifica una situación que excede tu rol y activa el canal exacto hacia el responsable o PMU.",
+        "evidencia": "Mapa de actores/canales y resolución justificada de escenarios conforme al plan del evento."
+      },
+      "evaluacionSugerida": "Evaluación de decisiones contrastadas con el plan del evento y el rol asignado (sin asumir control operativo de multitudes no autorizado).",
+      "gamificacion": "Reto «Conecta la respuesta»: puntos por identificar rol, canal e información oficial pertinente; insignia «Orientación coordinada».",
+      "duracionOrientativa": "3 microlecciones de 6–8 min + ejercicio de mesa de 20 min.",
+      "fuente": "Decreto Distrital 607 de 2025 / SUGA · Circular Externa 036 de 2025 (MinSalud) · Lineamientos Bomberos Bogotá.",
+      "validacionRequerida": "Alinear con el plan específico del evento, guiones autorizados de orientación y cadena oficial de reporte de la entidad.",
+      "microlecciones": [
+        {
+          "id": "m4-u1",
+          "titulo": "1. Entender el escenario y el marco SUGA",
+          "minutos": 7,
+          "objetivo": "Comprender que el rol de atención ciudadana en aglomeraciones se enmarca siempre en el plan oficial del evento y su nivel de complejidad.",
+          "contenido": [
+            "En Bogotá, las actividades de aglomeración de público cuentan con planeación interinstitucional (marco SUGA / Decreto Distrital 607 de 2025) que define puntos de atención, rutas de evacuación, salud y responsables.",
+            "Antes de iniciar turno en una jornada masiva o feria de servicios, todo servidor debe conocer: ubicación de puntos de salud/emergencia, rutas de acceso preferencial, guion oficial del día y líder coordinador del punto.",
+            "Tu función es informar con calma y orientar flujos de servicio dentro de tu módulo, nunca improvisar maniobras operativas de seguridad o control físico de multitudes."
+          ],
+          "actividad": "Revisar la ficha previa de una jornada masiva e identificar los 4 datos indispensables antes de abrir atención.",
+          "evidencia": "Ficha de alistamiento de rol y fuente."
+        },
+        {
+          "id": "m4-u2",
+          "titulo": "2. Orientar e informar con mensajes claros y autorizados",
+          "minutos": 7,
+          "objetivo": "Entregar indicaciones breves, verificadas y tranquilizadoras que eviten rumores o desplazamientos erráticos del público.",
+          "contenido": [
+            "En espacios concurridos el ruido y la prisa aumentan la ansiedad: usa indicaciones cortas, señala puntos de referencia visibles y confirma únicamente información oficial confirmada por la coordinación.",
+            "Nunca difundas rumores ni suposiciones sobre cierres, cupos agotados o incidentes sin confirmación del canal oficial del evento.",
+            "Identifica de forma proactiva a personas mayores, gestantes, niñas/niños o personas con discapacidad en filas extensas para orientarlas al canal preferencial previsto en el plan."
+          ],
+          "actividad": "Elegir el mensaje oficial claro ante un asistente desorientado en una jornada distrital concurrida.",
+          "evidencia": "Respuesta de orientación verificada."
+        },
+        {
+          "id": "m4-u3",
+          "titulo": "3. Coordinar, escalar al canal definido y reportar",
+          "minutos": 8,
+          "objetivo": "Reconocer cuándo una novedad excede el rol de atención y activar de inmediato al enlace de seguridad, salud o PMU.",
+          "contenido": [
+            "Debes escalar de inmediato por el canal establecido cuando observes: emergencia de salud (Circular 036 de 2025), niño o persona vulnerable extraviada, obstrucción peligrosa de salidas o alteración de seguridad.",
+            "Al reportar al líder de punto o enlace del Puesto de Mando Unificado (PMU), entrega datos precisos: ubicación exacta, qué ocurre, cuántas personas involucra y si hay población vulnerable.",
+            "Al cierre de la jornada, registra novedades y cuellos de botella observados para fortalecer la planeación del siguiente operativo."
+          ],
+          "actividad": "Resolver un caso ramificado eligiendo el canal exacto de escalamiento y redactando un reporte breve y preciso.",
+          "evidencia": "Decisión de escalamiento y canal identificado."
+        }
+      ],
+      "preguntas": [
+        {
+          "pregunta": "Antes de iniciar atención al público en una feria distrital masiva, ¿qué información del plan del evento debes confirmar primero?",
+          "opciones": [
+            "Solo el horario de salida personal",
+            "Tu rol asignado, el líder o canal de coordinación, los puntos de salud/emergencia, accesos preferenciales y los mensajes oficiales del servicio",
+            "Ninguna, porque todas las jornadas se improvisan según llegue la fila"
+          ],
+          "correcta": 1,
+          "explicacion": "En escenarios de alta afluencia (marco SUGA), conocer el plan, los puntos de apoyo y la cadena de coordinación es indispensable para orientar con seguridad."
+        },
+        {
+          "pregunta": "Durante un evento concurrido, un ciudadano pregunta si es cierto el rumor de que cerrarán todas las ventanillas en 10 minutos, dato que no te han confirmado. ¿Qué haces?",
+          "opciones": [
+            "Le dices que probablemente sí para que corra al frente de la fila",
+            "Mantienes la calma, le informas el horario oficial vigente, consultas de inmediato por el canal interno de coordinación y evitas replicar rumores no verificados",
+            "Anuncias en voz alta el rumor a toda la fila"
+          ],
+          "correcta": 1,
+          "explicacion": "Replicar información no confirmada en espacios multitudinarios puede provocar aglomeraciones súbitas y pérdida de control del flujo."
+        },
+        {
+          "pregunta": "Observas que una persona sufre un desmayo cerca de tu punto de orientación en una jornada masiva. ¿Cuál es la actuación estratégica correcta dentro de tu rol?",
+          "opciones": [
+            "Administrar medicamentos por cuenta propia sin avisar a nadie",
+            "Activar de inmediato el canal de salud/emergencias definido en el plan del evento indicando ubicación exacta, despejar el entorno inmediato con calma y seguir instrucciones del equipo médico/PMU",
+            "Abandonar el punto sin reportar la novedad"
+          ],
+          "correcta": 1,
+          "explicacion": "El servidor de atención activa con precisión la brigada o punto de salud previsto en el plan sin asumir intervenciones clínicas o de seguridad fuera de su competencia."
+        },
+        {
+          "pregunta": "¿Qué datos hacen que un reporte de escalamiento al coordinador del punto o enlace PMU sea realmente útil?",
+          "opciones": [
+            "Decir únicamente «hay un problema urgente, vengan rápido»",
+            "Indicar ubicación exacta o punto de referencia, descripción concreta de la situación, personas involucradas y presencia de población prioritaria",
+            "Esperar hasta el día siguiente para comentarlo informalmente"
+          ],
+          "correcta": 1,
+          "explicacion": "La precisión en ubicación y naturaleza del evento permite que el equipo competente responda en el menor tiempo posible."
+        },
+        {
+          "pregunta": "¿Cuál de estas acciones excede las funciones del servidor de orientación ciudadana en espacios multitudinarios?",
+          "opciones": [
+            "Orientar hacia el acceso preferencial a una persona mayor",
+            "Asumir por cuenta propia operativos físicos de contención de multitudes o modificar rutas de evacuación sin instrucción de la autoridad competente",
+            "Entregar información autorizada sobre requisitos y puntos de atención"
+          ],
+          "correcta": 1,
+          "explicacion": "Las maniobras operativas de seguridad y evacuación corresponden exclusivamente a las autoridades y brigadas definidas en el plan de emergencias."
+        }
+      ]
+    },
+    {
+      "id": "mod-5-liderazgo-servicio",
+      "numero": 5,
+      "dimension": "estrategicas",
+      "titulo": "Módulo 5: Liderazgo Transformador Orientado al Ciudadano",
+      "tituloCorto": "Cápsula 2: Gestión de flujos, liderazgo y mejora",
+      "formato": "4 microlecciones · Plan de mejora",
+      "minutos": 40,
+      "insignia": "Líder que habilita",
+      "proposito": "Fortalecer la capacidad de líderes y referentes de servicio para orientar al equipo hacia las necesidades ciudadanas, remover barreras operativas y sostener ciclos reales de mejora.",
+      "microexperiencia": {
+        "titulo": "Reto «Destraba el servicio»",
+        "descripcion": "Analiza el caso de un punto de atención con un cuello de botella recurrente, traduce la queja en necesidad ciudadana, distingue barreras removibles por el equipo y formula un experimento concreto de mejora.",
+        "evidencia": "Plan de acción de equipo de una página: necesidad ciudadana, barrera, acción concreta, responsable y fecha de revisión."
+      },
+      "evaluacionSugerida": "Evaluación de conexión con la necesidad ciudadana, viabilidad del experimento, participación del equipo y seguimiento.",
+      "gamificacion": "Misiones «Escuchar», «Acompañar», «Habilitar», «Mejorar»; insignia «Líder que habilita» sin fomentar competencia punitiva entre dependencias.",
+      "duracionOrientativa": "4 microlecciones de 6–8 min + laboratorio de liderazgo de 30 min.",
+      "fuente": "Diseño pedagógico de liderazgo orientado al ciudadano alineado con la Política Pública Distrital de Servicio a la Ciudadanía.",
+      "validacionRequerida": "Validar con el marco distrital de competencias comportamentales, Talento Humano y responsabilidades formales de coordinación.",
+      "microlecciones": [
+        {
+          "id": "m5-u1",
+          "titulo": "1. Poner la ciudadanía en el centro de las prioridades",
+          "minutos": 7,
+          "objetivo": "Traducir métricas, PQRSD y experiencias ciudadanas en una prioridad clara y compartida por el equipo.",
+          "contenido": [
+            "El liderazgo en servicio público empieza por hacerse cargo del impacto real en el tiempo y la dignidad de las personas, más allá de cumplir indicadores aislados.",
+            "Cuando el equipo comprende qué problema concreto le resuelve a un ciudadano (por ejemplo, evitarle perder medio día laboral por una orientación incompleta), el sentido de propósito se multiplica.",
+            "Liderar con coherencia significa modelar en el trato al equipo la misma empatía, claridad y respeto que esperamos hacia la ciudadanía."
+          ],
+          "actividad": "Traducir un reporte frío de devoluciones de trámites en una declaración clara de necesidad ciudadana priorizada.",
+          "evidencia": "Declaración de necesidad ciudadana priorizada."
+        },
+        {
+          "id": "m5-u2",
+          "titulo": "2. Escuchar al equipo e identificar barreras reales",
+          "minutos": 7,
+          "objetivo": "Mapear las fricciones operativas que enfrentan quienes atienden en primera línea, separando causas controlables de las escalables.",
+          "contenido": [
+            "Quienes atienden ventanilla, teléfono y chat conocen primero qué instructivo está desactualizado o qué paso confunde a los usuarios.",
+            "Clasifica las barreras reportadas en dos grupos: 1) Controlables en el punto (guiones confusos, señalización, turnos de apoyo en hora pico) y 2) Escalables a nivel técnico o normativo con evidencia.",
+            "Escuchar sin buscar culpables crea seguridad psicológica para detectar errores temprano y corregirlos en equipo."
+          ],
+          "actividad": "Construir un mapa breve diferenciando barreras removibles hoy por el equipo frente a barreras que requieren escalamiento.",
+          "evidencia": "Mapa de barreras clasificado."
+        },
+        {
+          "id": "m5-u3",
+          "titulo": "3. Acompañar y dar retroalimentación formativa",
+          "minutos": 7,
+          "objetivo": "Convertir observaciones vagas o correctivas en conversaciones específicas, respetuosas y orientadas a una práctica concreta.",
+          "contenido": [
+            "Evita juicios generales como «te falta actitud»; describe la situación observada, reconoce lo que sí funcionó y acuerda un ajuste observable para la siguiente atención.",
+            "Apóyate en datos agregados y prácticas voluntarias de SAVIA respetando siempre el consentimiento informado y la privacidad individual.",
+            "Una buena conversación de acompañamiento dura 5 minutos y deja al servidor con una frase o herramienta clara para probar de inmediato."
+          ],
+          "actividad": "Reescribir una retroalimentación ambigua en un guion breve, respetuoso y accionable.",
+          "evidencia": "Guion breve de conversación formativa."
+        },
+        {
+          "id": "m5-u4",
+          "titulo": "4. Habilitar un experimento pequeño de mejora",
+          "minutos": 9,
+          "objetivo": "Diseñar un ajuste acotado con responsable, indicador sencillo y fecha cierta de revisión en equipo.",
+          "contenido": [
+            "Las mejoras sostenibles rara vez empiezan con reformas gigantes: comienzan probando durante dos semanas un ajuste concreto (como una lista visual de 3 requisitos antes de tomar turno).",
+            "Toda ficha de mejora define cuatro elementos: necesidad ciudadana, barrera que destraba, acción concreta con responsable y fecha de revisión de resultados.",
+            "Celebrar y documentar los aprendizajes del equipo —sin rankings punitivos entre entidades— consolida una cultura de mejora continua."
+          ],
+          "actividad": "Completar la ficha «Destraba el servicio» con acción, responsable y revisión a 15 días.",
+          "evidencia": "Ficha de experimento de mejora lista."
+        }
+      ],
+      "preguntas": [
+        {
+          "pregunta": "En un punto de atención, el 35 % de las personas llega a ventanilla sin un soporte clave porque el aviso de entrada usa siglas técnicas. ¿Qué hace un liderazgo orientado al ciudadano?",
+          "opciones": [
+            "Culpar a los ciudadanos por no entender la norma",
+            "Escuchar al equipo de primera línea, reescribir de inmediato la guía rápida en lenguaje claro a la entrada y medir en dos semanas si bajan las devoluciones",
+            "Esperar un año a una reforma estructural sin hacer ajustes informativos locales"
+          ],
+          "correcta": 1,
+          "explicacion": "Remueve una barrera controlable en el punto con un experimento concreto y medible centrado en ahorrar tiempo a la ciudadanía."
+        },
+        {
+          "pregunta": "¿Cuál de las siguientes frases ejemplifica una retroalimentación formativa y respetuosa a un servidor del equipo?",
+          "opciones": [
+            "«Siempre atiendes mal cuando hay fila larga, tienes que cambiar»",
+            "«Noté que mantuviste un tono muy sereno con el ciudadano molesto; para el próximo caso probemos cerrar resumiendo los 2 pasos por escrito para que se vaya seguro»",
+            "«No me importa qué pasó, solo baja el tiempo de llamada»"
+          ],
+          "correcta": 1,
+          "explicacion": "Reconoce una fortaleza real observada y propone una práctica concreta, respetuosa y verificable para la siguiente interacción."
+        },
+        {
+          "pregunta": "¿Para qué sirve separar las barreras reportadas por el equipo entre «controlables en el equipo» y «requieren escalamiento»?",
+          "opciones": [
+            "Para archivar todo y no hacer nada",
+            "Para actuar de inmediato sobre lo que el equipo sí puede destrabar hoy y sustentar con datos claros lo que debe gestionarse con otras áreas",
+            "Para trasladar toda responsabilidad a sistemas"
+          ],
+          "correcta": 1,
+          "explicacion": "Evita la parálisis: habilita victorias rápidas en el punto y profesionaliza el escalamiento institucional con evidencia."
+        },
+        {
+          "pregunta": "¿Qué cuatro elementos mínimos debe incluir la ficha de un experimento corto de mejora en el servicio?",
+          "opciones": [
+            "Necesidad ciudadana, barrera identificada, acción concreta con responsable y fecha de revisión",
+            "Solo una lista general de buenos deseos sin fecha",
+            "Un ranking público sancionatorio con nombres propios"
+          ],
+          "correcta": 0,
+          "explicacion": "Conectar necesidad, barrera, responsable y fecha de revisión convierte las buenas intenciones en aprendizaje verificable."
+        },
+        {
+          "pregunta": "Según las reglas de gamificación del programa, ¿cómo se reconoce el avance colectivo en liderazgo y mejora?",
+          "opciones": [
+            "Comparando públicamente entidades con funciones y volúmenes incomparables",
+            "Reconociendo a los equipos que completan y documentan un ciclo de mejora ciudadana para compartirlo en el banco de prácticas",
+            "Premiando a quien cierre casos sin escuchar al ciudadano"
+          ],
+          "correcta": 1,
+          "explicacion": "El reconocimiento colectivo destaca aprendizajes transferibles y mejoras documentadas, respetando la equidad entre contextos institucionales."
+        }
+      ]
+    },
+    {
+      "id": "mod-6-charlas-expertos",
+      "numero": 6,
+      "dimension": "estrategicas",
+      "titulo": "Módulo 6: Charlas con Expertos Temáticos – Innovación y Servicio",
+      "tituloCorto": "Cápsula 3: Transferencia de charlas e innovación",
+      "formato": "3 microlecciones · Pasaporte de ideas",
+      "minutos": 30,
+      "insignia": "Conector de ideas",
+      "proposito": "Convertir las conversaciones y charlas con referentes temáticos en aprendizajes concretos, críticos y transferibles a los retos reales de servicio de cada entidad.",
+      "microexperiencia": {
+        "titulo": "Pasaporte de transferencia: Antes · Durante · Después",
+        "descripcion": "Prepara una pregunta conectada con un reto real de tu punto, distingue ideas de evidencias durante la charla y completa la matriz «Qué adaptar / Qué no trasladar aún / Qué validar».",
+        "evidencia": "Ficha de transferencia completada con propuesta de micro-prueba o pregunta técnica de validación."
+      },
+      "evaluacionSugerida": "Verificación de comprensión y pertinencia contextual de la transferencia (sin puntuar opiniones personales ni popularidad).",
+      "gamificacion": "Pasaporte de aprendizaje con sello por ficha de transferencia completada e insignia «Conector de ideas».",
+      "duracionOrientativa": "Preparación 5 min + charla 30–45 min + reflexión aplicada 8–10 min.",
+      "fuente": "Metodología de transferencia activa Antes-Durante-Después · Innovación abierta en servicio público (Manual V3).",
+      "validacionRequerida": "Articular con la agenda oficial de expertos invitados, temáticas priorizadas y revisión jurídica/operativa antes de adoptar pilotos.",
+      "microlecciones": [
+        {
+          "id": "m6-u1",
+          "titulo": "1. Preparar (Antes): formular una pregunta desde un reto real",
+          "minutos": 5,
+          "objetivo": "Asistir a una charla experta con un problema concreto de atención ciudadana en mente para activar escucha focalizada.",
+          "contenido": [
+            "Una charla experta genera verdadero impacto cuando llegas con una pregunta real de tu servicio, en vez de escuchar de manera pasiva.",
+            "Transforma inquietudes amplias («¿cómo mejorar todo el servicio?») en preguntas accionables («¿qué práctica ayudó a reducir la incertidumbre en tiempos de espera de población mayor?»).",
+            "Conectar la conversación con una brecha real de tu entidad multiplica la retención y utilidad del espacio."
+          ],
+          "actividad": "Convertir un problema general de atención en una pregunta focalizada para un experto invitado.",
+          "evidencia": "Pregunta priorizada previa a la charla."
+        },
+        {
+          "id": "m6-u2",
+          "titulo": "2. Capturar (Durante): distinguir idea clave, evidencia y contexto",
+          "minutos": 7,
+          "objetivo": "Separar las opiniones inspiradoras de los principios respaldados por evidencia y entender en qué contexto funcionaron.",
+          "contenido": [
+            "Durante la charla, registra tres columnas sencillas: 1) Idea o principio central, 2) Evidencia o resultado observado y 3) Contexto donde se aplicó.",
+            "Una práctica exitosa en otra ciudad o sector no se copia mecánicamente: primero comprendemos qué mecanismo humano o técnico hizo que funcionara.",
+            "Identificar las condiciones previas (normativa, canal, población) evita frustraciones al llevar ideas nuevas a la entidad."
+          ],
+          "actividad": "Clasificar los enunciados de un caso experto en idea central, dato de evidencia y condición de contexto.",
+          "evidencia": "Ficha de escucha estructurada."
+        },
+        {
+          "id": "m6-u3",
+          "titulo": "3. Transferir (Después): adaptar, descartar por ahora o validar",
+          "minutos": 8,
+          "objetivo": "Traducir lo aprendido en una propuesta responsable que distinga qué puede probarse hoy y qué requiere aval normativo o técnico.",
+          "contenido": [
+            "Al terminar, aplica el filtro de transferencia en tres casillas: «Qué puedo adaptar en mi práctica diaria», «Qué no debemos trasladar aún» y «Qué debo validar con mi líder o área jurídica».",
+            "Formula una prueba pequeña o aprendizaje compartible de 5 minutos con tus colegas de turno para multiplicar el valor de la sesión.",
+            "En el servicio público, innovar con responsabilidad significa combinar creatividad ciudadana con pleno respeto por la legalidad y los protocolos vigentes."
+          ],
+          "actividad": "Completar la ficha «Qué aprendí / qué podría adaptar / qué debo validar» sobre una innovación de servicio.",
+          "evidencia": "Ficha de transferencia lista para compartir."
+        }
+      ],
+      "preguntas": [
+        {
+          "pregunta": "¿Cuál es la mejor preparación de 5 minutos antes de asistir a una charla con un experto en servicio ciudadano?",
+          "opciones": [
+            "Entrar sin ningún objetivo y esperar a ver si algo resulta entretenido",
+            "Formular una pregunta concreta conectada con un reto real de atención que enfrenta tu equipo o entidad",
+            "Copiar preguntas genéricas que no tienen relación con la ciudadanía"
+          ],
+          "correcta": 1,
+          "explicacion": "Partir de un reto real activa la escucha selectiva y facilita encontrar principios aplicables al trabajo cotidiano."
+        },
+        {
+          "pregunta": "Durante una charla sobre innovación pública, ¿qué tres elementos conviene distinguir en tu ficha de escucha?",
+          "opciones": [
+            "Idea o principio clave, evidencia/resultado presentado y contexto en el que se implementó",
+            "Solo frases motivacionales sin revisar cómo ni dónde se aplicaron",
+            "La popularidad del conferencista en redes sociales"
+          ],
+          "correcta": 0,
+          "explicacion": "Distinguir principio, evidencia y contexto permite valorar con criterio técnico qué es transferible al Distrito."
+        },
+        {
+          "pregunta": "Un experto internacional presenta una práctica en la que eliminaron un requisito legal que en Colombia sí exige una ley nacional. Según la fase «Transferir», ¿qué corresponde hacer?",
+          "opciones": [
+            "Dejar de pedir el requisito legal mañana mismo por iniciativa propia",
+            "Extraer el principio útil (por ejemplo, explicar mejor el requisito con una guía visual), marcar la eliminación del requisito bajo «requiere validación normativa / no trasladar sin aval» y escalar la inquietud",
+            "Descartar absolutamente toda mejora comunicativa"
+          ],
+          "correcta": 1,
+          "explicacion": "La transferencia responsable adapta principios útiles dentro de tu competencia y somete cualquier cambio normativo a validación oficial."
+        },
+        {
+          "pregunta": "¿Cómo se obtiene la insignia «Conector de ideas» en el Pasaporte de aprendizaje?",
+          "opciones": [
+            "Dejando abierta la videollamada sin participar",
+            "Completando la reflexión aplicada de transferencia y documentando una adaptación práctica o pregunta fundamentada de validación",
+            "Dando la calificación más alta de popularidad al invitado"
+          ],
+          "correcta": 1,
+          "explicacion": "La evaluación valora la comprensión y pertinencia de la transferencia al servicio, nunca opiniones ni popularidad."
+        },
+        {
+          "pregunta": "¿Por qué socializar en 5 minutos la ficha de transferencia con tu equipo multiplica el impacto del módulo?",
+          "opciones": [
+            "Porque convierte una charla individual en conocimiento compartido y permite acordar micro-mejoras validadas en el punto de atención",
+            "Solo para llenar formatos administrativos",
+            "Para reemplazar los protocolos oficiales sin revisión"
+          ],
+          "correcta": 0,
+          "explicacion": "Compartir aprendizajes filtrados por contexto acelera la mejora colectiva respetando las validaciones institucionales."
+        }
+      ]
+    }
+  ],
+  "sistemaGamificacion": [
+    {
+      "elemento": "Progreso",
+      "regla": "Mostrar avance por dimensión, módulo y microlección; distinguir completado de dominio demostrado.",
+      "aplicacion": "Barra de progreso individual y estados «Por iniciar», «Visto», «Practicado» y «Demostrado»."
+    },
+    {
+      "elemento": "Puntos y dominio",
+      "regla": "Reconocer respuestas correctas justificadas, mejoras en lenguaje claro y decisiones coherentes con el protocolo.",
+      "aplicacion": "No se otorgan puntos por rapidez, clics automáticos ni simple asistencia."
+    },
+    {
+      "elemento": "Insignias curriculares",
+      "regla": "Entregar insignias al completar las microlecciones y aprobar la evaluación aplicada (80 %).",
+      "aplicacion": "Navegante del Manual · Editor claro · Acompañamiento respetuoso · Orientación coordinada · Líder que habilita · Conector de ideas."
+    },
+    {
+      "elemento": "Reintentos formativos",
+      "regla": "Permitir reintento tras retroalimentación explicativa paso a paso.",
+      "aplicacion": "El objetivo es aprender y corregir con fundamento en la fuente oficial, sin penalizar el error inicial."
+    },
+    {
+      "elemento": "Salvaguardas éticas",
+      "regla": "No usar rankings públicos de habilidades emocionales ni premiar velocidad en decisiones de seguridad o PAP.",
+      "aplicacion": "Privacidad, dignidad ciudadana y evaluación contextual."
+    }
+  ],
+  "referenciasOficiales": [
+    {
+      "nombre": "Manual de Servicio a la Ciudadanía del Distrito Capital V3 (Cap. I y III, nov. 2025)",
+      "uso": "Base normativa y operativa de principios, derechos, accesibilidad, enfoque diferencial y lenguaje claro.",
+      "url": "https://www.secretariageneral.gov.co"
+    },
+    {
+      "nombre": "OMS – Psychological First Aid: Guide for Field Workers",
+      "uso": "Estructura técnica Mirar, Escuchar y Conectar del Módulo 3 (sujeta a validación de Secretaría de Salud).",
+      "url": "https://iris.who.int/bitstream/handle/10665/44615/9789241548205_eng.pdf"
+    },
+    {
+      "nombre": "Ministerio de Salud – Circular Externa 036 de 2025",
+      "uso": "Lineamientos de preparación y articulación en salud en aglomeraciones de público.",
+      "url": "https://www.minsalud.gov.co/Normatividad_Nuevo/Circular%20Externa%20No%20036%20de%202025.pdf"
+    },
+    {
+      "nombre": "Alcaldía Mayor de Bogotá – Decreto Distrital 607 de 2025 / SUGA",
+      "uso": "Marco distrital de aglomeraciones, complejidad, planes y coordinación interinstitucional.",
+      "url": "https://www.bogotajuridica.gov.co/sisjur/normas/Norma1.jsp?dt=S&i=191684"
+    },
+    {
+      "nombre": "UAE Cuerpo Oficial de Bomberos Bogotá – Gestión de Aglomeraciones",
+      "uso": "Contexto de clasificación de escenarios masivos y articulación con planes de emergencia.",
+      "url": "https://www.bomberosbogota.gov.co/transparencia/tramites-servicios/gestion-aglomeraciones"
+    }
+  ]
+}

@@ -460,3 +460,107 @@ export interface CargaRegistrada {
   rechazadas: number;
   certificados: number;
 }
+
+// ---------- Etapa 2 · Ruta por modalidad y Malla Curricular ----------
+export type EstadoDominioModulo = 'por_iniciar' | 'visto' | 'practicado' | 'demostrado';
+
+export interface SesionSincronicaVista {
+  id: string;
+  dimension: Dimension;
+  titulo: string;
+  minutos: number;
+  horario: string;
+  espacio: string;
+  modalidadDetalle: string;
+  accionTexto: string;
+  destacada: boolean;
+  moduloRelacionadoId: string;
+  objetivo: string;
+  inscrito: boolean;
+  fechaInscripcion: string | null;
+}
+
+export interface ModuloMallaResumen {
+  id: string;
+  numero: number;
+  dimension: Dimension;
+  titulo: string;
+  tituloCorto: string;
+  formato: string;
+  minutos: number;
+  insignia: string;
+  proposito: string;
+  microexperiencia: { titulo: string; descripcion: string; evidencia: string };
+  evaluacionSugerida: string;
+  gamificacion: string;
+  duracionOrientativa: string;
+  fuente: string;
+  validacionRequerida: string;
+  avance: number;
+  estadoDominio: EstadoDominioModulo;
+  microleccionesCompletadas: number;
+  totalMicrolecciones: number;
+  aprobado: boolean;
+  mejorPuntaje: number | null;
+  intentos: number;
+  preguntasTotal: number;
+}
+
+export interface ColumnaDimensionMalla {
+  id: Dimension;
+  titulo: string;
+  subtitulo: string;
+  icono: string;
+  color: 'azul' | 'rojo' | 'verde';
+  enfoqueEvaluacion: string;
+  porcentaje: number;
+  sincronicas: SesionSincronicaVista[];
+  asincronicas: ModuloMallaResumen[];
+}
+
+export interface MallaCurricularVista {
+  titulo: string;
+  proposito: string;
+  notaAlcance: string;
+  conteos: {
+    todas: number;
+    sincronicas: number;
+    asincronicas: number;
+    insigniasGanadas: number;
+    sesionesInscritas: number;
+  };
+  columnas: ColumnaDimensionMalla[];
+  sistemaGamificacion: Array<{ elemento: string; regla: string; aplicacion: string }>;
+  referenciasOficiales: Array<{ nombre: string; uso: string; url: string }>;
+}
+
+export interface MicroleccionMallaVista {
+  id: string;
+  titulo: string;
+  minutos: number;
+  objetivo: string;
+  contenido: string[];
+  actividad: string;
+  evidencia: string;
+  completada: boolean;
+}
+
+export interface ModuloMallaDetalle extends ModuloMallaResumen {
+  microlecciones: MicroleccionMallaVista[];
+  preguntas: Array<{ pregunta: string; opciones: string[] }>;
+  sesionesRelacionadas: Array<Omit<SesionSincronicaVista, 'fechaInscripcion'>>;
+}
+
+export interface ResultadoModuloMalla {
+  moduloId: string;
+  titulo: string;
+  insignia: string;
+  insigniaNueva: boolean;
+  aciertos: number;
+  total: number;
+  porcentaje: number;
+  aprobado: boolean;
+  avance: number;
+  estadoDominio: EstadoDominioModulo;
+  detalle: Array<{ correcta: boolean; correctaIndice: number; elegida: number | null; explicacion: string }>;
+}

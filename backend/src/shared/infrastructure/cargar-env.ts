@@ -3,8 +3,10 @@ import * as path from 'path';
 
 /**
  * Carga un .env local (backend/ o raíz del repo) cuando se corre sin Docker.
- * No pisa variables que ya vengan del entorno. Se importa antes que todo en main.ts.
+ * En desarrollo local prevalece sobre variables globales heredadas del sistema (ej. un DATABASE_URL viejo de Windows).
  */
+const sobreescribirLocal = !process.env.VERCEL && process.env.NODE_ENV !== 'test';
+
 for (const ruta of [path.resolve(process.cwd(), '.env'), path.resolve(process.cwd(), '..', '.env')]) {
   if (!fs.existsSync(ruta)) continue;
   for (const linea of fs.readFileSync(ruta, 'utf8').split(/\r?\n/)) {
@@ -14,7 +16,7 @@ for (const ruta of [path.resolve(process.cwd(), '.env'), path.resolve(process.cw
     if (idx === -1) continue;
     const clave = limpia.slice(0, idx).trim();
     const valor = limpia.slice(idx + 1).trim().replace(/^["']|["']$/g, '');
-    if (clave && !process.env[clave]) process.env[clave] = valor;
+    if (clave && (sobreescribirLocal || !process.env[clave])) process.env[clave] = valor;
   }
   break;
 }

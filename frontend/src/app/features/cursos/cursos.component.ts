@@ -32,6 +32,19 @@ import { IconoComponent } from '../../shared/ui/icono.component';
 
     @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
 
+    <section class="banner-malla">
+      <div class="fila" style="gap: 0.85rem;">
+        <span class="icono-malla"><pc-icono nombre="ruta" [tam]="22" /></span>
+        <div>
+          <p class="negrita" style="margin: 0;">Etapa 2 · Ruta de aprendizaje por modalidad y Malla Curricular (6 módulos)</p>
+          <p class="pequeno suave" style="margin: 0.15rem 0 0;">Explora las sesiones sincrónicas en vivo y los módulos asincrónicos en Habilidades Técnicas, Socioemocionales y Estratégicas.</p>
+        </div>
+      </div>
+      <a class="boton rojo" routerLink="/ruta/aprendizaje">
+        Abrir modalidades y malla <pc-icono nombre="derecha" [tam]="16" />
+      </a>
+    </section>
+
     <h2 class="titulo-bloque" id="seccion-cursos">Cursos</h2>
     @for (g of grupos(); track g.nombre) {
       <h3 class="titulo-grupo">{{ g.nombre }}</h3>
@@ -84,6 +97,15 @@ import { IconoComponent } from '../../shared/ui/icono.component';
   `,
   styles: `
     .contadores { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .banner-malla {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+      padding: 1rem 1.25rem; margin-bottom: 0.5rem; border-radius: var(--radio);
+      background: var(--fondo-azul); border: 1px solid var(--borde-azul);
+    }
+    .icono-malla {
+      width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
+      background: var(--color-boton-primario); color: #fff; display: grid; place-items: center;
+    }
     .contador { min-width: 160px; text-align: left; margin: 0; padding: 0.75rem 1rem; border: 1px solid var(--color-borde); border-radius: 12px; background: var(--color-superficie-alt); color: inherit; font: inherit; cursor: pointer; }
     .contador:hover { border-color: var(--color-azul); }
     .contador p { margin: 0; }

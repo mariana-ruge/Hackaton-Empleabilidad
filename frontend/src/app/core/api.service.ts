@@ -29,6 +29,10 @@ import {
   CargaRegistrada,
   ProgramaReal,
   ResultadoCarga,
+  MallaCurricularVista,
+  ModuloMallaDetalle,
+  ResultadoModuloMalla,
+  EstadoDominioModulo,
 } from './models';
 
 /** Cliente del API. El proxy (proxy.conf.json / nginx) envía /api al backend. */
@@ -97,6 +101,30 @@ export class ApiService {
   curso(id: string) { return this.http.get<CursoDetalle>(`${this.base}/cuida/cursos/${id}`); }
   responderCurso(id: string, respuestas: Array<number | null>) {
     return this.http.post<ResultadoCurso>(`${this.base}/cuida/cursos/${id}/responder`, { respuestas });
+  }
+
+  // ---------- Etapa 2 · Ruta por modalidad y Malla Curricular ----------
+  malla() { return this.http.get<MallaCurricularVista>(`${this.base}/cuida/malla`); }
+  moduloMalla(id: string) { return this.http.get<ModuloMallaDetalle>(`${this.base}/cuida/malla/modulos/${id}`); }
+  inscribirSesionMalla(id: string, cancelar = false) {
+    return this.http.post<{ sesionId: string; titulo: string; horario: string; espacio: string; inscrito: boolean }>(
+      `${this.base}/cuida/malla/sesiones/${id}/inscribir`,
+      { cancelar },
+    );
+  }
+  completarMicroleccionMalla(moduloId: string, unidadId: string) {
+    return this.http.post<{
+      moduloId: string;
+      microleccionId: string;
+      completada: boolean;
+      avance: number;
+      estadoDominio: EstadoDominioModulo;
+      microleccionesCompletadas: number;
+      totalMicrolecciones: number;
+    }>(`${this.base}/cuida/malla/modulos/${moduloId}/microlecciones/${unidadId}`, {});
+  }
+  evaluarModuloMalla(id: string, respuestas: Array<number | null>) {
+    return this.http.post<ResultadoModuloMalla>(`${this.base}/cuida/malla/modulos/${id}/evaluar`, { respuestas });
   }
 
   // ---------- CUIDA · gestión ----------

@@ -68,7 +68,7 @@ export class ResumenServidor {
     const [diagnosticos, practicas, actividad, certificaciones, asignaciones] = await Promise.all([
       this.repo.diagnosticos(cuidadorId),
       this.repo.practicas(cuidadorId),
-      this.repo.eventos(cuidadorId, ['reto', 'capsula', 'curso', 'sesion_programa', 'certificacion', 'nivel', 'diagnostico', 'practica']),
+      this.repo.eventos(cuidadorId, ['reto', 'capsula', 'curso', 'modulo_malla', 'microleccion_malla', 'inscripcion_sesion', 'sesion_programa', 'certificacion', 'nivel', 'diagnostico', 'practica']),
       this.repo.certificaciones(cuidadorId),
       this.repo.asignaciones({ cuidadorId }),
     ]);
@@ -115,7 +115,11 @@ export class ResumenServidor {
       retosCorrectos: retos.filter((e) => e.datos.correcta).length,
       capacidades: actual,
     });
-    const fechasActividad = [...practicas.map((p) => p.fecha), ...retos.map((e) => e.fecha), ...actividad.filter((e) => e.tipo === 'capsula' || e.tipo === 'curso').map((e) => e.fecha)];
+    const fechasActividad = [
+      ...practicas.map((p) => p.fecha),
+      ...retos.map((e) => e.fecha),
+      ...actividad.filter((e) => e.tipo === 'capsula' || e.tipo === 'curso' || e.tipo === 'modulo_malla' || e.tipo === 'microleccion_malla').map((e) => e.fecha),
+    ];
     const minutosCapsulas = [...capsulasHechas].reduce((s, id) => s + (capsulas.get(id)?.minutos ?? 0), 0);
     const habil = habilidades(promRecientes);
 
@@ -203,6 +207,30 @@ export class ResumenServidor {
             const curso = this.contenido.cursos.find((x) => x.id === d.curso_id);
             return { tipo: e.tipo, fecha: e.fecha, titulo: `Curso: ${curso?.nombre ?? d.curso_id}`, detalle: d.aprobado ? `Curso aprobado (${d.porcentaje} %)` : `Test ${d.porcentaje} % · Puedes repetirlo`, enlace: { ruta: `/cursos/${d.curso_id}` } };
           }
+          case 'modulo_malla':
+            return {
+              tipo: e.tipo,
+              fecha: e.fecha,
+              titulo: `Malla: ${d.titulo ?? d.modulo_id}`,
+              detalle: d.aprobado ? `Dominio demostrado (${d.porcentaje} %) · Insignia ${d.insignia ?? ''}`.trim() : `Evaluación ${d.porcentaje} % · Reintento disponible`,
+              enlace: { ruta: `/ruta/aprendizaje/${d.modulo_id}` },
+            };
+          case 'microleccion_malla':
+            return {
+              tipo: e.tipo,
+              fecha: e.fecha,
+              titulo: `Microlección: ${d.titulo ?? d.microleccion_id}`,
+              detalle: 'Completada en la malla curricular',
+              enlace: { ruta: `/ruta/aprendizaje/${d.modulo_id}` },
+            };
+          case 'inscripcion_sesion':
+            return {
+              tipo: e.tipo,
+              fecha: e.fecha,
+              titulo: `Sesión en vivo: ${d.titulo ?? d.sesion_id}`,
+              detalle: d.inscrito === false ? 'Cupo liberado' : 'Cupo inscrito',
+              enlace: { ruta: '/ruta/aprendizaje' },
+            };
           case 'certificacion':
             return { tipo: e.tipo, fecha: e.fecha, titulo: 'Certificación: Cuidador de la Confianza', detalle: 'Programa anual completado', enlace: { ruta: '/logros' } };
           case 'nivel':

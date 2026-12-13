@@ -14,6 +14,8 @@ export const routes: Routes = [
       { path: 'perfil', loadComponent: () => import('./features/perfil/perfil.component').then((m) => m.PerfilComponent) },
       { path: 'diagnostico', loadComponent: () => import('./features/diagnostico/diagnostico.component').then((m) => m.DiagnosticoComponent) },
       { path: 'ruta', loadComponent: () => import('./features/ruta/ruta.component').then((m) => m.RutaComponent) },
+      { path: 'ruta/aprendizaje', loadComponent: () => import('./features/ruta/aprendizaje-modalidades.component').then((m) => m.AprendizajeModalidadesComponent) },
+      { path: 'ruta/aprendizaje/:id', loadComponent: () => import('./features/ruta/modulo-malla.component').then((m) => m.ModuloMallaComponent) },
       { path: 'retos', loadComponent: () => import('./features/retos/retos.component').then((m) => m.RetosComponent) },
       { path: 'cursos', loadComponent: () => import('./features/cursos/cursos.component').then((m) => m.CursosComponent) },
       { path: 'cursos/:id', loadComponent: () => import('./features/cursos/curso.component').then((m) => m.CursoComponent) },

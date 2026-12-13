@@ -176,8 +176,8 @@ export function rutaAprendizaje(e: {
     {
       numero: 2, nombre: 'Aprendizaje', minutos: 270,
       objetivo: 'Dominar principios de lenguaje claro, empatía y protocolos de atención en 3 sesiones de 90 min (4,5 horas de formación).',
-      actividades: `3 sesiones de 90 min (4,5 h), ${e.capsulasTotal} cápsulas interactivas y guía de servicio.`,
-      avance: r((e.capsulasCompletadas / Math.max(1, e.capsulasTotal)) * 100), accion: { texto: 'Ver cápsulas', ruta: '/retos' },
+      actividades: `3 sesiones de 90 min (4,5 h), 6 módulos de la malla curricular y cápsulas interactivas.`,
+      avance: r((e.capsulasCompletadas / Math.max(1, e.capsulasTotal)) * 100), accion: { texto: 'Ver ruta y malla curricular', ruta: '/ruta/aprendizaje' },
     },
     {
       numero: 3, nombre: 'Certificación', minutos: null,
