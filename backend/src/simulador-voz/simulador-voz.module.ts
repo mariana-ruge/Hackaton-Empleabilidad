@@ -16,7 +16,7 @@ import { SesionMemoryRepository } from '../practica/infrastructure/memory/sesion
 import { PiiFilterAdapter } from '../practica/infrastructure/privacy/pii-filter.adapter';
 import { RecordacionController } from '../recordacion/recordacion.controller';
 import { config } from '../shared/infrastructure/config';
-import { DatosSinteticosStore } from '../shared/infrastructure/datos-sinteticos.store';
+import { VozRepositorio } from './voz.repositorio';
 
 const logger = new Logger('SimuladorVoz');
 const clave = (k?: string) => (k && !k.includes('reemplazar') ? k : undefined);
@@ -24,12 +24,13 @@ const clave = (k?: string) => (k && !k.includes('reemplazar') ? k : undefined);
 /**
  * Simulador por voz (aporte de Mariana): ciudadano con avatar y voz, métricas de tono,
  * redes MLP (perfil adaptativo, tono de voz, habilidades) y blindaje anti-alucinación.
- * Corre en memoria con sus 27 casos y queda montado bajo /voz (ver app.module.ts).
+ * Casos, servidores, prácticas y pulsos viven en Postgres (VozRepositorio); solo la conversación en curso
+ * está en memoria y se borra al cerrar (Ley 1581). Queda montado bajo /voz (ver app.module.ts).
  */
 @Module({
   controllers: [SimuladorVozController, CasosAdminController, RecordacionController],
   providers: [
-    DatosSinteticosStore,
+    VozRepositorio,
     IniciarPracticaUseCase,
     EnviarMensajeUseCase,
     CerrarPracticaUseCase,

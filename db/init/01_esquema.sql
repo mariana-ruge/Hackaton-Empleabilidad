@@ -19,7 +19,8 @@ CREATE TABLE cuidador (
                           CHECK (rol IN ('cuidador', 'lider_entidad', 'direccion_calidad')),
   consentimiento        BOOLEAN NOT NULL DEFAULT FALSE,
   consentimiento_fecha  TIMESTAMPTZ,
-  fecha_alta            DATE NOT NULL DEFAULT CURRENT_DATE
+  fecha_alta            DATE NOT NULL DEFAULT CURRENT_DATE,
+  usuario_demo          TEXT UNIQUE                  -- ingreso simulado (x-demo-user); NULL en producción
 );
 CREATE INDEX idx_cuidador_entidad ON cuidador (entidad_id);
 
@@ -51,6 +52,29 @@ CREATE TABLE caso (
   actualizado_el  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
+-- Contenido editorial (retos, cápsulas, cursos, diagnóstico, recordación, plantillas de voz y directorio
+-- de instituciones). Se siembra desde content/ al arrancar; un ítem solo se reemplaza si cambió en el
+-- archivo (hash_archivo), así lo editado en la base se conserva.
+CREATE TABLE contenido_item (
+  tipo            TEXT NOT NULL,
+  id              TEXT NOT NULL,
+  orden           INT  NOT NULL DEFAULT 0,
+  datos           JSONB NOT NULL,
+  hash_archivo    TEXT,
+  actualizado_el  TIMESTAMPTZ NOT NULL DEFAULT now(),
+  PRIMARY KEY (tipo, id)
+);
+
+-- Casos del simulador por voz (otro formato de ficha). Se cargan de content/casos/casos.json al arrancar
+-- sin pisar los existentes; los creados desde la pantalla de voz tienen id custom-*.
+CREATE TABLE caso_voz (
+  id      TEXT PRIMARY KEY,
+  ficha   JSONB NOT NULL,
+  estado  TEXT NOT NULL DEFAULT 'aprobado' CHECK (estado IN ('borrador', 'aprobado')),
+  orden   INT  NOT NULL DEFAULT 0,
+  creado  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
 -- Resultado de una práctica: solo puntajes, nunca la conversación
 CREATE TABLE practica (
   id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -64,6 +88,7 @@ CREATE TABLE practica (
   xp_ejes         JSONB NOT NULL DEFAULT '{}'::jsonb,
   rubrica_version TEXT NOT NULL DEFAULT 'rubrica-v1.0',
   proveedor_ia    TEXT NOT NULL DEFAULT 'demo',
+  detalle         JSONB NOT NULL DEFAULT '{}'::jsonb,   -- simulador por voz: emoción final, tope de lenguaje claro
   fecha           TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX idx_practica_cuidador_fecha ON practica (cuidador_id, fecha DESC);

@@ -1,69 +1,25 @@
-import { BadRequestException, Body, Controller, Inject, NotFoundException, Post } from '@nestjs/common';
-import { PulsoInputSchema, RecordacionInputSchema } from '../shared/domain/types';
-import { DatosSinteticosStore } from '../shared/infrastructure/datos-sinteticos.store';
+import { BadRequestException, Body, Controller, Inject, Post } from '@nestjs/common';
+import { Usuario } from '../shared/domain/tipos';
+import { PulsoInputSchema } from '../shared/domain/types';
+import { UsuarioActual } from '../shared/infrastructure/auth/auth';
+import { VozRepositorio } from '../simulador-voz/voz.repositorio';
 
+/** Pulso de la sesión del simulador por voz (/api/voz/pulsos). Se guarda en la tabla pulso. */
 @Controller()
 export class RecordacionController {
-  constructor(@Inject(DatosSinteticosStore) private readonly store: DatosSinteticosStore) {}
+  constructor(@Inject(VozRepositorio) private readonly repo: VozRepositorio) {}
 
   @Post('pulsos')
-  registrarPulso(@Body() body: unknown) {
+  async registrarPulso(@UsuarioActual() u: Usuario, @Body() body: unknown) {
     const parsed = PulsoInputSchema.safeParse(body);
     if (!parsed.success) throw new BadRequestException(parsed.error.flatten());
-
-    const registro = {
-      id: `pul-${Date.now()}`,
-      cuidadorId: parsed.data.cuidador_id,
-      valor: parsed.data.valor,
-      momento: parsed.data.momento,
-      fecha: new Date().toISOString(),
-    };
-    this.store.pulsos.push(registro);
-    this.store.eventos.push({
-      id: `ev-pul-${Date.now()}`,
-      cuidadorId: registro.cuidadorId,
-      tipo: 'pulso',
-      fecha: registro.fecha,
-      titulo: `Autoevaluación de sesión (${registro.valor}/5)${parsed.data.fortalezas?.length ? ' · Fortalezas: ' + parsed.data.fortalezas.join(', ') : ''}`,
-      datos: {
-        valor: registro.valor,
-        momento: registro.momento,
-        fortalezas: parsed.data.fortalezas ?? [],
-        debilidades: parsed.data.debilidades ?? [],
-        comentario: parsed.data.comentario ?? '',
-      },
-    });
-    return {
-      ...registro,
+    const extras = {
       fortalezas: parsed.data.fortalezas ?? [],
       debilidades: parsed.data.debilidades ?? [],
+      comentario: parsed.data.comentario ?? '',
     };
-  }
-
-  @Post('recordacion/responder')
-  responderRecordacion(@Body() body: unknown) {
-    const parsed = RecordacionInputSchema.safeParse(body);
-    if (!parsed.success) throw new BadRequestException(parsed.error.flatten());
-
-    const rec = this.store.recordaciones.find(
-      (r) => r.id === parsed.data.recordacion_id && r.cuidadorId === parsed.data.cuidador_id,
-    );
-    if (!rec) throw new NotFoundException('Chequeo de recordación no encontrado.');
-
-    rec.respondidaEl = new Date().toISOString();
-    rec.acerto = rec.opcionCorrecta === parsed.data.respuesta_seleccionada;
-
-    this.store.eventos.push({
-      id: `ev-rec-${Date.now()}`,
-      cuidadorId: rec.cuidadorId,
-      tipo: 'recordacion',
-      fecha: rec.respondidaEl,
-      titulo: rec.acerto
-        ? 'Repaso a 90 días completado con acierto'
-        : 'Repaso a 90 días completado (refuerzo sugerido)',
-      datos: { acerto: rec.acerto },
-    });
-
-    return { id: rec.id, acerto: rec.acerto, opcionCorrecta: rec.opcionCorrecta };
+    // El servidor es el usuario autenticado, no el cuidador_id que mande el cliente.
+    const guardado = await this.repo.guardarPulso(u.id, { valor: parsed.data.valor, momento: parsed.data.momento, ...extras });
+    return { ...guardado, cuidadorId: String(u.id), valor: parsed.data.valor, momento: parsed.data.momento, ...extras };
   }
 }

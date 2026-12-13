@@ -1,6 +1,8 @@
 import { BadRequestException, Body, Controller, Get, Inject, Optional, Post } from '@nestjs/common';
 import { Canal, FichaCaso } from '../shared/domain/types';
-import { DatosSinteticosStore } from '../shared/infrastructure/datos-sinteticos.store';
+import { Contenido } from '../shared/infrastructure/contenido/contenido';
+import { CONTENIDO } from '../shared/infrastructure/contenido/contenido.module';
+import { VozRepositorio } from '../simulador-voz/voz.repositorio';
 import { TOKENS } from '../practica/domain/ports';
 import { ModeloHabilidadesAcompanamiento } from '../practica/infrastructure/llm/habilidades-acompanamiento.mlp';
 
@@ -12,38 +14,12 @@ interface ConfigurarCiudadanoDto {
   cicloVital: '18-28' | '29-59' | '60+';
 }
 
-const MENSAJES_SITUACION: Record<string, { motivo: FichaCaso['motivo']; apertura: string; solucion: string[] }> = {
-  faltaban_documentos: {
-    motivo: 'faltaban_documentos',
-    apertura: 'Ya vine antes y nadie me explica con claridad qué documento exacto me falta para terminar mi trámite.',
-    solucion: ['Indicar con seguridad el documento faltante', 'Explicar dónde obtenerlo en lenguaje claro', 'Confirmar comprensión antes de cerrar'],
-  },
-  remision_otra_entidad: {
-    motivo: 'remision_otra_entidad',
-    apertura: 'Llevo mucho tiempo esperando y me dicen que esto no corresponde aquí, pero nadie me dice exactamente a dónde ir.',
-    solucion: ['Evitar respuestas secas', 'Entregar entidad exacta, canal, horarios y plazos legales', 'Confirmar que anotó los datos'],
-  },
-  persona_alterada: {
-    motivo: 'informacion_incompleta',
-    apertura: '¡Estoy cansado de que nadie me solucione ni me entienda! Voy a grabar toda esta atención con mi celular.',
-    solucion: ['Escuchar sin interrumpir con tono bajo y pausado', 'No impedir la grabación (Art. 21 Ley 1801)', 'Dar solución clara con seguridad y control emocional'],
-  },
-  crisis_emocional: {
-    motivo: 'atencion_diferencial',
-    apertura: 'Disculpe... me siento muy agobiado, casi no puedo hablar de la ansiedad y necesito ayuda con este trámite urgente.',
-    solucion: ['Ofrecer espacio privado y voz serena', 'Aplicar respiración consciente 4-4-6 sin invadir espacio', 'Acompañar paso a paso sin prisa'],
-  },
-  caida_sistema: {
-    motivo: 'informacion_incompleta',
-    apertura: '¿Otra vez se cayó el sistema? Solo tengo 20 minutos de permiso en el trabajo y necesito respuesta hoy.',
-    solucion: ['Informar falla temporal con honestidad sin culpar a la entidad', 'Ofrecer esperar, reprogramar o respuesta por correo/WhatsApp', 'Notificar al líder del punto'],
-  },
-};
 
 @Controller()
 export class CasosAdminController {
   constructor(
-    @Inject(DatosSinteticosStore) private readonly store: DatosSinteticosStore,
+    @Inject(VozRepositorio) private readonly repo: VozRepositorio,
+    @Inject(CONTENIDO) private readonly contenido: Contenido,
     @Optional()
     @Inject(TOKENS.MODELO_HABILIDADES)
     private readonly modeloHabilidades?: ModeloHabilidadesAcompanamiento,
@@ -51,18 +27,21 @@ export class CasosAdminController {
 
   @Get('casos')
   listarCasos() {
-    return this.store.casos;
+    return this.repo.casos();
   }
 
   /**
    * Genera y registra un ciudadano/caso personalizado a partir de población, situación, canal, emoción y ciclo vital.
    */
   @Post('casos/configurar')
-  configurarCiudadano(@Body() body: ConfigurarCiudadanoDto) {
+  async configurarCiudadano(@Body() body: ConfigurarCiudadanoDto) {
     if (!body?.poblacion || !body?.situacion) {
       throw new BadRequestException('Debes indicar población y situación del ciudadano.');
     }
-    const base = MENSAJES_SITUACION[body.situacion] ?? MENSAJES_SITUACION.faltaban_documentos;
+    // Plantillas de situación: tabla contenido_item (tipo 'situacion_voz').
+    const plantillas = this.contenido.situacionesVoz;
+    const base = plantillas.find((p) => p.id === body.situacion) ?? plantillas.find((p) => p.id === 'faltaban_documentos') ?? plantillas[0];
+    if (!base) throw new BadRequestException('No hay plantillas de situación cargadas.');
     const canal: Canal = body.canal ?? 'presencial';
     const emocion = Math.max(1, Math.min(10, Number(body.emocionInicial ?? 7)));
     const id = `custom-${Date.now()}`;
@@ -89,14 +68,13 @@ export class CasosAdminController {
       estado: 'aprobado',
     };
 
-    this.store.casos.unshift(nuevoCaso);
-    return nuevoCaso;
+    return this.repo.agregarCaso(nuevoCaso);
   }
 
   @Get('ia/estado')
-  estadoModelosIA() {
+  async estadoModelosIA() {
     return {
-      casosTotales: this.store.casos.length,
+      casosTotales: (await this.repo.casos()).length,
       modeloHabilidades: this.modeloHabilidades
         ? {
             version: this.modeloHabilidades.versionModelo,

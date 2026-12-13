@@ -1,6 +1,6 @@
 import * as fs from 'fs';
 import { Canal, Eje } from '../../../shared/domain/types';
-import { resolverRutaContent } from '../../../shared/infrastructure/datos-sinteticos.store';
+import { resolverRutaContent } from '../../../shared/infrastructure/contenido/ruta-content';
 
 export interface PerfilCaracteristicasServidor {
   promedioEjes: Record<Eje, number>; // 0..4

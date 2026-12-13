@@ -32,7 +32,7 @@ const ROLES = {
           </button>
         }
       </div>
-      <p class="mini suave">Datos 100 % sintéticos. Ingreso simulado; en producción se usa la cuenta institucional.</p>
+      <p class="mini suave">Servidores sintéticos calibrados con las cifras reales del programa (Power BI). Ingreso simulado; en producción se usa la cuenta institucional.</p>
     </main>
   `,
   styles: `

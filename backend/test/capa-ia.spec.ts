@@ -10,7 +10,19 @@ import { RedAdaptativaProfunda } from '../src/practica/infrastructure/llm/red-ad
 import { EvaluadorTonoVozMLP } from '../src/practica/infrastructure/llm/tono-voz.mlp';
 import { ModeloHabilidadesAcompanamiento } from '../src/practica/infrastructure/llm/habilidades-acompanamiento.mlp';
 import { CasosAdminController } from '../src/casos-admin/casos-admin.controller';
-import { DatosSinteticosStore } from '../src/shared/infrastructure/datos-sinteticos.store';
+import * as fs from 'fs';
+import { FichaCaso, WikiDoc } from '../src/shared/domain/types';
+import { resolverRutaContent } from '../src/shared/infrastructure/contenido/ruta-content';
+import { Contenido } from '../src/shared/infrastructure/contenido/contenido';
+import { VozRepositorio } from '../src/simulador-voz/voz.repositorio';
+
+/** Contenido real del repo (content/), sin base de datos. */
+function contenidoVoz() {
+  return {
+    casos: JSON.parse(fs.readFileSync(resolverRutaContent('casos', 'casos.json'), 'utf8')) as FichaCaso[],
+    wikiDocs: JSON.parse(fs.readFileSync(resolverRutaContent('wiki', 'entradas-aprobadas.json'), 'utf8')) as WikiDoc[],
+  };
+}
 
 describe('Capa de IA Profunda, Ligera y Anti-Alucinación', () => {
   it('RedAdaptativaProfunda (5 capas residuales) infiere en < 10 ms y se adapta por persona (Online SGD)', () => {
@@ -44,7 +56,7 @@ describe('Capa de IA Profunda, Ligera y Anti-Alucinación', () => {
   });
 
   it('bloquea alucinaciones de fuentes inventadas o baja fidelidad documental en el Asistente RAG', () => {
-    const store = new DatosSinteticosStore();
+    const store = contenidoVoz();
     const docs = store.wikiDocs.slice(0, 1);
 
     const citaInventada = verificarFidelidadAsistente(
@@ -76,7 +88,7 @@ describe('Capa de IA Profunda, Ligera y Anti-Alucinación', () => {
   });
 
   it('OrquestadorIASegura bloquea prompt injection y activa Circuit Breaker ante fallos del LLM primario', async () => {
-    const store = new DatosSinteticosStore();
+    const store = contenidoVoz();
     const demo = new DemoAdapter();
     const proveedorQueFalla: ProveedorIAPort = {
       nombre: 'llm-caido',
@@ -184,7 +196,7 @@ describe('Capa de IA Profunda, Ligera y Anti-Alucinación', () => {
   });
 
   it('el Asistente RAG entiende lenguaje coloquial (indigente / habitante de calle / borracho) y cita el Manual V3', async () => {
-    const store = new DatosSinteticosStore();
+    const store = contenidoVoz();
     const demo = new DemoAdapter();
     const orquestador = new OrquestadorIASegura(demo, demo);
 
@@ -201,13 +213,16 @@ describe('Capa de IA Profunda, Ligera y Anti-Alucinación', () => {
     expect(r3.fuentes[0].doc_id).toBe('wiki-animales-emergencias-embriaguez-v3');
   });
 
-  it('permite configurar un ciudadano personalizado y reentrenar el modelo neuronal en vivo (v2.0 -> v2.1)', () => {
-    const store = new DatosSinteticosStore();
+  it('permite configurar un ciudadano personalizado y reentrenar el modelo neuronal en vivo (v2.0 -> v2.1)', async () => {
+    const store = contenidoVoz();
+    // Repositorio falso en memoria: en la app los casos viven en la tabla caso_voz.
+    const repo = { casos: async () => store.casos, agregarCaso: async (f: FichaCaso) => (store.casos.unshift(f), f) };
     const modelo = new ModeloHabilidadesAcompanamiento();
-    const admin = new CasosAdminController(store, modelo);
+    const contenido = { situacionesVoz: JSON.parse(fs.readFileSync(resolverRutaContent('situaciones-voz.json'), 'utf8')) };
+    const admin = new CasosAdminController(repo as unknown as VozRepositorio, contenido as unknown as Contenido, modelo);
 
     const totalInicial = store.casos.length;
-    const custom = admin.configurarCiudadano({
+    const custom = await admin.configurarCiudadano({
       poblacion: 'Persona sorda (LSC)',
       situacion: 'persona_alterada',
       canal: 'presencial',

@@ -1,5 +1,9 @@
-import { Body, Controller, Get, Headers, Inject, Optional, Param, Post } from '@nestjs/common';
-import { DatosSinteticosStore } from '../../../shared/infrastructure/datos-sinteticos.store';
+import { Body, Controller, Get, Inject, Optional, Param, Post } from '@nestjs/common';
+import { Pool } from 'pg';
+import { Usuario } from '../../../shared/domain/tipos';
+import { UsuarioActual } from '../../../shared/infrastructure/auth/auth';
+import { PG_POOL } from '../../../shared/infrastructure/database/database.module';
+import { VozRepositorio } from '../../../simulador-voz/voz.repositorio';
 import { CerrarPracticaUseCase } from '../../application/cerrar-practica.usecase';
 import { EnviarMensajeUseCase } from '../../application/enviar-mensaje.usecase';
 import { IniciarPracticaUseCase } from '../../application/iniciar-practica.usecase';
@@ -12,7 +16,8 @@ import { OrquestadorIASegura } from '../llm/orquestador-ia.adapter';
 @Controller()
 export class SimuladorVozController {
   constructor(
-    @Inject(DatosSinteticosStore) private readonly store: DatosSinteticosStore,
+    @Inject(VozRepositorio) private readonly repo: VozRepositorio,
+    @Inject(PG_POOL) private readonly pool: Pool,
     @Inject(IniciarPracticaUseCase) private readonly iniciarUC: IniciarPracticaUseCase,
     @Inject(EnviarMensajeUseCase) private readonly enviarMensajeUC: EnviarMensajeUseCase,
     @Inject(CerrarPracticaUseCase) private readonly cerrarUC: CerrarPracticaUseCase,
@@ -41,7 +46,7 @@ export class SimuladorVozController {
   }
 
   @Get('salud')
-  salud() {
+  async salud() {
     const telemetriaIA =
       this.proveedorIA instanceof OrquestadorIASegura ? this.proveedorIA.obtenerTelemetria() : null;
     return {
@@ -58,27 +63,27 @@ export class SimuladorVozController {
           }
         : null,
       telemetriaIA,
-      casosAprobados: this.store.casos.filter((c) => c.estado === 'aprobado').length,
-      wikiAprobados: this.store.wikiDocs.filter((w) => w.estado === 'aprobado').length,
-      cuidadoresRegistrados: this.store.cuidadores.length,
+      casosAprobados: (await this.repo.casos()).filter((c) => c.estado === 'aprobado').length,
+      wikiAprobados: (await this.pool.query(`SELECT count(*)::int AS n FROM wiki_doc WHERE estado = 'aprobado'`)).rows[0].n,
+      cuidadoresRegistrados: await this.repo.totalServidores(),
     };
   }
 
   @Get('yo')
-  yo(@Headers('x-demo-user') demoUser?: string) {
-    const user = this.store.resolverUsuario(demoUser);
-    const entidad = this.store.entidades.find((e) => e.id === user.entidadId);
+  async yo(@UsuarioActual() u: Usuario) {
+    const perfil = await this.repo.perfil(u.id);
     return {
-      ...user,
-      entidadNombre: entidad?.nombre ?? '',
-      nivelTrayectoria: this.store.obtenerNivelTrayectoria(user),
-      usuariosDemoDisponibles: ['demo-servidor', 'demo-lider', 'demo-direccion'],
+      ...perfil,
+      nivelTrayectoria: this.repo.nivelTrayectoria(perfil),
+      usuariosDemoDisponibles: (
+        await this.pool.query(`SELECT usuario_demo FROM cuidador WHERE usuario_demo IS NOT NULL ORDER BY id`)
+      ).rows.map((r) => r.usuario_demo as string),
     };
   }
 
   @Post('practicas')
-  iniciar(@Headers('x-demo-user') demoUser?: string, @Body() body?: { casoId?: string }) {
-    return this.iniciarUC.ejecutar(demoUser || 'demo-servidor', body?.casoId);
+  iniciar(@UsuarioActual() u: Usuario, @Body() body?: { casoId?: string }) {
+    return this.iniciarUC.ejecutar(u.id, body?.casoId);
   }
 
   @Post('practicas/:id/mensajes')

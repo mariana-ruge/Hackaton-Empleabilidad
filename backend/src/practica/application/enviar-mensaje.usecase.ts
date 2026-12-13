@@ -12,7 +12,7 @@ import {
   MetricasVozSchema,
   Turno,
 } from '../../shared/domain/types';
-import { DatosSinteticosStore } from '../../shared/infrastructure/datos-sinteticos.store';
+import { VozRepositorio } from '../../simulador-voz/voz.repositorio';
 import { PiiFilterPort, ProveedorIAPort, SesionRepositoryPort, TOKENS } from '../domain/ports';
 import { EvaluadorTonoVozMLP } from '../infrastructure/llm/tono-voz.mlp';
 
@@ -21,7 +21,7 @@ export class EnviarMensajeUseCase {
   private readonly logger = new Logger(EnviarMensajeUseCase.name);
 
   constructor(
-    @Inject(DatosSinteticosStore) private readonly store: DatosSinteticosStore,
+    @Inject(VozRepositorio) private readonly repo: VozRepositorio,
     @Inject(TOKENS.SESION_REPO) private readonly sesionRepo: SesionRepositoryPort,
     @Inject(TOKENS.PII_FILTER) private readonly piiFilter: PiiFilterPort,
     @Inject(TOKENS.PROVEEDOR_IA) private readonly proveedorIA: ProveedorIAPort,
@@ -46,7 +46,7 @@ export class EnviarMensajeUseCase {
       }
     }
 
-    const caso = this.store.casos.find((c) => c.id === sesion.casoId)!;
+    const caso = (await this.repo.caso(sesion.casoId))!;
     const { textoLimpio, hallazgos } = this.piiFilter.filtrar(mensajeCrudo);
 
     // Detectar si el servidor repitió el mismo mensaje (o casi igual) que su turno anterior

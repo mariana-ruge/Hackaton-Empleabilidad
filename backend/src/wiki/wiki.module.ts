@@ -38,8 +38,9 @@ import { PgWikiRepositorio, WikiController } from './infrastructure/wiki.adapter
     },
     {
       provide: PedirConsejo,
-      useFactory: (repo: WikiRepositorio, consejero: ConsejeroPort) => new PedirConsejo(repo, consejero, new FiltroPii()),
-      inject: [WIKI_TOKENS.REPO, CONSEJERO],
+      useFactory: (repo: WikiRepositorio, consejero: ConsejeroPort, c: Contenido) =>
+        new PedirConsejo(repo, consejero, new FiltroPii(), () => c.directorio),
+      inject: [WIKI_TOKENS.REPO, CONSEJERO, CONTENIDO],
     },
   ],
 })

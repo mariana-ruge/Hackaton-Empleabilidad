@@ -1,6 +1,6 @@
 import { Inject, Injectable, NotFoundException, Optional } from '@nestjs/common';
 import { Turno } from '../../shared/domain/types';
-import { DatosSinteticosStore } from '../../shared/infrastructure/datos-sinteticos.store';
+import { VozRepositorio } from '../../simulador-voz/voz.repositorio';
 import { SesionRepositoryPort, TOKENS } from '../domain/ports';
 import { seleccionarCasoDelDia } from '../domain/selector-caso.service';
 import { RedAdaptativaProfunda } from '../infrastructure/llm/red-adaptativa.mlp';
@@ -10,16 +10,19 @@ export class IniciarPracticaUseCase {
   private readonly casosVistosRecientes = new Map<string, string[]>();
 
   constructor(
-    @Inject(DatosSinteticosStore) private readonly store: DatosSinteticosStore,
+    @Inject(VozRepositorio) private readonly repo: VozRepositorio,
     @Inject(TOKENS.SESION_REPO) private readonly sesionRepo: SesionRepositoryPort,
     @Optional() @Inject(TOKENS.RED_ADAPTATIVA) private readonly redAdaptativa?: RedAdaptativaProfunda,
   ) {}
 
-  ejecutar(cuidadorId: string, casoIdManual?: string) {
+  /** cuidadorId: el usuario autenticado (tabla cuidador). */
+  async ejecutar(cuidadorId: number, casoIdManual?: string) {
     this.sesionRepo.limpiarExpiradas();
-    const cuidador = this.store.resolverUsuario(cuidadorId);
+    const perfil = await this.repo.perfil(cuidadorId);
+    const cuidador = { ...perfil, id: String(perfil.id) };
+    const casos = await this.repo.casos();
 
-    const practicasPrevias = this.store.practicas.filter((p) => p.cuidadorId === cuidador.id);
+    const practicasPrevias = await this.repo.historial(perfil.id);
     const historial = practicasPrevias.map((p) => ({
       casoId: p.casoId,
       hacer: p.hacer,
@@ -53,20 +56,20 @@ export class IniciarPracticaUseCase {
     const vistos = this.casosVistosRecientes.get(cuidador.id) ?? [];
     const seleccion = casoIdManual
       ? {
-          caso: this.store.casos.find((c) => c.id === casoIdManual && c.estado === 'aprobado'),
+          caso: casos.find((c) => c.id === casoIdManual && c.estado === 'aprobado'),
           ejeMasDebil: prediccion?.ejePrioritario ?? ('contener' as const),
           razon: 'Caso seleccionado manualmente.',
         }
-      : seleccionarCasoDelDia(cuidador.canal, historial, this.store.casos, vistos);
+      : seleccionarCasoDelDia(cuidador.canal, historial, casos, vistos);
 
     if (!seleccion.caso) {
       throw new NotFoundException('No se encontró un caso aprobado disponible.');
     }
     const nuevaLista = [...vistos, seleccion.caso.id];
-    const maxVentana = Math.max(1, this.store.casos.length - 1);
+    const maxVentana = Math.max(1, casos.length - 1);
     this.casosVistosRecientes.set(
       cuidador.id,
-      nuevaLista.length >= this.store.casos.length ? [seleccion.caso.id] : nuevaLista.slice(-maxVentana),
+      nuevaLista.length >= casos.length ? [seleccion.caso.id] : nuevaLista.slice(-maxVentana),
     );
 
     const sesionId = `ses-${Date.now()}-${Math.floor(Math.random() * 1000)}`;

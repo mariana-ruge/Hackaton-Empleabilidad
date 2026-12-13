@@ -1,5 +1,7 @@
+import { createHash } from 'crypto';
 import * as fs from 'fs';
 import * as path from 'path';
+import { Pool } from 'pg';
 import { z } from 'zod';
 import { FichaCaso, FichaCasoSchema, TranscripcionPrueba, TranscripcionPruebaSchema } from '../../domain/ficha-caso';
 import { ReglasRecomendacion } from '../../domain/reglas';
@@ -152,20 +154,69 @@ export const MallaCurricularSchema = z.object({
 });
 export type MallaCurricular = z.infer<typeof MallaCurricularSchema>;
 
+/** Plantilla para crear un ciudadano a medida en el simulador por voz. */
+export const SituacionVozSchema = z.object({
+  id: z.string(),
+  motivo: z.enum(['faltaban_documentos', 'informacion_incompleta', 'remision_otra_entidad', 'atencion_diferencial']),
+  apertura: z.string(),
+  solucion: z.array(z.string()).min(1),
+});
+export type SituacionVoz = z.infer<typeof SituacionVozSchema>;
+
+/** Portal oficial de una institución y las palabras (expresión regular) que la mencionan. */
+export const InstitucionSchema = z.object({
+  id: z.string(),
+  entidad: z.string(),
+  url: z.string().url(),
+  patron: z.string(),
+  banderas: z.string().default('i'),
+});
+export type Institucion = z.infer<typeof InstitucionSchema>;
+
+/** Tipos de contenido que viven en la tabla contenido_item (tipo, id, orden, datos). */
+const TIPOS = {
+  reto: { archivo: 'retos.json', esquema: RetoSchema },
+  capsula: { archivo: 'capsulas.json', esquema: CapsulaSchema },
+  diagnostico: { archivo: 'diagnostico.json', esquema: PreguntaDiagnosticoSchema },
+  recordacion: { archivo: 'recordacion.json', esquema: PreguntaRecordacionSchema },
+  curso: { archivo: 'cursos.json', esquema: CursoSchema },
+  situacion_voz: { archivo: 'situaciones-voz.json', esquema: SituacionVozSchema },
+  institucion: { archivo: 'directorio-instituciones.json', esquema: InstitucionSchema },
+} as const;
+type TipoContenido = keyof typeof TIPOS;
+
+const DDL_CONTENIDO = `
+  CREATE TABLE IF NOT EXISTS contenido_item (
+    tipo            TEXT NOT NULL,
+    id              TEXT NOT NULL,
+    orden           INT  NOT NULL DEFAULT 0,
+    datos           JSONB NOT NULL,
+    hash_archivo    TEXT,          -- huella del ítem en content/ la última vez que se sincronizó
+    actualizado_el  TIMESTAMPTZ NOT NULL DEFAULT now(),
+    PRIMARY KEY (tipo, id)
+  );
+  ALTER TABLE contenido_item ADD COLUMN IF NOT EXISTS hash_archivo TEXT;`;
+
 /**
- * Lee la carpeta content/ (lo que escribe el rol de contenido): casos, rúbrica, prompts,
- * wiki, recordación y reglas. Valida todo al cargar para fallar temprano.
+ * Contenido que escribe el rol de contenido (carpeta content/): casos, rúbrica, prompts, wiki,
+ * recordación, retos, cápsulas, cursos, diagnóstico, plantillas de voz y directorio de instituciones.
+ * Al arrancar se valida, se guarda en la base (caso, wiki_doc y contenido_item) y desde ahí se lee:
+ * ver sincronizarConBase(). Los archivos solo sirven para sembrar y versionar el contenido.
  */
 export class Contenido {
   readonly prompts: { ciudadano: string; evaluador: string; asistente: string; consejero: string };
   readonly rubrica: string;
   readonly rubricaVersion = 'rubrica-v1.0';
   readonly reglas: ReglasRecomendacion;
-  readonly preguntasRecordacion: PreguntaRecordacion[];
-  readonly diagnostico: PreguntaDiagnostico[];
-  readonly retos: Reto[];
-  readonly capsulas: Capsula[];
-  readonly cursos: Curso[];
+  preguntasRecordacion: PreguntaRecordacion[];
+  diagnostico: PreguntaDiagnostico[];
+  retos: Reto[];
+  capsulas: Capsula[];
+  cursos: Curso[];
+  situacionesVoz: SituacionVoz[];
+  directorio: Institucion[];
+  /** De dónde salen los datos de arriba: 'archivos' hasta que se sincroniza, luego 'base'. */
+  origen: 'archivos' | 'base' = 'archivos';
   readonly malla: MallaCurricular;
 
   constructor(readonly dir: string) {
@@ -184,6 +235,9 @@ export class Contenido {
     this.capsulas = z.array(CapsulaSchema).parse(JSON.parse(leer('capsulas.json')));
     this.cursos = z.array(CursoSchema).parse(JSON.parse(leer('cursos.json')));
     this.malla = MallaCurricularSchema.parse(JSON.parse(leer('malla.json')));
+    this.situacionesVoz = z.array(SituacionVozSchema).parse(JSON.parse(leer('situaciones-voz.json')));
+    this.directorio = z.array(InstitucionSchema).parse(JSON.parse(leer('directorio-instituciones.json')));
+    for (const i of this.directorio) new RegExp(i.patron, i.banderas); // falla temprano si el patrón es inválido
     for (const r of this.retos) {
       if (r.correcta >= r.opciones.length) throw new Error(`Reto ${r.id}: "correcta" fuera de rango.`);
     }
@@ -209,6 +263,41 @@ export class Contenido {
         }
         return resultado.data;
       });
+  }
+
+  /**
+   * Guarda el contenido de los archivos en contenido_item y luego lo lee de la base, que queda como
+   * fuente de lo que usa la app. Un ítem nuevo se inserta; uno existente solo se reemplaza si cambió
+   * en el archivo (hash_archivo), así los cambios hechos directamente en la base no se pierden al reiniciar.
+   */
+  async sincronizarConBase(pool: Pool) {
+    await pool.query(DDL_CONTENIDO);
+    const leer = (archivo: string) => JSON.parse(fs.readFileSync(path.join(this.dir, archivo), 'utf8')) as Array<{ id: string }>;
+    for (const [tipo, t] of Object.entries(TIPOS)) {
+      const items = z.array(t.esquema).parse(leer(t.archivo)) as Array<{ id: string }>;
+      for (const [orden, item] of items.entries()) {
+        const json = JSON.stringify(item);
+        const hash = createHash('sha256').update(`${orden}|${json}`).digest('hex');
+        await pool.query(
+          `INSERT INTO contenido_item (tipo, id, orden, datos, hash_archivo) VALUES ($1, $2, $3, $4, $5)
+           ON CONFLICT (tipo, id) DO UPDATE SET orden = EXCLUDED.orden, datos = EXCLUDED.datos,
+             hash_archivo = EXCLUDED.hash_archivo, actualizado_el = now()
+           WHERE contenido_item.hash_archivo IS DISTINCT FROM EXCLUDED.hash_archivo`,
+          [tipo, item.id, orden, json, hash],
+        );
+      }
+    }
+    const { rows } = await pool.query('SELECT tipo, datos FROM contenido_item ORDER BY tipo, orden, id');
+    const de = <T>(tipo: TipoContenido) => z.array(TIPOS[tipo].esquema).parse(rows.filter((r) => r.tipo === tipo).map((r) => r.datos)) as T[];
+    this.retos = de<Reto>('reto');
+    this.capsulas = de<Capsula>('capsula');
+    this.diagnostico = de<PreguntaDiagnostico>('diagnostico');
+    this.preguntasRecordacion = de<PreguntaRecordacion>('recordacion');
+    this.cursos = de<Curso>('curso');
+    this.situacionesVoz = de<SituacionVoz>('situacion_voz');
+    this.directorio = de<Institucion>('institucion');
+    this.origen = 'base';
+    return rows.length;
   }
 
   transcripcion(casoId: string): TranscripcionPrueba | null {
