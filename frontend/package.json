@@ -1,6 +1,7 @@
 {
   "name": "practica-confianza-frontend",
   "version": "0.1.0",
+  "license": "MIT",
   "private": true,
   "scripts": {
     "start": "ng serve --proxy-config proxy.conf.json",

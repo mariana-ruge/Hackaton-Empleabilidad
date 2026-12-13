@@ -1,6 +1,7 @@
 {
   "name": "practica-confianza-backend",
   "version": "0.1.0",
+  "license": "MIT",
   "private": true,
   "scripts": {
     "build": "node scripts/build.mjs",

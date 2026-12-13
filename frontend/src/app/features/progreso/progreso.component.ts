@@ -1,5 +1,6 @@
 import { Component, computed, inject, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { MiPosicionComponent } from './mi-posicion.component';
 import { CuidaStore, fechaCorta } from '../../core/cuida.store';
 import { DIMENSIONES, NOMBRE_DIMENSION } from '../../core/models';
 
@@ -8,7 +9,7 @@ const COLOR: Record<string, string> = { tecnicas: '#004182', socioemocionales: '
 /** 7. Mi progreso analítico (mockup). */
 @Component({
   selector: 'pc-progreso',
-  imports: [RouterLink],
+  imports: [RouterLink, MiPosicionComponent],
   template: `
     @if (store.resumen(); as r) {
       <section class="tarjeta cabecera-pagina">
@@ -23,6 +24,8 @@ const COLOR: Record<string, string> = { tecnicas: '#004182', socioemocionales: '
         </div>
       </section>
       <p class="mini suave nota">Las horas son estimadas: 5 min por simulación, 3 min por reto, la duración de cada cápsula y 90 min (1,5 h) por sesión del programa (3 sesiones = 4,5 h).</p>
+
+      <pc-mi-posicion />
 
       <div class="rejilla-progreso">
         <section class="tarjeta">
@@ -98,6 +101,7 @@ const COLOR: Record<string, string> = { tecnicas: '#004182', socioemocionales: '
     .mini-kpis .valor { font-size: 1.35rem; }
     .mini-kpis .rotulo { margin-bottom: 0.25rem; }
     .nota { margin: -0.5rem 0 var(--espacio); }
+    pc-mi-posicion { margin-bottom: var(--espacio); }
     .rejilla-progreso { display: grid; gap: var(--espacio); grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; }
     .linea { width: 100%; display: block; }
     .guia { stroke: var(--color-guia-svg); stroke-dasharray: 4 4; }
