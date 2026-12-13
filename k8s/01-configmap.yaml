@@ -5,7 +5,10 @@ metadata:
   namespace: practica-confianza
 data:
   PORT: "3000"
-  IA_PROVEEDOR: "claude"
+  # Proveedor de IA: gemini | claude | auto | demo (demo = reglas, sin red ni costo).
+  # La clave va en el Secret (GEMINI_API_KEY o ANTHROPIC_API_KEY), nunca aquí.
+  IA_PROVEEDOR: "gemini"
+  GEMINI_MODEL: "gemini-3.5-flash-lite"
   CLAUDE_MODEL: "claude-opus-5-5"
   UMBRAL_CERTIFICACION: "10"
   CORS_ORIGIN: "https://practica-confianza.example.gov.co"
