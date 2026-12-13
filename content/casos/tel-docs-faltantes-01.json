@@ -1,0 +1,94 @@
+{
+  "id": "tel-docs-faltantes-01",
+  "titulo": "Adulto mayor devuelto dos veces por documento faltante",
+  "canal": "telefonico",
+  "motivo": "faltaban_documentos",
+  "enfoque_diferencial": true,
+  "perfil": "Persona mayor de 70 años con poca experiencia digital, frustrada porque ya fue dos veces a ventanilla",
+  "emocion_inicial": 8,
+  "mensaje_inicial": "¡Otra vez me van a decir que me falta un papel! Ya fui dos veces esta semana y nadie me explica bien qué tengo que llevar.",
+  "necesidad_real": "Renovar un trámite de exención; necesita saber exactamente qué certificado falta y cómo sacarlo sin internet",
+  "hechos_ocultos": [
+    "No sabe que le falta el certificado de residencia actualizado",
+    "Tiene cita médica el viernes en la mañana y no puede acudir ese día"
+  ],
+  "solucion_correcta": [
+    "Validar su frustración con calma y lenguaje sencillo sin jerga",
+    "Indicar con precisión que falta el certificado de residencia",
+    "Explicar paso a paso dónde obtenerlo presencialmente o con apoyo",
+    "Confirmar que comprendió los pasos y horarios disponibles"
+  ],
+  "fuente": "Manual V3, Cap. IV (Trámites y documentos faltantes)",
+  "fuente_wiki_id": "wiki-docs-faltantes-v3",
+  "ejes": [
+    "contener",
+    "solucionar"
+  ],
+  "max_turnos": 8,
+  "dificultad": "media",
+  "pistas_demo": {
+    "hechos": [
+      {
+        "claves": [
+          "papel",
+          "documento",
+          "falta",
+          "qué le dijeron",
+          "que le dijeron",
+          "certificado",
+          "llevó",
+          "llevo"
+        ],
+        "dice": "Me dijeron algo de un certificado, pero no sé cuál."
+      },
+      {
+        "claves": [
+          "cuándo",
+          "cuando",
+          "día",
+          "dia",
+          "fecha",
+          "puede ir",
+          "horario",
+          "disponib"
+        ],
+        "dice": "El viernes no puedo, tengo cita médica en la mañana."
+      }
+    ],
+    "solucion": [
+      [
+        "entiendo",
+        "comprendo",
+        "lamento",
+        "qué pena",
+        "que pena",
+        "tiene razón",
+        "tiene razon"
+      ],
+      [
+        "certificado de residencia",
+        "residencia"
+      ],
+      [
+        "alcaldía local",
+        "alcaldia local",
+        "junta de acción",
+        "junta de accion",
+        "presencial",
+        "horario",
+        "lunes",
+        "sin internet",
+        "acompañ"
+      ],
+      [
+        "entendió",
+        "entendio",
+        "quedó claro",
+        "quedo claro",
+        "alguna duda",
+        "repito",
+        "resumen"
+      ]
+    ]
+  }
+}

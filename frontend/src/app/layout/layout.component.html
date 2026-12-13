@@ -1,0 +1,140 @@
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<div class="marco" [class.distrital]="rol() === 'direccion_calidad'">
+  <!-- Barra lateral (en móvil, cajón) -->
+  <aside class="lateral" [class.abierto]="menuAbierto()" aria-label="Menú principal">
+    <div class="marca">
+      <img class="logo" src="/marca/savia-simbolo.png" alt="" width="40" height="40" />
+      <div>
+        <strong>{{ marca() }}</strong>
+        <span>Alcaldía Mayor de Bogotá</span>
+      </div>
+      <button class="cerrar-menu" (click)="menuAbierto.set(false)" aria-label="Cerrar menú"><pc-icono nombre="cerrar" /></button>
+    </div>
+
+    <nav class="navegacion">
+      @for (grupo of menu(); track $index) {
+        @if (grupo.seccion) { <p class="seccion">{{ grupo.seccion }}</p> }
+        @for (item of grupo.items; track item.ruta) {
+          <a [routerLink]="item.ruta" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: !!item.exacto }">
+            <pc-icono [nombre]="item.icono" />
+            <span>{{ item.texto }}</span>
+            @if (item.ia) { <span class="ia">IA</span> }
+          </a>
+        }
+      }
+    </nav>
+
+    <div class="pie-lateral">
+      @if (rol() === 'cuidador') {
+        <div class="promo">
+          <div class="fila entre"><span class="chip amarillo">Simulador IA</span><pc-icono nombre="destellos" [tam]="18" /></div>
+          <p>Practica casos reales de atención ciudadana con retroalimentación inteligente.</p>
+          <a class="boton blanco" routerLink="/practicar">Ir al simulador <pc-icono nombre="derecha" [tam]="16" /></a>
+        </div>
+      }
+      <p class="seccion">Experiencia de rol</p>
+      @for (d of demos(); track d.id) {
+        <button class="rol" [class.actual]="d.rol === rol()" (click)="cambiarRol(d)" [attr.aria-current]="d.rol === rol() ? 'true' : null">
+          <span>{{ nombreRol[d.rol] }}</span>
+          <pc-icono [nombre]="d.rol === rol() ? 'check' : 'derecha'" [tam]="16" />
+        </button>
+      }
+    </div>
+  </aside>
+  @if (menuAbierto()) { <div class="velo" (click)="menuAbierto.set(false)" aria-hidden="true"></div> }
+
+  <div class="principal">
+    <!-- Barra superior -->
+    <header class="superior">
+      <button class="hamburguesa" (click)="menuAbierto.set(true)" aria-label="Abrir menú"><pc-icono nombre="menu" [tam]="22" /></button>
+      <span class="marca-movil"><img class="logo" src="/marca/savia-simbolo.png" alt="" width="32" height="32" /> SAVIA</span>
+
+      @if (auth.usuario(); as u) {
+        <span class="chip blanco entidad"><span class="punto" aria-hidden="true"></span>{{ u.entidad }}</span>
+      }
+
+      <div class="buscador" role="search">
+        <pc-icono nombre="buscar" [tam]="18" />
+        <label class="solo-lector" for="buscar">Buscar</label>
+        <input id="buscar" type="search" autocomplete="off" [ngModel]="busqueda()" (ngModelChange)="busqueda.set($event)" (focus)="cargarBusqueda()"
+          [placeholder]="rol() === 'cuidador' ? '¿Qué quieres aprender hoy? Ej. manejo de conflictos, PQRS…' : 'Buscar protocolos…'" />
+        @if (busqueda().trim().length >= 2) {
+          <ul class="resultados" role="listbox" aria-label="Resultados">
+            @for (r of resultados(); track r.titulo) {
+              <li><button role="option" (click)="ir(r)"><span class="chip">{{ r.tipo }}</span> {{ r.titulo }}</button></li>
+            } @empty {
+              <li class="sin">Sin resultados. Prueba el asistente en <a routerLink="/consultar">Consultar</a>.</li>
+            }
+          </ul>
+        }
+      </div>
+
+      <div class="acciones">
+        @if (rol() === 'cuidador' && store.resumen(); as r) {
+          <span class="chip amarillo indicador" title="Semanas seguidas con actividad"><pc-icono nombre="fuego" [tam]="16" /> {{ r.logros.rachaSemanas }} sem.</span>
+          <span class="chip indicador" title="Retos completados"><pc-icono nombre="rayo" [tam]="16" /> {{ r.logros.retosCompletados }} retos</span>
+        }
+        @if (rol() === 'cuidador') {
+          <div class="desplegable">
+            <button class="icono-btn" (click)="avisosAbierto.set(!avisosAbierto()); usuarioAbierto.set(false)" [attr.aria-expanded]="avisosAbierto()"
+              [attr.aria-label]="'Avisos: ' + avisos().length + ' pendientes'">
+              <pc-icono nombre="campana" />
+              @if (avisos().length) { <span class="contador">{{ avisos().length }}</span> }
+            </button>
+            @if (avisosAbierto()) {
+              <div class="panel" role="dialog" aria-label="Avisos">
+                <p class="negrita">Retos asignados por tu líder</p>
+                @for (a of avisos(); track a.id) {
+                  <a class="aviso" [routerLink]="rutaAviso(a).ruta" [queryParams]="rutaAviso(a).params">
+                    <span class="chip" [class.rojo]="a.tipo === 'caso'" [class.azul]="a.tipo === 'capsula'">{{ a.tipo === 'caso' ? 'Simulador IA' : 'Cápsula' }}</span>
+                    <span>{{ a.titulo }}</span>
+                  </a>
+                } @empty {
+                  <p class="pequeno suave">No tienes retos pendientes.</p>
+                }
+              </div>
+            }
+          </div>
+        }
+        <a class="icono-btn" routerLink="/consultar" aria-label="Ayuda: consultar protocolos"><pc-icono nombre="ayuda" /></a>
+
+        @if (auth.usuario(); as u) {
+          <div class="desplegable">
+            <button class="usuario" (click)="usuarioAbierto.set(!usuarioAbierto()); avisosAbierto.set(false)" [attr.aria-expanded]="usuarioAbierto()" aria-label="Menú de usuario">
+              <span class="avatar" aria-hidden="true">{{ iniciales() }}</span>
+              <span class="quien"><strong>{{ u.alias }}</strong><span>{{ u.cargo }}</span></span>
+              <pc-icono nombre="abajo" [tam]="16" />
+            </button>
+            @if (usuarioAbierto()) {
+              <div class="panel" role="menu">
+                <p class="pequeno suave">{{ u.entidad }} · {{ u.xp }} XP</p>
+                @if (rol() === 'cuidador') { <a role="menuitem" routerLink="/perfil"><pc-icono nombre="usuario" [tam]="18" /> Mi perfil</a> }
+                <button role="menuitem" class="salir" (click)="salir()"><pc-icono nombre="salir" [tam]="18" /> Salir</button>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </header>
+
+    <main id="contenido" class="contenido" tabindex="-1"><router-outlet /></main>
+
+    <footer class="pie">
+      <span>SAVIA · Aprendizaje para servir al ciudadano · Cuidadores de la Confianza</span>
+      <span>Secretaría General · Alcaldía Mayor de Bogotá{{ auth.usuario() ? ' · ' + auth.usuario()!.entidad : '' }}</span>
+    </footer>
+  </div>
+</div>
+
+<!-- Navegación inferior en móvil (servidor) -->
+@if (rol() === 'cuidador') {
+  <nav class="inferior" aria-label="Navegación rápida">
+    <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }"><pc-icono nombre="inicio" /><span>Inicio</span></a>
+    <a routerLink="/retos" routerLinkActive="activo"><pc-icono nombre="rayo" /><span>Retos IA</span></a>
+    <a routerLink="/ruta" routerLinkActive="activo"><pc-icono nombre="ruta" /><span>Mi ruta</span></a>
+    <a routerLink="/logros" routerLinkActive="activo"><pc-icono nombre="medalla" /><span>Logros</span></a>
+  </nav>
+}
+
+@if (auth.usuario()) { <pc-consejero /> }

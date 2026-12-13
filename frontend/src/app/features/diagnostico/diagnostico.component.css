@@ -1,0 +1,36 @@
+.niveles { margin-bottom: var(--espacio); }
+.nivel { display: flex; align-items: center; gap: 0.85rem; }
+.nivel p { margin: 0; color: var(--color-primario); }
+.nivel .mini { color: var(--color-texto-suave); }
+.nivel.actual { background: var(--fondo-amarillo); border-color: var(--borde-amarillo); }
+.bolita { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
+
+.rejilla-diag { display: grid; gap: var(--espacio); grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: start; }
+.grafica { width: 100%; max-width: 420px; display: block; margin: 0 auto; }
+.guia { stroke: #e6e9ee; stroke-dasharray: 3 3; }
+.meta { stroke: #c49a00; stroke-dasharray: 5 4; stroke-width: 1.2; }
+.meta-txt { font-size: 8px; font-weight: 700; fill: #8a6d00; }
+.eje { font-size: 8px; fill: var(--color-texto-suave); font-family: var(--fuente-mono); }
+.valor { font-size: 10px; font-weight: 700; }
+.etiqueta-eje { font-size: 9px; font-weight: 600; fill: var(--color-primario); }
+
+.reporte { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); margin: 1rem 0; }
+.caja { border-radius: 12px; padding: 1.1rem; border: 1px solid; font-size: 0.9rem; }
+.caja p { margin: 0 0 0.6rem; }
+.caja.verde { background: var(--fondo-verde); border-color: var(--borde-verde); }
+.caja.rosa { background: var(--fondo-rojo); border-color: var(--borde-rojo); }
+.titulo-caja { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 1rem; }
+.verde .titulo-caja { color: var(--color-verde); }
+.rosa .titulo-caja { color: var(--color-rojo); }
+.pie-reporte { border-top: 1px solid var(--color-borde); padding-top: 1rem; }
+.pie-reporte p { margin: 0; max-width: 300px; }
+
+.pregunta .caso { font-size: 1.05rem; margin: 1.1rem 0; color: var(--color-texto); }
+.pregunta > .fila p { margin: 0; }
+.azul { color: var(--color-azul); }
+
+.comparacion { margin-bottom: 1rem; }
+.comparacion .fila { margin-bottom: 0.35rem; }
+.comparacion .barra { margin-bottom: 0.3rem; }
+
+@media (max-width: 860px) { .rejilla-diag { grid-template-columns: 1fr; } }

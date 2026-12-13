@@ -1,0 +1,82 @@
+{
+  "id": "chat-info-incompleta-01",
+  "titulo": "Chat ciudadano con duda sobre radicado de PQRSD",
+  "canal": "chat",
+  "motivo": "informacion_incompleta",
+  "enfoque_diferencial": false,
+  "perfil": "Ciudadano que escribe mensajes cortos y molestos en Bogotá Te Escucha porque no ha recibido respuesta",
+  "emocion_inicial": 7,
+  "mensaje_inicial": "Puse una queja hace 10 días y nadie responde. Esto nunca sirve para nada.",
+  "necesidad_real": "Consultar el estado de su petición y conocer el plazo legal de respuesta",
+  "hechos_ocultos": [
+    "Tiene el número de radicado 2026-44812 en su correo",
+    "Su solicitud fue una petición general (15 días hábiles)"
+  ],
+  "solucion_correcta": [
+    "Saludar con respeto, contener la molestia y evitar jerga jurídica",
+    "Solicitar el número de radicado para verificar el estado",
+    "Explicar en lenguaje claro el plazo legal de 15 días hábiles",
+    "Resumir el estado y cómo consultar el avance"
+  ],
+  "fuente": "Guía de Lenguaje Claro e Incluyente del Distrito",
+  "fuente_wiki_id": "wiki-lenguaje-claro",
+  "ejes": [
+    "hacer",
+    "contener",
+    "solucionar"
+  ],
+  "max_turnos": 8,
+  "dificultad": "baja",
+  "pistas_demo": {
+    "hechos": [
+      {
+        "claves": [
+          "radicado",
+          "número",
+          "numero"
+        ],
+        "dice": "El radicado es 2026-44812, lo tengo en el correo."
+      },
+      {
+        "claves": [
+          "tipo",
+          "qué puso",
+          "que puso",
+          "petición",
+          "peticion",
+          "queja",
+          "solicitud"
+        ],
+        "dice": "Fue una petición general."
+      }
+    ],
+    "solucion": [
+      [
+        "entiendo",
+        "lamento",
+        "comprendo",
+        "tiene razón",
+        "tiene razon"
+      ],
+      [
+        "radicado",
+        "número de",
+        "numero de"
+      ],
+      [
+        "15 días",
+        "quince días",
+        "15 dias",
+        "quince dias"
+      ],
+      [
+        "resumen",
+        "puede consultar",
+        "consultar el estado",
+        "bogotá te escucha",
+        "bogota te escucha",
+        "seguimiento"
+      ]
+    ]
+  }
+}

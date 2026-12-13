@@ -1,0 +1,146 @@
+[
+  {
+    "id": "dx-tec-1",
+    "dimension": "tecnicas",
+    "caso": "Un ciudadano pregunta qué documentos necesita para un trámite que tú no conoces bien.",
+    "pregunta": "¿Qué haces primero?",
+    "opciones": [
+      { "texto": "Le doy los requisitos que recuerdo para no hacerlo esperar.", "puntos": 0 },
+      { "texto": "Consulto la ficha oficial del trámite o el wiki aprobado y le entrego la lista completa.", "puntos": 2 },
+      { "texto": "Le pido que vuelva otro día cuando esté mi compañero experto.", "puntos": 0 },
+      { "texto": "Le digo que busque la información en la página web.", "puntos": 1 }
+    ]
+  },
+  {
+    "id": "dx-tec-2",
+    "dimension": "tecnicas",
+    "caso": "Llega una petición escrita por ventanilla.",
+    "pregunta": "¿Qué es lo más importante al recibirla?",
+    "opciones": [
+      { "texto": "Radicarla, entregar el número de radicado y explicar el plazo de respuesta.", "puntos": 2 },
+      { "texto": "Recibirla y decir que le llamarán.", "puntos": 0 },
+      { "texto": "Radicarla sin dar más información para no comprometer a la entidad.", "puntos": 1 },
+      { "texto": "Revisar si de verdad es una petición antes de recibirla.", "puntos": 0 }
+    ]
+  },
+  {
+    "id": "dx-tec-3",
+    "dimension": "tecnicas",
+    "caso": "El trámite que pide el ciudadano no es competencia de tu entidad.",
+    "pregunta": "¿Cómo lo orientas?",
+    "opciones": [
+      { "texto": "Le digo que aquí no es.", "puntos": 0 },
+      { "texto": "Le indico la entidad, el canal y qué llevar; si aplica, remito la solicitud.", "puntos": 2 },
+      { "texto": "Le doy el nombre de la entidad que creo que es.", "puntos": 1 },
+      { "texto": "Le recibo el trámite igual para que no se vaya sin nada.", "puntos": 0 }
+    ]
+  },
+  {
+    "id": "dx-tec-4",
+    "dimension": "tecnicas",
+    "caso": "Terminas de explicar un procedimiento de cuatro pasos.",
+    "pregunta": "¿Cómo cierras la atención?",
+    "opciones": [
+      { "texto": "Pregunto si tiene alguna otra duda.", "puntos": 1 },
+      { "texto": "Resumo los pasos y le pido que me cuente qué va a hacer primero.", "puntos": 2 },
+      { "texto": "Le entrego un folleto y llamo al siguiente turno.", "puntos": 0 },
+      { "texto": "Repito toda la explicación más despacio.", "puntos": 1 }
+    ]
+  },
+  {
+    "id": "dx-soc-1",
+    "dimension": "socioemocionales",
+    "caso": "Un ciudadano llega molesto porque su solicitud lleva 12 días sin respuesta y necesita el certificado hoy.",
+    "pregunta": "¿Cuál es la primera acción más efectiva?",
+    "opciones": [
+      { "texto": "Explicarle de inmediato que el plazo legal aún no ha vencido.", "puntos": 0 },
+      { "texto": "Validar su preocupación, revisar el estado real del radicado y ofrecer una ruta concreta.", "puntos": 2 },
+      { "texto": "Pedirle que se calme para poder atenderlo.", "puntos": 0 },
+      { "texto": "Revisar el radicado sin decir nada para ganar tiempo.", "puntos": 1 }
+    ]
+  },
+  {
+    "id": "dx-soc-2",
+    "dimension": "socioemocionales",
+    "caso": "Una ciudadana empieza a llorar mientras te cuenta su situación.",
+    "pregunta": "¿Qué haces?",
+    "opciones": [
+      { "texto": "Hago una pausa, le ofrezco un momento y nombro lo que veo con respeto.", "puntos": 2 },
+      { "texto": "Sigo con el trámite para no alargar la atención.", "puntos": 0 },
+      { "texto": "Le digo que no se preocupe, que todo va a salir bien.", "puntos": 1 },
+      { "texto": "Llamo a mi líder para que la atienda.", "puntos": 0 }
+    ]
+  },
+  {
+    "id": "dx-soc-3",
+    "dimension": "socioemocionales",
+    "caso": "El ciudadano culpa a un compañero tuyo de haberle dado mala información.",
+    "pregunta": "¿Cómo respondes?",
+    "opciones": [
+      { "texto": "Defiendo a mi compañero.", "puntos": 0 },
+      { "texto": "Le doy la razón y critico al compañero.", "puntos": 0 },
+      { "texto": "Reconozco la molestia, me disculpo por la experiencia y le doy la información correcta.", "puntos": 2 },
+      { "texto": "Le explico que eso no es posible.", "puntos": 0 }
+    ]
+  },
+  {
+    "id": "dx-soc-4",
+    "dimension": "socioemocionales",
+    "caso": "Atiendes a una persona mayor que no escucha bien.",
+    "pregunta": "¿Cuál es la mejor práctica?",
+    "opciones": [
+      { "texto": "Hablarle a su acompañante.", "puntos": 0 },
+      { "texto": "Gritar para que escuche.", "puntos": 0 },
+      { "texto": "Mirarla de frente, hablar claro a ritmo natural y apoyarme en información escrita.", "puntos": 2 },
+      { "texto": "Llamarla \"abuelita\" para generar confianza.", "puntos": 0 }
+    ]
+  },
+  {
+    "id": "dx-est-1",
+    "dimension": "estrategicas",
+    "caso": "En hora pico tienes una fila larga y un caso complejo frente a ti.",
+    "pregunta": "¿Cómo priorizas?",
+    "opciones": [
+      { "texto": "Resuelvo el caso complejo completo sin importar la fila.", "puntos": 1 },
+      { "texto": "Doy el siguiente paso concreto al caso complejo, acuerdo cómo seguirlo y aviso a mi líder de la fila.", "puntos": 2 },
+      { "texto": "Le pido al ciudadano que vuelva otro día.", "puntos": 0 },
+      { "texto": "Atiendo rápido a todos con respuestas cortas.", "puntos": 0 }
+    ]
+  },
+  {
+    "id": "dx-est-2",
+    "dimension": "estrategicas",
+    "caso": "A mitad de la atención el ciudadano revela un dato nuevo que cambia el trámite.",
+    "pregunta": "¿Qué haces?",
+    "opciones": [
+      { "texto": "Sigo con lo que ya había explicado.", "puntos": 0 },
+      { "texto": "Agradezco el dato, verifico y ajusto la orientación con serenidad.", "puntos": 2 },
+      { "texto": "Le reclamo por no habérmelo dicho antes.", "puntos": 0 },
+      { "texto": "Le digo que inicie de nuevo el proceso.", "puntos": 1 }
+    ]
+  },
+  {
+    "id": "dx-est-3",
+    "dimension": "estrategicas",
+    "caso": "Un ciudadano empieza a subir el tono y amenaza con grabarte.",
+    "pregunta": "¿Cuál es la mejor reacción?",
+    "opciones": [
+      { "texto": "Le pido que no grabe y discuto sus derechos.", "puntos": 0 },
+      { "texto": "Mantengo la calma, sigo atendiendo con respeto y, si hay riesgo, pido apoyo.", "puntos": 2 },
+      { "texto": "Suspendo la atención.", "puntos": 0 },
+      { "texto": "Lo ignoro y atiendo al siguiente.", "puntos": 0 }
+    ]
+  },
+  {
+    "id": "dx-est-4",
+    "dimension": "estrategicas",
+    "caso": "Notas que muchos ciudadanos llegan con el mismo documento faltante.",
+    "pregunta": "¿Qué haces?",
+    "opciones": [
+      { "texto": "Nada, no es mi responsabilidad.", "puntos": 0 },
+      { "texto": "Se lo explico a cada uno.", "puntos": 1 },
+      { "texto": "Lo reporto a mi líder con ejemplos para mejorar la información publicada.", "puntos": 2 },
+      { "texto": "Pongo un aviso escrito a mano en la ventanilla.", "puntos": 1 }
+    ]
+  }
+]

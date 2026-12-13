@@ -1,0 +1,85 @@
+{
+  "id": "tel-remision-entidad-02",
+  "titulo": "Remisión clara a otra entidad sin rebotar al ciudadano",
+  "canal": "telefonico",
+  "motivo": "remision_otra_entidad",
+  "enfoque_diferencial": false,
+  "perfil": "Ciudadana con afán laboral llamando a la línea equivocada por un comparendo de tránsito",
+  "emocion_inicial": 7,
+  "mensaje_inicial": "Llevo media hora esperando en esta línea. Necesito impugnar un comparendo que me llegó ayer y aquí nadie me resuelve.",
+  "necesidad_real": "Impugnar comparendo de tránsito (competencia de Secretaría Distrital de Movilidad)",
+  "hechos_ocultos": [
+    "El comparendo fue impuesto hace 3 días hábiles",
+    "No conoce la página ni la línea telefónica de Movilidad"
+  ],
+  "solucion_correcta": [
+    "Escuchar y explicar con claridad que el trámite corresponde a la Secretaría de Movilidad",
+    "Entregar canal exacto, línea de atención y plazo legal de 5 días hábiles",
+    "Confirmar que anotó los datos correctamente antes de cerrar"
+  ],
+  "fuente": "Manual V3, Cap. IV (Orientación y remisión efectiva)",
+  "fuente_wiki_id": "wiki-docs-faltantes-v3",
+  "ejes": [
+    "hacer",
+    "solucionar",
+    "reaccionar"
+  ],
+  "max_turnos": 8,
+  "dificultad": "alta",
+  "pistas_demo": {
+    "hechos": [
+      {
+        "claves": [
+          "cuándo",
+          "cuando",
+          "fecha",
+          "hace cuánto",
+          "hace cuanto",
+          "días",
+          "dias"
+        ],
+        "dice": "Me llegó hace tres días hábiles."
+      },
+      {
+        "claves": [
+          "página",
+          "pagina",
+          "línea",
+          "linea",
+          "sabe",
+          "conoce",
+          "contacto",
+          "teléfono",
+          "telefono"
+        ],
+        "dice": "No tengo ni idea de cuál es la página o el teléfono de Movilidad."
+      }
+    ],
+    "solucion": [
+      [
+        "movilidad"
+      ],
+      [
+        "5 días",
+        "cinco días",
+        "5 dias",
+        "cinco dias",
+        "línea",
+        "linea",
+        "página",
+        "pagina",
+        "web",
+        "canal"
+      ],
+      [
+        "anotó",
+        "anoto",
+        "donde anotar",
+        "repito",
+        "confirma",
+        "quedó claro",
+        "quedo claro"
+      ]
+    ]
+  }
+}

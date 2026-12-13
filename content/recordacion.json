@@ -22,5 +22,29 @@
     ],
     "opcionCorrecta": "Máximo 15 palabras en promedio, evitando jerga sin explicar",
     "fuente": "Guía de Lenguaje Claro e Incluyente"
+  },
+  {
+    "id": "rec-q3",
+    "tema": "Remisión a otra entidad",
+    "pregunta": "Si el trámite le corresponde a otra entidad, ¿qué debes hacer?",
+    "opciones": [
+      "Decir \"aquí no es\" y cerrar la atención",
+      "Dar el nombre exacto de la entidad, su canal de atención y el plazo legal",
+      "Pedirle que vuelva otro día"
+    ],
+    "opcionCorrecta": "Dar el nombre exacto de la entidad, su canal de atención y el plazo legal",
+    "fuente": "Manual V3, Cap. IV"
+  },
+  {
+    "id": "rec-q4",
+    "tema": "Contención emocional",
+    "pregunta": "Una persona llega muy molesta. ¿Cuál es el primer paso recomendado?",
+    "opciones": [
+      "Pedirle que se calme",
+      "Nombrar y validar su emoción sin discutir",
+      "Explicarle que no es culpa de la entidad"
+    ],
+    "opcionCorrecta": "Nombrar y validar su emoción sin discutir",
+    "fuente": "Cuidadores de la Confianza 2.0 — Módulo Socioemocional"
   }
 ]

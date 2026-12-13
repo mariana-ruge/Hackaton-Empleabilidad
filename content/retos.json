@@ -1,0 +1,152 @@
+[
+  {
+    "id": "reto-sorda",
+    "categoria": "Atención inclusiva",
+    "nivel": "Intermedio",
+    "minutos": 3,
+    "pregunta": "Una persona sorda se acerca al punto de atención sin acompañante. ¿Qué práctica garantiza un servicio accesible?",
+    "opciones": [
+      "Hablar más fuerte y rápido para que pueda leer los labios.",
+      "Mantener contacto visual, hablar con claridad a ritmo natural, apoyarse en comunicación escrita o servicio de relevo/interpretación disponible.",
+      "Solicitarle que regrese otro día con un familiar."
+    ],
+    "correcta": 1,
+    "explicacion": "La atención accesible se adapta a la persona: contacto visual, ritmo natural y apoyos como la escritura o el servicio de interpretación.",
+    "fuente": "Manual de Servicio a la Ciudadanía V3, Cap. III"
+  },
+  {
+    "id": "reto-saludo",
+    "categoria": "Protocolo",
+    "nivel": "Básico",
+    "minutos": 2,
+    "pregunta": "¿Qué debe incluir el saludo al iniciar una atención?",
+    "opciones": [
+      "Solo el número de turno.",
+      "Saludo cordial, tu nombre y la pregunta \"¿en qué le puedo ayudar?\".",
+      "Pedir de inmediato el documento de identidad."
+    ],
+    "correcta": 1,
+    "explicacion": "Un saludo completo genera confianza y abre la conversación para identificar la necesidad real.",
+    "fuente": "Manual de Servicio a la Ciudadanía V3, Cap. I"
+  },
+  {
+    "id": "reto-remision",
+    "categoria": "Trámites",
+    "nivel": "Intermedio",
+    "minutos": 3,
+    "pregunta": "El trámite no es de tu entidad. ¿Cuál es la orientación correcta?",
+    "opciones": [
+      "\"Eso no es aquí.\"",
+      "Indicar la entidad competente, el canal de atención y qué documentos llevar.",
+      "Recibir los documentos y guardarlos por si acaso."
+    ],
+    "correcta": 1,
+    "explicacion": "Una remisión útil evita que el ciudadano dé más vueltas: dice a dónde ir, cómo y con qué.",
+    "fuente": "Protocolo ante documentos faltantes y remisión a otra entidad"
+  },
+  {
+    "id": "reto-apelativos",
+    "categoria": "Lenguaje claro",
+    "nivel": "Básico",
+    "minutos": 2,
+    "pregunta": "¿Cuál es la forma adecuada de dirigirte a una persona mayor?",
+    "opciones": [
+      "\"Abuelito, venga le ayudo.\"",
+      "\"Señor Pérez, con gusto le ayudo.\"",
+      "\"Mi amor, ¿qué necesita?\""
+    ],
+    "correcta": 1,
+    "explicacion": "Los apelativos como \"abuelito\" o \"mi amor\" restan respeto. Usa el nombre o \"señor/señora\".",
+    "fuente": "Guía de Lenguaje Claro"
+  },
+  {
+    "id": "reto-emocion",
+    "categoria": "Contención",
+    "nivel": "Intermedio",
+    "minutos": 3,
+    "pregunta": "Un ciudadano llega gritando. ¿Qué dices primero?",
+    "opciones": [
+      "\"Cálmese, así no lo puedo atender.\"",
+      "\"Entiendo que esté molesto. Cuénteme qué pasó para ayudarle.\"",
+      "\"Si sigue gritando llamo a seguridad.\""
+    ],
+    "correcta": 1,
+    "explicacion": "Nombrar la emoción antes de explicar baja la tensión. Pedir \"cálmese\" suele empeorarla.",
+    "fuente": "Taller de contención emocional"
+  },
+  {
+    "id": "reto-cierre",
+    "categoria": "Lenguaje claro",
+    "nivel": "Básico",
+    "minutos": 2,
+    "pregunta": "¿Cuál es el mejor cierre de una atención?",
+    "opciones": [
+      "\"¿Algo más? Siguiente.\"",
+      "Resumir en máximo tres pasos y preguntar si quedó claro.",
+      "Entregar un folleto con toda la información."
+    ],
+    "correcta": 1,
+    "explicacion": "El resumen corto y la verificación aseguran que el ciudadano sabe qué hacer después.",
+    "fuente": "Guía de Lenguaje Claro"
+  },
+  {
+    "id": "reto-jerga",
+    "categoria": "Lenguaje claro",
+    "nivel": "Intermedio",
+    "minutos": 2,
+    "pregunta": "¿Cuál frase está en lenguaje claro?",
+    "opciones": [
+      "\"Su solicitud fue radicada y se encuentra en etapa de sustanciación.\"",
+      "\"Recibimos su solicitud. Ahora la está revisando el área encargada.\"",
+      "\"Debe surtir el trámite ante la dependencia competente.\""
+    ],
+    "correcta": 1,
+    "explicacion": "Frases cortas y palabras de uso diario. Si usas un término técnico, explícalo.",
+    "fuente": "Guía de Lenguaje Claro"
+  },
+  {
+    "id": "reto-dato-nuevo",
+    "categoria": "Reacción",
+    "nivel": "Avanzado",
+    "minutos": 3,
+    "pregunta": "A mitad de la atención el ciudadano cuenta un dato que cambia todo. ¿Qué haces?",
+    "opciones": [
+      "Le reclamas por no decirlo antes.",
+      "Agradeces el dato, verificas y ajustas la orientación con calma.",
+      "Sigues con lo que ya habías explicado."
+    ],
+    "correcta": 1,
+    "explicacion": "Reaccionar con serenidad ante información nueva mantiene la confianza y evita errores.",
+    "fuente": "Rúbrica oficial · eje Reaccionar"
+  },
+  {
+    "id": "reto-riesgo",
+    "categoria": "Seguridad",
+    "nivel": "Intermedio",
+    "minutos": 2,
+    "pregunta": "Un ciudadano amenaza con agredirte. ¿Qué es lo primero?",
+    "opciones": [
+      "Responder con firmeza para que no se repita.",
+      "Mantener la distancia y pedir apoyo al supervisor o a seguridad.",
+      "Seguir atendiendo como si nada."
+    ],
+    "correcta": 1,
+    "explicacion": "Tu seguridad va primero. Pedir apoyo a tiempo protege a todos.",
+    "fuente": "Protocolo de atención a situaciones de riesgo"
+  },
+  {
+    "id": "reto-docs",
+    "categoria": "Trámites",
+    "nivel": "Básico",
+    "minutos": 2,
+    "pregunta": "Al ciudadano le falta un documento. ¿Qué haces?",
+    "opciones": [
+      "Le dices que vuelva cuando lo tenga.",
+      "Le entregas por escrito la lista completa de lo que falta y dónde conseguirlo.",
+      "Le recibes los papeles incompletos."
+    ],
+    "correcta": 1,
+    "explicacion": "Dar la lista completa de una vez evita que el ciudadano vuelva varias veces.",
+    "fuente": "Protocolo ante documentos faltantes y remisión a otra entidad"
+  }
+]

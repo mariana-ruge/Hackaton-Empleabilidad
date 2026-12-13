@@ -4,7 +4,16 @@
     "titulo": "Protocolo de atención a persona habitante de calle (Manual V3, 1.3)",
     "contenido": "Según el Capítulo III (sección 1.3, pp. 8-10; Ley 1641 de 2013): 1) Orienta sin prejuicios personales ni juzgues por la apariencia, vestuario o higiene. 2) NUNCA uses calificativos despectivos como 'indigente', 'desechable' o 'gamín'; llámale por su nombre o 'señor/señora'. 3) No niegues el saludo si extiende su mano: saluda de puño contra puño o puño contra palma. 4) Habla con tono y ritmo normal, sin imitarlo, y no preguntes por su pasado. 5) Si el trámite no es de tu competencia (ej. pérdida de cédula o refugio), oriéntalo con claridad hacia la Registraduría o la Secretaría de Integración Social. Recuerda: la tranquilidad se contagia.",
     "fuente": "Manual de Servicio a la Ciudadanía V3, Cap. III, sección 1.3 (pp. 8-10)",
-    "etiquetas": ["habitante de calle", "indigente", "calle", "desechable", "gamin", "refugio", "puno", "prejuicios"],
+    "etiquetas": [
+      "habitante de calle",
+      "indigente",
+      "calle",
+      "desechable",
+      "gamin",
+      "refugio",
+      "puno",
+      "prejuicios"
+    ],
     "estado": "aprobado",
     "revisado_el": "2026-12-12"
   },
@@ -13,7 +22,19 @@
     "titulo": "Protocolo de atención a personas con discapacidad (Manual V3, 1.10)",
     "contenido": "Según el Capítulo III (sección 1.10, pp. 24-31; Ley 1618 de 2013 y Res. 1197 de 2024): 1) Usa SIEMPRE 'persona con discapacidad' (nunca 'discapacitado', 'minusválido', 'inválido', 'lisiado' ni 'persona en condición de discapacidad'). 2) Asigna turno prioritario y fila preferente. 3) Discapacidad física / silla de ruedas: ubícate frente a la persona a la altura de sus ojos sin posturas forzadas, pregunta antes de ayudar y no muevas su silla o bastón sin permiso. 4) Discapacidad visual: indica ubicaciones verbales claras ('a su izquierda/derecha'), ofrece guiarle sobre tu brazo y no distraigas al perro guía. 5) Discapacidad auditiva / sorda: habla de frente manteniendo contacto visual, no grites, dirígete a la persona y no al intérprete, y usa papel/celular o intérprete LSC. 6) Discapacidad intelectual o psicosocial: frases cortas, paciencia, permite silencios y confirma comprensión sin estereotipos.",
     "fuente": "Manual de Servicio a la Ciudadanía V3, Cap. III, sección 1.10 (pp. 24-31)",
-    "etiquetas": ["discapacidad", "silla de ruedas", "ciego", "visual", "sordo", "auditiva", "intelectual", "psicosocial", "talla baja", "perro guia", "prioritaria"],
+    "etiquetas": [
+      "discapacidad",
+      "silla de ruedas",
+      "ciego",
+      "visual",
+      "sordo",
+      "auditiva",
+      "intelectual",
+      "psicosocial",
+      "talla baja",
+      "perro guia",
+      "prioritaria"
+    ],
     "estado": "aprobado",
     "revisado_el": "2026-12-12"
   },
@@ -22,7 +43,17 @@
     "titulo": "Protocolo de atención a personas de los sectores sociales LGBTI (Manual V3, 1.14)",
     "contenido": "Según el Capítulo III (sección 1.14, pp. 43-47; Decreto 062 de 2014 y CONPES 16 de 2022): 1) Pregunta cómo desea ser llamada la persona y usa siempre el nombre identitario suministrado, aunque difiera del registrado en la cédula. 2) Respeta la identidad de género en el acceso a baños más allá de la apariencia o el documento. 3) No asumas el género por el timbre de voz ni uses expresiones como 'comunidad', 'colectivo' o 'gremio' salvo que la persona lo solicite. 4) Elimina comentarios, risas o gestos discriminatorios y garantiza los mismos derechos y requisitos para parejas del mismo sexo.",
     "fuente": "Manual de Servicio a la Ciudadanía V3, Cap. III, sección 1.14 (pp. 43-47)",
-    "etiquetas": ["lgbti", "orientacion sexual", "identidad de genero", "trans", "gay", "lesbiana", "bisexual", "pareja", "nombre identitario"],
+    "etiquetas": [
+      "lgbti",
+      "orientacion sexual",
+      "identidad de genero",
+      "trans",
+      "gay",
+      "lesbiana",
+      "bisexual",
+      "pareja",
+      "nombre identitario"
+    ],
     "estado": "aprobado",
     "revisado_el": "2026-12-12"
   },
@@ -31,7 +62,20 @@
     "titulo": "Protocolo ante personas alteradas, crisis emocional y sobrecarga (Manual V3, 2.5–2.7)",
     "contenido": "Según el Capítulo III (secciones 2.5 a 2.7, pp. 56-62): 1) Ante personas alteradas o gritando, mantén tono bajo y pausado, escucha sin interrumpir y usa frases de contención: 'Le estoy escuchando atentamente', 'Entiendo su molestia', 'Es normal sentirse así en esta situación' y 'Estoy aquí para ayudarle'. 2) EVITA frases que escalan el conflicto: 'no grite', 'cálmese', 'tranquilo', 'no sé qué hacer' o 'esto siempre falla'. 3) Si el ciudadano graba con celular, NO lo impidas (Art. 21, Ley 1801 de 2016). 4) Crisis emocional o llanto: ofrece espacio privado, no invadas espacio personal y aplica respiración consciente 4-4-6 (inhalar 4s, sostener 4s, exhalar 6s). 5) Si persiste agresión física o amenaza (Nivel 3-4), solicita apoyo al coordinador y seguridad (Art. 429 Código Penal).",
     "fuente": "Manual de Servicio a la Ciudadanía V3, Cap. III, secciones 2.5-2.7 (pp. 56-62)",
-    "etiquetas": ["alteradas", "grosero", "gritando", "molesto", "enojado", "crisis emocional", "llorando", "ansiedad", "respiracion", "grabar", "sobrecarga", "estres"],
+    "etiquetas": [
+      "alteradas",
+      "grosero",
+      "gritando",
+      "molesto",
+      "enojado",
+      "crisis emocional",
+      "llorando",
+      "ansiedad",
+      "respiracion",
+      "grabar",
+      "sobrecarga",
+      "estres"
+    ],
     "estado": "aprobado",
     "revisado_el": "2026-12-12"
   },
@@ -40,7 +84,15 @@
     "titulo": "Protocolo de atención a personas mayores (Manual V3, 1.9)",
     "contenido": "Según el Capítulo III (sección 1.9, pp. 20-23; Ley 2055 de 2020): 1) Prioriza su atención para evitar esperas prolongadas. 2) Usa siempre 'persona mayor' y evita términos paternalistas o discriminatorios como 'abuelito/a', 'viejo', 'anciano' o 'cucho'. 3) Evita el paternalismo y el infantilismo; reconoce su autonomía y háblale de usted directamente (no a su acompañante). 4) Usa lenguaje pausado y claro, entrega información escrita en letra grande si la requiere y verifica que comprendió antes de cerrar.",
     "fuente": "Manual de Servicio a la Ciudadanía V3, Cap. III, sección 1.9 (pp. 20-23)",
-    "etiquetas": ["persona mayor", "adulto mayor", "anciano", "abuelito", "tercera edad", "vejez", "prioritaria"],
+    "etiquetas": [
+      "persona mayor",
+      "adulto mayor",
+      "anciano",
+      "abuelito",
+      "tercera edad",
+      "vejez",
+      "prioritaria"
+    ],
     "estado": "aprobado",
     "revisado_el": "2026-12-12"
   },
@@ -49,7 +101,18 @@
     "titulo": "Protocolo para personas gestantes, lactantes y niños/adolescentes (Manual V3, 1.1–1.2)",
     "contenido": "Según el Capítulo III (secciones 1.1 y 1.2, pp. 5-8; Ley 2244 de 2022 y Ley 1098 de 2006): 1) Gestantes, lactantes o personas con niños de primera infancia (hasta 5 años): prioriza ingreso a fila preferente, asigna turno prioritario y ofrece sillas de descanso o sala de lactancia. 2) Niñas, niños y adolescentes: atiende con prioridad y escucha activa; llámalos por su nombre sin usar apelativos como 'chino', 'chiquillo' o 'muchachito' ni diminutivos cariñosos; dales la palabra directamente y maneja con reserva su información.",
     "fuente": "Manual de Servicio a la Ciudadanía V3, Cap. III, secciones 1.1-1.2 (pp. 5-8)",
-    "etiquetas": ["gestante", "embarazada", "lactante", "bebe", "nino", "nina", "adolescente", "menor", "primera infancia", "prioritaria"],
+    "etiquetas": [
+      "gestante",
+      "embarazada",
+      "lactante",
+      "bebe",
+      "nino",
+      "nina",
+      "adolescente",
+      "menor",
+      "primera infancia",
+      "prioritaria"
+    ],
     "estado": "aprobado",
     "revisado_el": "2026-12-12"
   },
@@ -58,7 +121,18 @@
     "titulo": "Protocolo ante violencia contra la mujer y NNAJ (Manual V3, 1.15 y 2.1)",
     "contenido": "Según el Capítulo III (secciones 1.15 y 2.1, pp. 47-53; Ley 1257 de 2008): 1) Nunca uses diminutivos sexistas ('mi amor', 'preciosa', 'nena'). 2) Si detectas señales de violencia o control por parte de una pareja acompañante, aplica una separación justificada (ej. tomar firma en privado) para brindar espacio seguro. 3) Escucha sin dudar ni revictimizar y activa rutas: Línea 155 (nacional), Línea Púrpura Distrital (01 8000 112 137 / WhatsApp 300 755 1846), ICBF Línea 141 (para menores), Comisaría de Familia y Policía Nacional (123) si hay riesgo inminente.",
     "fuente": "Manual de Servicio a la Ciudadanía V3, Cap. III, secciones 1.15 y 2.1 (pp. 47-53)",
-    "etiquetas": ["violencia", "mujer", "maltrato", "genero", "linea purpura", "155", "141", "comisaria", "acoso", "agresor"],
+    "etiquetas": [
+      "violencia",
+      "mujer",
+      "maltrato",
+      "genero",
+      "linea purpura",
+      "155",
+      "141",
+      "comisaria",
+      "acoso",
+      "agresor"
+    ],
     "estado": "aprobado",
     "revisado_el": "2026-12-12"
   },
@@ -67,7 +141,19 @@
     "titulo": "Protocolo para migrantes, comunidades étnicas, víctimas y campesinos (Manual V3, 1.8, 1.11–1.13)",
     "contenido": "Según el Capítulo III (pp. 19-20 y 32-42): 1) Migrantes/refugiados (Ley 2136 de 2021): orienta sin discriminación ni estereotipos y confirma comprensión pidiendo que expliquen en sus propias palabras. 2) Comunidades étnicas (afro, indígenas, raizales, Rrom): prima el autorreconocimiento; nunca toques prendas ni uses términos despectivos; si habla lengua nativa (Decreto 1166 de 2016) garantiza traducción o deja constancia grabada. 3) Víctimas del conflicto (Ley 1448): ofrece módulo privado, garantiza confidencialidad y NUNCA preguntes por la vivencia de hechos victimizantes (acción sin daño). 4) Campesinos: respeta su vestimenta funcional, registra vereda/finca e indaga conectividad.",
     "fuente": "Manual de Servicio a la Ciudadanía V3, Cap. III, secciones 1.8 y 1.11-1.13",
-    "etiquetas": ["migrante", "venezolano", "refugiado", "indigena", "afro", "etnico", "victima", "conflicto", "campesino", "rural", "lengua nativa"],
+    "etiquetas": [
+      "migrante",
+      "venezolano",
+      "refugiado",
+      "indigena",
+      "afro",
+      "etnico",
+      "victima",
+      "conflicto",
+      "campesino",
+      "rural",
+      "lengua nativa"
+    ],
     "estado": "aprobado",
     "revisado_el": "2026-12-12"
   },
@@ -76,7 +162,22 @@
     "titulo": "Animales de asistencia, emergencias, caída de sistemas y embriaguez (Manual V3, 1.7, 2.2–2.4, 2.8–2.10)",
     "contenido": "Según el Capítulo III (pp. 15-18 y 54-69): 1) Animales de asistencia o apoyo emocional (Res. 237 de 2022): verificar carné de vacunación, certificado y traílla; dar turno prioritario y acceso preferencial; NO tocar ni distraer al animal. 2) Caída de sistemas: informar falla temporal y ofrecer esperar, reprogramar cita o respuesta por correo/WhatsApp. 3) Emergencias/evacuación o enfermedad súbita: mantener calma, llamar al 123, priorizar a menores/discapacidad/mayores y no emitir rumores. 4) Estado de embriaguez (2.10): si es bajo riesgo (tranquilo), hablar con tono bajo y lenguaje directo facilitando salida segura; si es agresivo (alto riesgo), alejarse, protegerse y activar seguridad/coordinador sin retener por la fuerza.",
     "fuente": "Manual de Servicio a la Ciudadanía V3, Cap. III, secciones 1.7, 2.2-2.4 y 2.8-2.10",
-    "etiquetas": ["perro", "mascota", "animal", "asistencia", "apoyo emocional", "caida sistema", "apagon", "evacuacion", "emergencia", "embriaguez", "borracho", "alcohol", "desmayo", "123"],
+    "etiquetas": [
+      "perro",
+      "mascota",
+      "animal",
+      "asistencia",
+      "apoyo emocional",
+      "caida sistema",
+      "apagon",
+      "evacuacion",
+      "emergencia",
+      "embriaguez",
+      "borracho",
+      "alcohol",
+      "desmayo",
+      "123"
+    ],
     "estado": "aprobado",
     "revisado_el": "2026-12-12"
   },
@@ -85,7 +186,15 @@
     "titulo": "Protocolo ante documentos faltantes y remisión a otra entidad (Manual V3, Cap. IV)",
     "contenido": "Cuando falten documentos o el trámite corresponda a otra entidad (razones de no resolución del Modelo 2.0), nunca respondas 'aquí no es' o 'vuelva otro día'. 1) Indica con exactitud qué documento falta y dónde obtenerlo (presencial y virtual). 2) Si corresponde a otra entidad (ej. Secretaría de Movilidad para comparendos), entrega nombre exacto, canal de atención y plazos legales (5 días hábiles para impugnar). 3) Confirma al cierre que la persona comprendió los pasos.",
     "fuente": "Manual de Servicio a la Ciudadanía V3, Cap. IV",
-    "etiquetas": ["documentos", "faltantes", "remision", "comparendo", "certificado", "movilidad", "otra entidad"],
+    "etiquetas": [
+      "documentos",
+      "faltantes",
+      "remision",
+      "comparendo",
+      "certificado",
+      "movilidad",
+      "otra entidad"
+    ],
     "estado": "aprobado",
     "revisado_el": "2026-12-12"
   },
@@ -94,8 +203,33 @@
     "titulo": "Guía de Lenguaje Claro e Incluyente del Distrito",
     "contenido": "Para garantizar claridad y trato digno en todos los canales: 1) Frases cortas de máximo 15 palabras en promedio. 2) Evitar jerga jurídica sin explicar (subsanar, extemporáneo, coadyuvar, inadmisión). 3) Nunca usar apelativos como 'mamita', 'papito', 'mi amor', 'reina', 'preciosa' o 'abuelito'. 4) Orden lógico: respuesta directa primero, luego pasos concretos. 5) Cerrar con resumen y confirmar comprensión. En peticiones generales (PQRSD), informar el plazo legal de 15 días hábiles.",
     "fuente": "Guía de Lenguaje Claro e Incluyente del Distrito Capital",
-    "etiquetas": ["lenguaje claro", "jerga", "diminutivos", "mamita", "pqrsd", "plazo", "15 dias", "resumen"],
+    "etiquetas": [
+      "lenguaje claro",
+      "jerga",
+      "diminutivos",
+      "mamita",
+      "pqrsd",
+      "plazo",
+      "15 dias",
+      "resumen"
+    ],
     "estado": "aprobado",
     "revisado_el": "2026-12-12"
+  },
+  {
+    "id": "wiki-contencion-emocional",
+    "titulo": "Contención emocional y manejo de ciudadanos frustrados",
+    "contenido": "Ante una persona molesta o frustrada, aplicar los 4 ejes del modelo de servicio: 1) Hacer: saludar con cordialidad y verificar la necesidad real. 2) Contener: nombrar y validar la emoción sin discutir ni culpar al ciudadano. 3) Solucionar: entregar pasos concretos, verificables y en lenguaje claro. 4) Reaccionar: mantener serenidad ante cambios de ánimo o información nueva, sin transferir innecesariamente.",
+    "fuente": "Cuidadores de la Confianza 2.0 — Módulo Socioemocional",
+    "etiquetas": [
+      "contencion",
+      "empatia",
+      "emocion",
+      "frustracion",
+      "ejes",
+      "socioemocional"
+    ],
+    "estado": "aprobado",
+    "revisado_el": "2026-12-01"
   }
 ]
