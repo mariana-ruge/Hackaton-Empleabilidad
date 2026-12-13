@@ -170,6 +170,11 @@ export class ResumenServidor {
         practicasAnio: practicas.filter((p) => p.fecha.getUTCFullYear() === anio).length,
         sesionesAnio,
         certificadoAnio,
+        /** Las 3 sesiones de formación de 90 min del año: las hechas con fecha y curso, las que faltan en null. */
+        sesionesPrograma: [1, 2, 3].map((numero) => {
+          const s = sesiones.filter((e) => e.fecha.getUTCFullYear() === anio).sort((a, b) => a.fecha.getTime() - b.fecha.getTime())[numero - 1];
+          return { numero, fecha: s ? s.fecha : null, curso: s ? String(s.datos.curso ?? '') || null : null };
+        }),
         recientes: practicas.slice(0, 6).map((p) => ({
           casoId: p.casoId,
           titulo: casos.get(p.casoId)?.titulo ?? p.casoId,
@@ -178,32 +183,32 @@ export class ResumenServidor {
         })),
       },
       certificaciones: [
-        ...certificaciones.map((c) => ({ titulo: `Cuidador de la Confianza ${c.anio}`, detalle: 'Certificación anual del programa · 3 sesiones', fecha: c.fecha })),
-        ...listaInsignias.filter((i) => i.obtenida).map((i) => ({ titulo: `Insignia: ${i.nombre}`, detalle: i.descripcion, fecha: null })),
+        ...certificaciones.map((c) => ({ titulo: `Cuidador de la Confianza ${c.anio}`, detalle: 'Certificación anual del programa · 3 sesiones', fecha: c.fecha, enlace: { ruta: '/logros' } })),
+        ...listaInsignias.filter((i) => i.obtenida).map((i) => ({ titulo: `Insignia: ${i.nombre}`, detalle: i.descripcion, fecha: null, enlace: { ruta: '/logros', ancla: `logro-${i.id}` } })),
       ],
       lineaDeTiempo: actividad.slice(0, 12).map((e) => {
         const d = e.datos;
         switch (e.tipo) {
           case 'practica':
-            return { tipo: e.tipo, fecha: e.fecha, titulo: `Simulación IA: ${casos.get(d.caso_id)?.titulo ?? d.caso_id}`, detalle: d.puntajes ? `Puntuación ${Math.round((totalPuntajes(d.puntajes) / 16) * 100)}/100` : '' };
+            return { tipo: e.tipo, fecha: e.fecha, titulo: `Simulación IA: ${casos.get(d.caso_id)?.titulo ?? d.caso_id}`, detalle: d.puntajes ? `Puntuación ${Math.round((totalPuntajes(d.puntajes) / 16) * 100)}/100` : '', enlace: { ruta: '/practicar', query: { caso: d.caso_id } } };
           case 'diagnostico': {
             const g = promedioGlobal(d as Capacidades);
-            return { tipo: e.tipo, fecha: e.fecha, titulo: 'Diagnóstico de capacidades', detalle: `Nivel ${nivelCapacidad(g)} (${g} %)` };
+            return { tipo: e.tipo, fecha: e.fecha, titulo: 'Diagnóstico de capacidades', detalle: `Nivel ${nivelCapacidad(g)} (${g} %)`, enlace: { ruta: '/diagnostico' } };
           }
           case 'reto':
-            return { tipo: e.tipo, fecha: e.fecha, titulo: `Reto del día: ${retosBanco.get(d.reto_id)?.categoria ?? 'Servicio'}`, detalle: d.correcta ? 'Respuesta correcta' : 'Para repasar' };
+            return { tipo: e.tipo, fecha: e.fecha, titulo: `Reto del día: ${retosBanco.get(d.reto_id)?.categoria ?? 'Servicio'}`, detalle: d.correcta ? 'Respuesta correcta' : 'Para repasar', enlace: { ruta: '/retos' } };
           case 'capsula':
-            return { tipo: e.tipo, fecha: e.fecha, titulo: `Cápsula: ${capsulas.get(d.capsula_id)?.titulo ?? d.capsula_id}`, detalle: 'Completada' };
+            return { tipo: e.tipo, fecha: e.fecha, titulo: `Cápsula: ${capsulas.get(d.capsula_id)?.titulo ?? d.capsula_id}`, detalle: 'Completada', enlace: { ruta: '/retos', query: { capsula: d.capsula_id } } };
           case 'curso': {
             const curso = this.contenido.cursos.find((x) => x.id === d.curso_id);
-            return { tipo: e.tipo, fecha: e.fecha, titulo: `Curso: ${curso?.nombre ?? d.curso_id}`, detalle: d.aprobado ? `Insignia obtenida (${d.porcentaje} %)` : `Test ${d.porcentaje} % · Puedes repetirlo` };
+            return { tipo: e.tipo, fecha: e.fecha, titulo: `Curso: ${curso?.nombre ?? d.curso_id}`, detalle: d.aprobado ? `Curso aprobado (${d.porcentaje} %)` : `Test ${d.porcentaje} % · Puedes repetirlo`, enlace: { ruta: `/cursos/${d.curso_id}` } };
           }
           case 'certificacion':
-            return { tipo: e.tipo, fecha: e.fecha, titulo: 'Certificación: Cuidador de la Confianza', detalle: 'Programa anual completado' };
+            return { tipo: e.tipo, fecha: e.fecha, titulo: 'Certificación: Cuidador de la Confianza', detalle: 'Programa anual completado', enlace: { ruta: '/logros' } };
           case 'nivel':
-            return { tipo: e.tipo, fecha: e.fecha, titulo: `Subiste a nivel ${d.nivel ?? ''}`.trim(), detalle: 'Experiencia acumulada en el simulador' };
+            return { tipo: e.tipo, fecha: e.fecha, titulo: `Subiste a nivel ${d.nivel ?? ''}`.trim(), detalle: 'Experiencia acumulada en el simulador', enlace: { ruta: '/progreso' } };
           default:
-            return { tipo: e.tipo, fecha: e.fecha, titulo: 'Sesión del programa', detalle: 'Asistencia registrada' };
+            return { tipo: e.tipo, fecha: e.fecha, titulo: 'Sesión del programa', detalle: 'Asistencia registrada', enlace: { ruta: '/ruta' } };
         }
       }),
       asignaciones: asignaciones.filter((a) => !a.cumplida).map((a) => ({ id: a.id, tipo: a.tipo, refId: a.refId, titulo: a.titulo, fecha: a.fecha })),

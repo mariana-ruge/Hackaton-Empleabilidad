@@ -250,10 +250,11 @@ export interface ResumenCuida {
     practicasAnio: number;
     sesionesAnio: number;
     certificadoAnio: boolean;
+    sesionesPrograma?: Array<{ numero: number; fecha: string | null; curso: string | null }>;
     recientes: Array<{ casoId: string; titulo: string; fecha: string; puntuacion: number }>;
   };
-  certificaciones: Array<{ titulo: string; detalle: string; fecha: string | null }>;
-  lineaDeTiempo: Array<{ tipo: string; fecha: string; titulo: string; detalle: string }>;
+  certificaciones: Array<{ titulo: string; detalle: string; fecha: string | null; enlace?: Enlace }>;
+  lineaDeTiempo: Array<{ tipo: string; fecha: string; titulo: string; detalle: string; enlace?: Enlace }>;
   asignaciones: Array<{ id: number; tipo: 'caso' | 'capsula'; refId: string; titulo: string; fecha: string }>;
   retoHoyRespondido: boolean;
 }
@@ -407,3 +408,20 @@ export interface ResultadoCurso {
 
 /** Imagen de la insignia de un curso (public/insignias). */
 export const imagenInsignia = (id: string) => `/insignias/${id}.png`;
+
+/** A dónde lleva un elemento del perfil: ruta, parámetros y ancla opcional. */
+export interface Enlace {
+  ruta: string;
+  query?: Record<string, string>;
+  ancla?: string;
+}
+
+/** Actividad que suma a cada insignia: el criterio está en backend/src/cuida/domain/capacidades.ts. */
+export const AVANZAR_INSIGNIA: Record<string, { texto: string; pista: string; ruta: string; query?: Record<string, string> }> = {
+  corazon: { texto: 'Practicar empatía', pista: 'Cuenta cada simulación con 4/4 en Contener.', ruta: '/practicar', query: { caso: 'chat-contencion-cambio-02' } },
+  faro: { texto: 'Practicar orientación', pista: 'Cuenta cada simulación con 3/4 o más en Solucionar.', ruta: '/practicar', query: { caso: 'tel-remision-entidad-02' } },
+  guardian: { texto: 'Responder el reto del día', pista: 'Cuenta cada reto diario respondido bien.', ruta: '/retos' },
+  voz: { texto: 'Practicar lenguaje claro', pista: 'Cuenta cada simulación con 3/4 o más en Hacer y en Solucionar.', ruta: '/practicar', query: { caso: 'chat-info-incompleta-01' } },
+  mano: { texto: 'Practicar atención diferencial', pista: 'Cuenta cada simulación de un caso con enfoque diferencial.', ruta: '/practicar', query: { caso: 'pres-discapacidad-01' } },
+  gran: { texto: 'Seguir mi ruta', pista: 'Sube tus 3 dimensiones a nivel Avanzado con el diagnóstico y la práctica.', ruta: '/ruta' },
+};

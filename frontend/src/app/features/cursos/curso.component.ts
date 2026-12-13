@@ -7,7 +7,7 @@ import { CuidaStore } from '../../core/cuida.store';
 import { CursoDetalle, imagenInsignia, ResultadoCurso } from '../../core/models';
 import { IconoComponent } from '../../shared/ui/icono.component';
 
-/** Un curso: lección corta + test de 5 preguntas. Al aprobar (80 %) se obtiene la insignia. */
+/** Un curso: lección corta + test de 5 preguntas. Se aprueba con 80 %. */
 @Component({
   selector: 'pc-curso',
   imports: [RouterLink, IconoComponent],
@@ -17,12 +17,12 @@ import { IconoComponent } from '../../shared/ui/icono.component';
 
     @if (c(); as c) {
       <section class="tarjeta cabecera-pagina encabezado" [style.--color]="c.color">
-        <img [src]="imagen(c.id)" [alt]="'Insignia ' + c.nombre" [class.bloqueada]="!c.aprobado && !resultado()?.aprobado" width="140" height="130" />
+        <img [src]="imagen(c.id)" [alt]="'Emblema del curso ' + c.nombre" [class.bloqueada]="!c.aprobado && !resultado()?.aprobado" width="140" height="130" />
         <div>
           <span class="chip">{{ c.grupo === 'Ciudad' ? 'Conocer la ciudad' : 'Enfoque diferencial' }} · {{ c.minutos }} min</span>
           <h1>{{ c.nombre }}</h1>
           <p>{{ c.descripcion }}</p>
-          @if (c.aprobado) { <span class="chip verde"><pc-icono nombre="checkCirculo" [tam]="14" /> Insignia obtenida · mejor resultado {{ c.mejor }}%</span> }
+          @if (c.aprobado) { <span class="chip verde"><pc-icono nombre="checkCirculo" [tam]="14" /> Curso aprobado · mejor resultado {{ c.mejor }}%</span> }
         </div>
       </section>
 
@@ -39,7 +39,7 @@ import { IconoComponent } from '../../shared/ui/icono.component';
           @if (r.aprobado) {
             <img [src]="imagen(c.id)" alt="" width="120" height="112" class="ganada" />
             <div>
-              <h2>{{ r.insigniaNueva ? '¡Ganaste la insignia!' : '¡Aprobado otra vez!' }}</h2>
+              <h2>{{ r.insigniaNueva ? '¡Aprobaste el curso!' : '¡Aprobado otra vez!' }}</h2>
               <p>{{ r.aciertos }} de {{ r.total }} respuestas correctas ({{ r.porcentaje }}%). {{ r.insigniaNueva ? 'Ya aparece en Mis logros.' : '' }}</p>
               <div class="fila"><a class="boton" routerLink="/cursos">Ver más cursos</a><a class="boton secundario" routerLink="/logros">Mis logros</a></div>
             </div>
