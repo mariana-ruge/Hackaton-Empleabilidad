@@ -25,7 +25,17 @@ export class Consultas {
 @Global()
 @Module({
   providers: [
-    { provide: PG_POOL, useFactory: () => new Pool({ connectionString: config.databaseUrl, max: 10 }) },
+    {
+      provide: PG_POOL,
+      useFactory: () => {
+        const requiereSsl = /neon\.tech|supabase\.|sslmode=require/i.test(config.databaseUrl);
+        return new Pool({
+          connectionString: config.databaseUrl,
+          max: 10,
+          ...(requiereSsl ? { ssl: { rejectUnauthorized: false } } : {}),
+        });
+      },
+    },
     { provide: CONSULTAS, useFactory: () => new Consultas(config.consultasDir) },
   ],
   exports: [PG_POOL, CONSULTAS],
