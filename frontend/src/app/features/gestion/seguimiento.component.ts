@@ -60,9 +60,9 @@ import { IconoComponent } from '../../shared/ui/icono.component';
   `,
   styles: `
     .resumen { margin-bottom: var(--espacio); }
-    .pestanas { display: inline-flex; gap: 0.25rem; padding: 0.25rem; border: 1px solid var(--color-borde); border-radius: 14px; background: #fff; margin-bottom: 0.85rem; }
+    .pestanas { display: inline-flex; gap: 0.25rem; padding: 0.25rem; border: 1px solid var(--color-borde); border-radius: 14px; background: var(--color-superficie); margin-bottom: 0.85rem; }
     .pestanas button { background: transparent; color: var(--color-primario); border-radius: 10px; min-height: 38px; }
-    .pestanas button.activa { background: var(--color-primario); color: #fff; }
+    .pestanas button.activa { background: var(--color-boton-primario); color: #fff; }
   `,
 })
 export class SeguimientoComponent {

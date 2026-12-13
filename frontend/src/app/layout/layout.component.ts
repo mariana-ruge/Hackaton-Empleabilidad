@@ -59,7 +59,7 @@ const MENU: Record<Rol, Array<{ seccion?: string; items: ItemMenu[] }>> = {
 };
 
 const NOMBRE_ROL: Record<Rol, string> = { cuidador: 'Servidor Público', lider_entidad: 'Admin. de Entidad', direccion_calidad: 'Admin. Distrital' };
-const MARCA: Record<Rol, string> = { cuidador: 'SAVIA', lider_entidad: 'SAVIA Gestión', direccion_calidad: 'SAVIA Inteligencia Distrital' };
+const MARCA: Record<Rol, string> = { cuidador: 'SAVIA', lider_entidad: 'SAVIA', direccion_calidad: 'SAVIA' };
 
 interface Resultado { titulo: string; tipo: string; ruta: string; params?: Record<string, string> }
 

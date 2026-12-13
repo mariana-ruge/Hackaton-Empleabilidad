@@ -18,7 +18,7 @@ function extraerJSON(texto: string): unknown {
 
 /**
  * Cliente hacia Google Gemini (Generative Language API v1beta) con la misma forma que ClaudeCliente:
- * salida JSON validada estrictamente contra el esquema Zod recibido.
+ * salida JSON validada estrictamente contra el esquema Zod recibido y failover automático ante 503/429.
  * La clave va en la cabecera x-goog-api-key, no en la URL, para que no quede en logs ni en mensajes de error.
  */
 export class GeminiCliente implements ClienteIA {
@@ -50,40 +50,68 @@ export class GeminiCliente implements ClienteIA {
       JSON.stringify(jsonSchema),
     ].join('\n');
 
-    const res = await fetch(`${GEMINI_BASE}/${encodeURIComponent(this.modelo)}:generateContent`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': this.apiKey },
-      signal: AbortSignal.timeout(this.timeoutMs),
-      body: JSON.stringify({
-        system_instruction: { parts: [{ text: sistemaConEsquema }] },
-        contents: [{ role: 'user', parts: [{ text: usuario }] }],
-        generationConfig: {
-          responseMimeType: 'application/json',
-          temperature: esfuerzo === 'low' ? 0.5 : 0.3,
-          maxOutputTokens: maxTokens,
-        },
-      }),
-    });
+    const modelos = Array.from(new Set([this.modelo, 'gemini-3.5-flash', 'gemini-2.5-flash-lite']));
+    let ultimoError: unknown;
 
-    if (!res.ok) {
-      const detalle = (await res.text()).slice(0, 200);
-      throw new RespuestaIAInvalida(`Gemini HTTP ${res.status}: ${detalle}`);
+    for (const modeloActual of modelos) {
+      try {
+        const res = await fetch(`${GEMINI_BASE}/${encodeURIComponent(modeloActual)}:generateContent`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': this.apiKey },
+          signal: AbortSignal.timeout(this.timeoutMs),
+          body: JSON.stringify({
+            system_instruction: { parts: [{ text: sistemaConEsquema }] },
+            contents: [{ role: 'user', parts: [{ text: usuario }] }],
+            generationConfig: {
+              responseMimeType: 'application/json',
+              temperature: esfuerzo === 'low' ? 0.5 : 0.3,
+              maxOutputTokens: maxTokens,
+            },
+          }),
+        });
+
+        if (!res.ok) {
+          const detalle = (await res.text()).slice(0, 200);
+          ultimoError = new RespuestaIAInvalida(`Gemini (${modeloActual}) HTTP ${res.status}: ${detalle}`);
+          if (res.status === 503 || res.status === 429 || res.status === 404) {
+            await new Promise((r) => setTimeout(r, 400));
+            continue;
+          }
+          throw ultimoError;
+        }
+
+        const data = (await res.json()) as {
+          candidates?: Array<{ content?: { parts?: Array<{ text?: string }> }; finishReason?: string }>;
+        };
+        const candidato = data.candidates?.[0];
+        if (candidato?.finishReason === 'MAX_TOKENS') {
+          ultimoError = new RespuestaIAInvalida('La respuesta se cortó por longitud.');
+          continue;
+        }
+        if (candidato?.finishReason === 'SAFETY') {
+          ultimoError = new RespuestaIAInvalida('Gemini bloqueó la respuesta por seguridad.');
+          continue;
+        }
+
+        const texto = candidato?.content?.parts?.map((p) => p.text ?? '').join('').trim();
+        if (!texto) {
+          ultimoError = new RespuestaIAInvalida(`Gemini (${modeloActual}) devolvió una respuesta vacía.`);
+          continue;
+        }
+
+        const validado = esquema.safeParse(extraerJSON(texto));
+        if (!validado.success) {
+          ultimoError = new RespuestaIAInvalida(
+            `JSON fuera de esquema: ${validado.error.issues[0]?.message ?? 'inválido'}`,
+          );
+          continue;
+        }
+        return validado.data as z.infer<S>;
+      } catch (err) {
+        ultimoError = err;
+      }
     }
 
-    const data = (await res.json()) as {
-      candidates?: Array<{ content?: { parts?: Array<{ text?: string }> }; finishReason?: string }>;
-    };
-    const candidato = data.candidates?.[0];
-    if (candidato?.finishReason === 'MAX_TOKENS') throw new RespuestaIAInvalida('La respuesta se cortó por longitud.');
-    if (candidato?.finishReason === 'SAFETY') throw new RespuestaIAInvalida('Gemini bloqueó la respuesta por seguridad.');
-
-    const texto = candidato?.content?.parts?.map((p) => p.text ?? '').join('').trim();
-    if (!texto) throw new RespuestaIAInvalida('Gemini devolvió una respuesta vacía.');
-
-    const validado = esquema.safeParse(extraerJSON(texto));
-    if (!validado.success) {
-      throw new RespuestaIAInvalida(`JSON fuera de esquema: ${validado.error.issues[0]?.message ?? 'inválido'}`);
-    }
-    return validado.data as z.infer<S>;
+    throw ultimoError instanceof Error ? ultimoError : new RespuestaIAInvalida('Gemini no disponible.');
   }
 }

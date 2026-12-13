@@ -32,8 +32,9 @@ export class PgWikiRepositorio implements WikiRepositorio {
          FROM unnest(to_tsvector('spanish', $1))
        )
        SELECT ${CAMPOS},
-              ts_rank(tsv, q.consulta) + CASE WHEN EXISTS (
-                SELECT 1 FROM unnest(etiquetas) e WHERE lower($1) LIKE '%' || lower(e) || '%') THEN 0.5 ELSE 0 END AS rango
+              ts_rank(tsv, q.consulta) + COALESCE((
+                SELECT COUNT(*) * 2.0 FROM unnest(etiquetas) e WHERE lower($1) LIKE '%' || lower(e) || '%'
+              ), 0) AS rango
        FROM wiki_doc, q
        WHERE estado = 'aprobado'
          AND (tsv @@ q.consulta OR EXISTS (SELECT 1 FROM unnest(etiquetas) e WHERE lower($1) LIKE '%' || lower(e) || '%'))

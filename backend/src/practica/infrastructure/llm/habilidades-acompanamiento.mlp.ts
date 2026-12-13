@@ -285,7 +285,7 @@ export class ModeloHabilidadesAcompanamiento {
   ): EvaluacionHabilidadesDesarrolladas {
     const textoTotal = mensajesServidor.join(' ').trim();
 
-    if (mensajesServidor.length === 0 || textoTotal.length < 10) {
+    if (mensajesServidor.length === 0 || textoTotal.length < 2) {
       return {
         habilidades: {
           escucha_activa: 0,

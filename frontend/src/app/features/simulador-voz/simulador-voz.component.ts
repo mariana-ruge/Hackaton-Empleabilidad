@@ -14,27 +14,31 @@ import { AvatarCiudadanoComponent } from '../../shared/ui/avatar-ciudadano.compo
     `
       .cabecera-voz h1 { margin: 0 0 0.25rem; }
       .cabecera-voz p { margin: 0 0 1rem; color: var(--color-texto-suave); }
-      /* Estilos base del simulador traducidos a la paleta SAVIA (antes eran globales). */
+      /* Estilos base del simulador alineados a la paleta SAVIA · Alcaldía Mayor de Bogotá */
       :host {
         display: block; max-width: 820px; margin: 0 auto;
         --color-primary: var(--color-primario); --color-accent: var(--color-rojo-vivo);
         --color-success: var(--color-verde); --color-danger: var(--color-rojo);
-        --color-muted: var(--color-texto-suave); --color-surface: #fff;
+        --color-muted: var(--color-texto-suave); --color-surface: var(--color-superficie);
       }
-      .card { background: #fff; border: 1px solid var(--color-borde); border-radius: 14px; padding: 1rem; margin-bottom: 1rem; }
+      .card { background: var(--color-superficie); border: 1px solid var(--color-borde); border-radius: 14px; padding: 1.15rem; margin-bottom: 1rem; box-shadow: var(--sombra); color: var(--color-texto); }
       button { min-height: 44px; cursor: pointer; border-radius: 10px; font-weight: 600; font: inherit; }
-      .btn-primary { background: var(--color-primario); color: #fff; border: none; padding: 0.75rem 1.25rem; width: 100%; }
+      .btn-primary { background: var(--color-rojo-vivo); color: #fff; border: none; padding: 0.75rem 1.25rem; width: 100%; }
+      .btn-primary:hover { background: #b81d18; }
       .btn-primary:disabled { opacity: 0.6; }
-      .btn-secondary { background: #fff; color: var(--color-primario); border: 2px solid var(--color-primario); padding: 0.6rem 1rem; }
+      .btn-secondary { background: var(--color-superficie-alt); color: var(--color-primario); border: 1px solid var(--color-borde); padding: 0.6rem 1rem; }
+      .btn-secondary:hover { background: var(--fondo-gris); }
       .orbe-zona {
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 0.6rem;
-        padding: 1rem;
-        background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+        gap: 0.65rem;
+        padding: 1.25rem 1rem;
+        background: var(--color-superficie);
+        color: var(--color-texto);
         border-radius: 14px;
-        border: 1px solid #dbeafe;
+        border: 1px solid var(--color-borde);
+        box-shadow: var(--sombra);
         margin-bottom: 1rem;
       }
       .orbe {
@@ -51,19 +55,20 @@ import { AvatarCiudadanoComponent } from '../../shared/ui/avatar-ciudadano.compo
         border: none;
       }
       .orbe.escuchando {
-        background: radial-gradient(circle at 30% 30%, #22c55e, #0f3d5e);
-        box-shadow: 0 0 0 10px rgba(34, 197, 94, 0.18);
+        background: radial-gradient(circle at 30% 30%, #22c55e, #146c43);
+        box-shadow: 0 0 0 10px rgba(34, 197, 94, 0.2);
       }
       .orbe.procesando {
-        background: radial-gradient(circle at 30% 30%, #f59e0b, #b45309);
-        box-shadow: 0 0 0 10px rgba(245, 158, 11, 0.18);
+        background: radial-gradient(circle at 30% 30%, #fcd116, #b45309);
+        box-shadow: 0 0 0 10px rgba(252, 209, 22, 0.2);
       }
       .orbe.hablando {
-        background: radial-gradient(circle at 30% 30%, #3b82f6, #0f3d5e);
-        box-shadow: 0 0 0 12px rgba(59, 130, 246, 0.2);
+        background: radial-gradient(circle at 30% 30%, #3b82f6, #003893);
+        box-shadow: 0 0 0 12px rgba(59, 130, 246, 0.22);
       }
       .orbe.inactivo {
-        background: radial-gradient(circle at 30% 30%, #334155, #0f3d5e);
+        background: radial-gradient(circle at 30% 30%, #d7281e, #8f1610);
+        box-shadow: 0 0 0 8px rgba(215, 40, 30, 0.18);
       }
       .pill-vivo {
         font-size: 0.85rem;
@@ -71,30 +76,33 @@ import { AvatarCiudadanoComponent } from '../../shared/ui/avatar-ciudadano.compo
         padding: 0.35rem 0.75rem;
         border-radius: 999px;
       }
-      .pill-ok { background: #dcfce7; color: #166534; }
-      .pill-aviso { background: #fef3c7; color: #92400e; }
-      .pill-alerta { background: #fee2e2; color: #991b1b; }
+      .pill-ok { background: var(--fondo-verde); color: var(--color-verde); border: 1px solid var(--borde-verde); }
+      .pill-aviso { background: var(--fondo-amarillo); color: var(--texto-amarillo); border: 1px solid var(--borde-amarillo); }
+      .pill-alerta { background: var(--fondo-rojo); color: var(--color-rojo); border: 1px solid var(--borde-rojo); }
       .stepper {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
-        gap: 0.35rem;
-        margin: 0.65rem 0 0.25rem;
+        gap: 0.4rem;
+        margin: 0.7rem 0 0.35rem;
       }
       .paso {
         text-align: center;
-        font-size: 0.72rem;
-        padding: 0.3rem 0.2rem;
-        border-radius: 6px;
-        background: #E2E8F0;
-        color: #475569;
+        font-size: 0.75rem;
+        padding: 0.4rem 0.3rem;
+        border-radius: 8px;
+        background: var(--color-superficie-alt);
+        color: var(--color-texto-suave);
+        border: 1px solid var(--color-borde);
         font-weight: 600;
       }
       .paso.activo {
-        background: var(--color-primary);
+        background: var(--color-rojo-vivo);
+        border-color: var(--color-rojo-vivo);
         color: #FFFFFF;
       }
       .paso.completado {
-        background: #15803D;
+        background: var(--color-verde);
+        border-color: var(--color-verde);
         color: #FFFFFF;
       }
       .chat-header {
@@ -103,7 +111,7 @@ import { AvatarCiudadanoComponent } from '../../shared/ui/avatar-ciudadano.compo
         gap: 0.75rem;
         padding-bottom: 0.75rem;
         margin-bottom: 0.75rem;
-        border-bottom: 1px solid #E2E8F0;
+        border-bottom: 1px solid var(--color-borde);
       }
       .chat-fila {
         display: flex;
@@ -121,22 +129,25 @@ import { AvatarCiudadanoComponent } from '../../shared/ui/avatar-ciudadano.compo
         font-size: 0.94rem;
       }
       .burbuja.ciudadano {
-        background: #F1F5F9;
-        color: #0F172A;
+        background: var(--color-superficie-alt);
+        color: var(--color-texto);
+        border: 1px solid var(--color-borde);
         border-bottom-left-radius: 4px;
       }
       .burbuja.servidor {
-        background: #0F3D5E;
+        background: var(--color-boton-primario);
         color: #FFFFFF;
         border-bottom-right-radius: 4px;
       }
     `,
   ],
   template: `
-    <header class="cabecera-voz">
-      <h1>Simulador por voz</h1>
-      <p>Habla con el ciudadano: escucha su voz, mide tu tono y recibe sugerencias en vivo. También puedes escribir. Esta práctica no se guarda en tu historial.</p>
-    </header>
+    <section class="tarjeta cabecera-pagina cabecera-voz">
+      <div>
+        <h1>Simulador por voz · Bogotá</h1>
+        <p>Habla con la ciudadanía: escucha su voz, mide tu tono y recibe retroalimentación en vivo según el Manual de Servicio de Bogotá.</p>
+      </div>
+    </section>
     <section>
       <div class="card" *ngIf="sesion() as s">
         <div style="margin-bottom:0.6rem; display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
@@ -147,7 +158,7 @@ import { AvatarCiudadanoComponent } from '../../shared/ui/avatar-ciudadano.compo
             id="selectorCaso"
             [value]="s.caso.id"
             (change)="seleccionarCasoManual($event)"
-            style="flex:1; min-width:220px; padding:0.35rem 0.5rem; border-radius:8px; border:1px solid #CBD5E1; font-size:0.82rem;"
+            style="flex:1; min-width:220px; padding:0.35rem 0.5rem; border-radius:8px; border:1px solid var(--color-borde); font-size:0.82rem;"
           >
             <option *ngFor="let c of listaCasos()" [value]="c.id">{{ c.titulo }}</option>
           </select>
@@ -164,7 +175,7 @@ import { AvatarCiudadanoComponent } from '../../shared/ui/avatar-ciudadano.compo
         <!-- Panel colapsable: Configurador de Ciudadano + Reentrenamiento IA en vivo -->
         <div
           *ngIf="mostrarConfig()"
-          style="background:#F8FAFC; border:1px solid #CBD5E1; border-radius:10px; padding:0.75rem; margin-bottom:0.75rem; font-size:0.84rem;"
+          style="background:var(--color-superficie-alt); border:1px solid var(--color-borde); border-radius:10px; padding:0.75rem; margin-bottom:0.75rem; font-size:0.84rem;"
         >
           <strong>1. Configurar tipo de ciudadano a medida</strong>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.4rem; margin:0.4rem 0;">
@@ -252,7 +263,7 @@ import { AvatarCiudadanoComponent } from '../../shared/ui/avatar-ciudadano.compo
             <span>Progreso de la práctica ({{ progresoPct() }}%)</span>
             <span>Turno {{ turnosServidor() }} / {{ s.caso.max_turnos }}</span>
           </div>
-          <div style="height:8px; background:#E2E8F0; border-radius:999px; overflow:hidden; margin-top:4px;">
+          <div style="height:8px; background:var(--color-barra-fondo); border-radius:999px; overflow:hidden; margin-top:4px;">
             <div
               [style.width.%]="progresoPct()"
               style="height:100%; background:var(--color-primary); transition:width 0.3s ease;"
@@ -329,7 +340,7 @@ import { AvatarCiudadanoComponent } from '../../shared/ui/avatar-ciudadano.compo
             <div style="font-weight:700; font-size:1rem;">{{ nombreCiudadano() }}</div>
             <div style="font-size:0.8rem; color:var(--color-muted);">
               Canal {{ s.caso.canal }} ·
-              <span style="color:#15803D; font-weight:600;">
+              <span style="color:var(--color-verde); font-weight:600;">
                 {{ cargando() ? 'Escribiendo...' : voz.estadoVivo() === 'hablando_ciudadano' ? 'Hablando...' : 'En línea' }}
               </span>
             </div>
@@ -341,6 +352,7 @@ import { AvatarCiudadanoComponent } from '../../shared/ui/avatar-ciudadano.compo
             [rol]="m.rol === 'ciudadano' ? 'ciudadano' : 'servidor'"
             [emocion]="emocion()"
             [tamano]="34"
+            [alt]="m.rol === 'ciudadano' ? nombreCiudadano() : 'Tú (Servidor)'"
           ></pc-avatar-ciudadano>
           <div class="burbuja" [class.ciudadano]="m.rol === 'ciudadano'" [class.servidor]="m.rol === 'servidor'">
             <div style="font-size:0.72rem; opacity:0.8; font-weight:600; margin-bottom:0.15rem;">
@@ -353,9 +365,9 @@ import { AvatarCiudadanoComponent } from '../../shared/ui/avatar-ciudadano.compo
         <!-- Respuestas sugeridas cuando el servidor repite el mismo mensaje -->
         <div
           *ngIf="respuestasSugeridas().length > 0"
-          style="background:#FEF3C7; border:1px solid #FCD34D; padding:0.75rem; border-radius:10px; margin:0.75rem 0;"
+          style="background:var(--fondo-amarillo); border:1px solid var(--borde-amarillo); padding:0.75rem; border-radius:10px; margin:0.75rem 0;"
         >
-          <div style="font-size:0.82rem; font-weight:700; color:#92400E; margin-bottom:0.4rem;">
+          <div style="font-size:0.82rem; font-weight:700; color:var(--texto-amarillo); margin-bottom:0.4rem;">
             Respuestas sugeridas (detectamos una respuesta repetida — toca una para usarla):
           </div>
           <div style="display:flex; flex-direction:column; gap:0.4rem;">
@@ -378,11 +390,11 @@ import { AvatarCiudadanoComponent } from '../../shared/ui/avatar-ciudadano.compo
             rows="2"
             (keydown.enter)="alPresionarEnter($event)"
             placeholder="Escribe tu respuesta y presiona Enter para enviar (Shift+Enter para nueva línea)..."
-            style="width:100%; padding:0.75rem; border-radius:8px; border:1px solid #CBD5E1;"
+            style="width:100%; padding:0.75rem; border-radius:8px; border:1px solid var(--color-borde);"
           ></textarea>
           <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
             <button type="submit" class="btn-primary" [disabled]="cargando()" style="flex:1;">Enviar texto</button>
-            <button type="button" class="btn-secondary" (click)="cerrar()">Finalizar y evaluar</button>
+            <button type="button" class="btn-secondary" (click)="cerrar()" [disabled]="cargando() || (turnosServidor() === 0 && !borrador.trim())">Finalizar y evaluar</button>
             <button type="button" class="btn-secondary" (click)="volverAIniciar()">Volver a iniciar</button>
           </div>
         </form>
@@ -396,14 +408,14 @@ import { AvatarCiudadanoComponent } from '../../shared/ui/avatar-ciudadano.compo
           Hacer {{ ev.puntajes.hacer }} · Contener {{ ev.puntajes.contener }} ·
           Solucionar {{ ev.puntajes.solucionar }} · Reaccionar {{ ev.puntajes.reaccionar }}
         </p>
-        <p *ngIf="resumenVoz() as rv" style="background:#EFF6FF; padding:0.5rem; border-radius:8px;">
+        <p *ngIf="resumenVoz() as rv" style="background:var(--fondo-azul); padding:0.5rem; border-radius:8px;">
           <strong>Evaluación de tono de voz:</strong> {{ rv.tonoUltimoTurno }}
           ({{ rv.puntajeProsodiaPromedio }}/4) — {{ rv.recomendacionVoz }}
         </p>
 
         <div
           *ngIf="habilidades() as hab"
-          style="background:#F0FDF4; border:1px solid #BBF7D0; padding:0.75rem; border-radius:10px; margin:0.75rem 0;"
+          style="background:var(--fondo-verde); border:1px solid var(--borde-verde); padding:0.75rem; border-radius:10px; margin:0.75rem 0;"
         >
           <strong>Perfil de acompañamiento:</strong> {{ hab.perfilAcompanamiento }}
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.4rem; margin-top:0.5rem; font-size:0.85rem;">
@@ -431,7 +443,7 @@ import { AvatarCiudadanoComponent } from '../../shared/ui/avatar-ciudadano.compo
 
         <!-- Módulo de retroalimentación del servidor sobre su propia sesión -->
         <div
-          style="margin-top:1rem; padding:0.9rem; background:#F8FAFC; border:1px solid #CBD5E1; border-radius:12px;"
+          style="margin-top:1rem; padding:0.9rem; background:var(--color-superficie-alt); border:1px solid var(--color-borde); border-radius:12px;"
         >
           <h4 style="margin:0 0 0.35rem; color:var(--color-primary);">
             ¿Cómo te sentiste con esta sesión?
@@ -802,11 +814,32 @@ export class SimuladorVozComponent implements OnDestroy {
 
   cerrar(): void {
     const s = this.sesion();
-    if (!s) return;
+    if (!s || this.cargando()) return;
+    // Si el usuario escribió una respuesta pero dio clic directo en "Finalizar y evaluar", la enviamos primero.
+    const pendiente = this.borrador.trim();
+    if (pendiente) {
+      this.borrador = '';
+      this.cargando.set(true);
+      this.api.enviarMensaje(s.sesionId, pendiente).subscribe({
+        next: () => {
+          this.cargando.set(false);
+          this.ejecutarCierre(s.sesionId);
+        },
+        error: () => {
+          this.cargando.set(false);
+          this.ejecutarCierre(s.sesionId);
+        },
+      });
+      return;
+    }
+    this.ejecutarCierre(s.sesionId);
+  }
+
+  private ejecutarCierre(sesionId: string): void {
     this.modoVivo.set(false);
     this.voz.detenerTodo();
     if (this.timer) clearInterval(this.timer);
-    this.api.cerrarPractica(s.sesionId).subscribe((res) => {
+    this.api.cerrarPractica(sesionId).subscribe((res) => {
       this.resumenVoz.set(res.resumenVoz);
       this.habilidades.set(res.habilidadesDesarrolladas);
       this.evaluacion.set(res.evaluacion);

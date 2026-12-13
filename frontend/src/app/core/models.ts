@@ -144,6 +144,7 @@ export interface Consejo {
   reaccionar: string;
   frase_sugerida: string;
   evitar: string[];
+  enlaces?: Array<{ entidad: string; url: string }>;
   fuentes: Array<{ doc_id: string; titulo: string; fuente: string }>;
   datos_ocultados: boolean;
   proveedor: string;

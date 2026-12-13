@@ -13,6 +13,9 @@
   --color-azul: #004182;
   --color-verde: #146c43;
 
+  /* Bandera de Bogotá (Amarillo 50% · Rojo 50%, fija en modo claro y oscuro) */
+  --bandera-bogota: linear-gradient(90deg, #fcd116 0 50%, #d7281e 50% 100%);
+
   /* Fondos suaves */
   --fondo-rojo: #fdf2f3;
   --borde-rojo: #f5c9cc;
@@ -24,6 +27,10 @@
   --fondo-azul: #e8f0f9;
   --borde-azul: #bcd0e6;
   --fondo-gris: #f1f3f6;
+  --fondo-promo: #12345a;
+  --borde-promo: transparent;
+  --boton-promo-fondo: #ffffff;
+  --boton-promo-texto: #12345a;
 
   /* Superficies y texto */
   --color-fondo: #f6f7f9;
@@ -48,11 +55,11 @@
   --fuente-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Consolas, monospace;
   --radio: 14px;
   --radio-sm: 10px;
-  --espacio: 20px;
-  --toque-minimo: 44px;
+  --espacio: 16px;
+  --toque-minimo: 40px;
   --sombra: 0 1px 2px rgb(18 52 90 / 0.06);
   --sombra-panel: 0 10px 30px rgb(18 52 90 / 0.15);
-  --ancho-lateral: 264px;
+  --ancho-lateral: 236px;
 }
 
 /* Tema oscuro SAVIA: contraste AA+, superficies azul noche institucional */
@@ -79,6 +86,10 @@
   --fondo-azul: rgb(96 165 250 / 0.14);
   --borde-azul: rgb(96 165 250 / 0.35);
   --fondo-gris: #1e2b44;
+  --fondo-promo: #182744;
+  --borde-promo: #2d436e;
+  --boton-promo-fondo: #2563eb;
+  --boton-promo-texto: #ffffff;
 
   --color-fondo: #0b1220;
   --color-superficie: #131d31;

@@ -37,7 +37,7 @@ export class ConsejeroClaude implements ConsejeroPort {
     return conRespaldo(
       () => this.claude.generar(this.prompt, usuario, ConsejoSchema, 'low', 3000),
       () => this.respaldo.aconsejar(caso, docs),
-      (err) => this.log.warn(`Consejero: Claude falló (${(err as Error).message})`),
+      (err) => this.log.warn(`Consejero: IA falló (${(err as Error).message})`),
     );
   }
 }

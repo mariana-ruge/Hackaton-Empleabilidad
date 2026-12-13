@@ -1,7 +1,7 @@
 import { FiltroPiiPort } from '../../practica/domain/ports/out';
 import { NoEncontrado, SinPermiso } from '../../shared/domain/errores';
 import { Usuario } from '../../shared/domain/tipos';
-import { ConsejeroPort, validarConsejo } from '../domain/consejo';
+import { ConsejeroPort, extraerEnlacesInstituciones, validarConsejo } from '../domain/consejo';
 import { AsistentePort, SIN_COBERTURA, validarRespuesta, WikiDoc, WikiRepositorio } from '../domain/wiki';
 
 export class ConsultarWiki {
@@ -57,8 +57,10 @@ export class PedirConsejo {
     const docs = await this.repo.buscarAprobados(limpio, 6);
     const consejo = validarConsejo(await this.consejero.aconsejar(limpio, docs), docs);
     await this.repo.registrarConsejo(usuario.id, consejo.fuentes);
+    const textoCompleto = [limpio, consejo.resumen, consejo.hacer, consejo.contener, consejo.solucionar, consejo.reaccionar].join(' ');
     return {
       ...consejo,
+      enlaces: extraerEnlacesInstituciones(textoCompleto),
       fuentes: consejo.fuentes.map((id) => {
         const d = docs.find((x) => x.id === id)!;
         return { doc_id: d.id, titulo: d.titulo, fuente: d.fuente };

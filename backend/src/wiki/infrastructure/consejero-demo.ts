@@ -108,6 +108,13 @@ const SITUACIONES: Situacion[] = [
     frase: 'Siga por la fila preferencial; le atendemos de inmediato. Si necesita un lugar cómodo, se lo indico.',
   },
   {
+    id: 'eps', etiqueta: 'consulta de EPS en ADRES', patron: /\beps\b|adres|bdua|afiliacion|regimen subsidiado|regimen contributivo|seguro medico/,
+    wiki: 'wiki-consulta-eps-adres', claves: ['adres', 'eps', 'bdua', 'subsidiado'],
+    solucionar: 'Oriéntalo a consultar gratis su EPS en el portal oficial de la ADRES (www.adres.gov.co/consulte-su-eps) con su tipo y número de documento; allí ve su EPS, régimen, estado y descarga el certificado en PDF. Si aparece sin afiliación activa, oriéntalo hacia el Régimen Subsidiado en la Secretaría Distrital de Salud o el SuperCADE.',
+    frase: 'Con gusto revisamos de una vez el estado de su EPS en el portal oficial de la ADRES usando solo su documento.',
+    evitar: 'Enviar al ciudadano a otra entidad sin verificar primero su afiliación en ADRES.',
+  },
+  {
     id: 'migrante', etiqueta: 'persona migrante, de un grupo étnico o víctima', patron: /migrante|venezolan|extranjer|refugiad|indigena|wayuu|afro|etnic|victima del conflicto|desplazad|campesin/,
     wiki: 'wiki-etnico-victimas-migrantes-v3', claves: ['documento', 'interprete', 'lengua', 'victima', 'migrante'],
     hacer: 'Atiéndela con el mismo trato que a cualquier ciudadano. Si no domina el español, busca apoyo de intérprete o habla más despacio y confirma.',

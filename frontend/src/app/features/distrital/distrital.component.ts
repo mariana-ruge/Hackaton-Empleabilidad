@@ -115,8 +115,9 @@ import { descargarReporte } from '../gestion/reporte';
   styles: `
     .sobretitulo { color: var(--color-rojo) !important; font-weight: 700; font-size: 0.78rem !important; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.4rem !important; }
     .cabecera-pagina h1 { margin: 0; }
-    .kpis { margin-bottom: var(--espacio); }
-    .kpis .kpi { background: #fff; border-color: var(--color-borde); }
+    .kpis { display: grid; gap: 0.75rem; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: var(--espacio); }
+    @media (max-width: 960px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .kpis .kpi { background: var(--color-superficie); border-color: var(--color-borde); }
     .kpis .kpi .rotulo { color: var(--color-texto-suave); }
     .rejilla-dist { display: grid; gap: var(--espacio); grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; margin-bottom: var(--espacio); }
     .rejilla-dist .tabla-tarjeta, .rejilla-dist .tarjeta { margin: 0; }
@@ -131,7 +132,7 @@ import { descargarReporte } from '../gestion/reporte';
     .alerta .pequeno { color: var(--color-texto); }
     .sin-alertas { display: flex; gap: 0.75rem; padding: 1rem; border-radius: 12px; background: var(--fondo-verde); border: 1px solid var(--borde-verde); color: var(--color-verde); }
     .sin-alertas p { margin: 0; color: var(--color-texto); }
-    .brecha { display: flex; justify-content: space-between; gap: 1rem; padding: 0.85rem 1rem; border: 1px solid var(--color-borde); border-radius: 12px; background: #fafbfc; margin-bottom: 0.6rem; }
+    .brecha { display: flex; justify-content: space-between; gap: 1rem; padding: 0.85rem 1rem; border: 1px solid var(--color-borde); border-radius: 12px; background: var(--color-superficie-alt); margin-bottom: 0.6rem; }
     .cert { flex-wrap: wrap; gap: 1rem; }
     .cert h2 { margin: 0; }
     .pestanas { display: inline-flex; gap: 0.25rem; padding: 0.25rem; border: 1px solid var(--color-borde); border-radius: 14px; background: var(--color-fondo); }
